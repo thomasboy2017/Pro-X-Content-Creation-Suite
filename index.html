@@ -797,7 +797,7 @@ body.px-compat .px-hub-panel.px-on{animation:none}
 <div class="m"><button>File</button><div class="dd"><button id="vnew">New project…</button><button id="vyad" title="When importing interlaced camcorder video, convert it to progressive with the yadif filter">Import: deinterlace with yadif (slower): off</button><label class="bt" for="vf">Import media…</label><input id="vlutf" type="file" accept=".cube,.CUBE" multiple><input id="vf" type="file" accept="video/*,image/*,audio/*,.mov,.mp4,.m4v,.mkv,.mxf,.hevc,.h264,.mts,.m2ts,.m2t,.ts,.mpg,.mpeg,.vob,.mod,.tod,.avi,.wmv,.flv,.3gp" multiple><button id="vproj">Project settings…</button><button id="vexp">Export sequence</button><button id="vcap">Codec support</button><button id="vtophoto">Send current frame to Photo</button></div></div><div class="m"><button>Timeline</button><div class="dd"><button id="vtall">Add a transition at every cut…</button><button id="vclose">Close gaps between clips</button></div></div>
 </div>
 <div class="vtop">
-<div class="pn" style="width:200px;flex:none"><h4>Project</h4><div class="pb" id="tbtn" style="flex-direction:row;flex-wrap:wrap;padding:6px"><button id="vtit">+ Title</button><button id="vlow">+ Lower third</button><button id="vinst" title="Play a piano, drums and other instruments and record them onto the timeline">+ Instruments</button><button id="vtita" title="Title that pops in">+ Animated title</button><button id="vlowa" title="Lower third with an accent bar that wipes in and out">+ Animated lower third</button><select id="vmgsel" title="Build your own motion graphic from shapes and text, with animation. Every shape stays editable."><option value="">+ Motion graphic…</option><option value="blank">Blank (one shape)</option><option value="callout">Callout box</option><option value="cta">Subscribe bar</option><option value="progress">Progress bar</option><option value="burst">Spinning burst</option><option value="lower">Lower third from shapes</option></select><label class="bt" for="vmgf" title="Load a saved motion graphic template (.json)">Load graphic…</label><input id="vmgf" type="file" accept=".json,application/json" style="display:none"><button id="vsub">+ Subtitle</button><button id="vmat">+ Matte</button></div><div style="overflow:auto" id="bin"><div class="pb" style="color:var(--mut)">Import video or images from File, then click an item to add it at the playhead.</div></div></div>
+<div class="pn" style="width:200px;flex:none"><h4>Project</h4><div class="pb" id="tbtn" style="flex-direction:row;flex-wrap:wrap;padding:6px"><button id="vtit">+ Title</button><button id="vlow">+ Lower third</button><button id="vtita" title="Title that pops in">+ Animated title</button><button id="vlowa" title="Lower third with an accent bar that wipes in and out">+ Animated lower third</button><select id="vmgsel" title="Build your own motion graphic from shapes and text, with animation. Every shape stays editable."><option value="">+ Motion graphic…</option><option value="blank">Blank (one shape)</option><option value="callout">Callout box</option><option value="cta">Subscribe bar</option><option value="progress">Progress bar</option><option value="burst">Spinning burst</option><option value="lower">Lower third from shapes</option></select><label class="bt" for="vmgf" title="Load a saved motion graphic template (.json)">Load graphic…</label><input id="vmgf" type="file" accept=".json,application/json" style="display:none"><button id="vsub">+ Subtitle</button><button id="vmat">+ Matte</button></div><div style="overflow:auto" id="bin"><div class="pb" style="color:var(--mut)">Import video or images from File, then click an item to add it at the playhead.</div></div></div>
 <div class="pn" style="flex:1"><h4>Program monitor</h4><div class="mon"><canvas id="pm" width="854" height="480"></canvas></div>
 <div class="mc"><button id="vb" title="Back one frame">◀|</button><button id="vpl" class="p">Play / pause</button><button id="vf1" title="Forward one frame">|▶</button><span id="tc">0:00.00 / 0:00.00</span><button id="vfsb" title="Full screen preview">⛶</button></div></div>
 <div class="pn" style="width:290px;flex:none"><h4>Effect controls</h4><div class="pb" id="fxp" style="color:var(--mut)"></div></div>
@@ -811,11 +811,11 @@ body.px-compat .px-hub-panel.px-on{animation:none}
 <section id="whatsnew" class="doc"><div id="wnbox"></div></section>
 <section id="audio">
 <div class="mb">
-<div class="m"><button>File</button><div class="dd"><button id="anew">New project…</button><label class="bt" for="af">Open audio (adds tracks)…</label><input id="af" type="file" accept="audio/*" multiple><button id="aexp">Export mixdown as WAV</button><button id="asendv">Send to Video library</button><button id="asendc" title="Put this track on the video timeline and mute the clip it came from">Send back to video clip</button></div></div>
+<div class="m"><button>File</button><div class="dd"><button id="anew">New project…</button><label class="bt" for="af">Open audio (adds tracks)…</label><input id="af" type="file" accept="audio/*,video/*" multiple><button id="aexp">Export mixdown as WAV</button><button id="asendv">Send to Video library</button><button id="asendc" title="Put this track on the video timeline and mute the clip it came from">Send back to video clip</button></div></div>
 <div class="m"><button>Edit</button><div class="dd"><button id="aun">Undo</button><button id="atrim">Trim audio outside selection</button><button id="acut">Cut</button><button id="asil">Silence selection</button><button id="asall">Select all</button><button id="acopy">Copy</button><button id="apaste">Paste</button></div></div>
-<div class="m"><button>Tracks</button><div class="dd"><button id="aaddt">Add empty track</button><label class="bt" for="af">Import audio as new track…</label><button id="arec2">Record new track</button><button id="ashift">Shift track start…</button></div></div><div class="m"><button>Effect</button><div class="dd" id="afxm"><button id="afi">Fade in</button><button id="afo">Fade out</button><button id="anorm">Normalize</button><button id="arev">Reverse</button><button id="aspd">Change speed…</button><button id="aecho">Echo</button></div></div>
+<div class="m"><button>Tracks</button><div class="dd"><button id="aaddt">Add empty track</button><label class="bt" for="af">Import audio as new track…</label><button id="arec2">Record new track</button><button id="ainst2">Instruments…</button><button id="ashift">Shift track start…</button></div></div><div class="m"><button>Effect</button><div class="dd" id="afxm"><button id="afi">Fade in</button><button id="afo">Fade out</button><button id="anorm">Normalize</button><button id="arev">Reverse</button><button id="aspd">Change speed…</button><button id="aecho">Echo</button></div></div>
 </div>
-<div class="opt"><button id="aplay" class="p" title="Play" aria-label="Play">▶</button><button id="astop" title="Stop" aria-label="Stop">■</button><button id="arec" title="Record from the microphone as a new track">● Record</button><span class="sep"></span>
+<div class="opt"><button id="aplay" class="p" title="Play" aria-label="Play">▶</button><button id="astop" title="Stop" aria-label="Stop">■</button><button id="arec" title="Record from the microphone as a new track">● Record</button><button id="ainst" title="Play a piano, drums and other instruments and record them as a new track">🎹 Instruments</button><span class="sep"></span>
 <button id="atrim2">Trim</button><button id="asil2">Silence</button><button id="acut2">Cut</button><button id="aun2">Undo</button><span class="sep"></span>
 <label>Amplify <input type="range" id="ag" min="-24" max="24" value="0"><output id="ago">0 dB</output></label><button id="agb">Apply</button></div>
 <div class="opt"><b>Mastering</b><label>Bass <input type="range" id="mb" min="-12" max="12" value="0"><output>0</output></label><label>Treble <input type="range" id="mt" min="-12" max="12" value="0"><output>0</output></label><label>Comp threshold <input type="range" id="mc" min="-50" max="0" value="-18"><output>-18</output></label><label>Ratio <input type="range" id="mr" min="1" max="20" value="3"><output>3</output></label><label>Limiter ceiling <input type="range" id="ml" min="-12" max="0" step="0.5" value="-1"><output>-1</output></label><button id="mgo" class="p">Master track</button></div>
@@ -11286,7 +11286,14 @@ function audioSendUI(e) {
     a.disabled = !0, toast("Reading audio…");
     try {
       const b = await clipAudioBuffer(c);
-      addTrack(b, (c.name || "Clip").replace(/\.\w+$/, "") + " (audio)"), tracks[tracks.length - 1].fromClip = c, goTab("audio"), toast("Audio sent. Edit it, then use File > Send back to video clip.")
+      (() => {
+        let pk = 0;
+        for (let ch = 0; ch < b.numberOfChannels; ch++) {
+          const d = b.getChannelData(ch);
+          for (let i = 0; i < d.length; i += 37) pk = Math.max(pk, Math.abs(d[i]))
+        }
+        pk < 1e-4 && toast("Heads up: this clip's sound is silent, or it has no audio track.")
+      })(), addTrack(b, (c.name || "Clip").replace(/\.\w+$/, "") + " (audio)"), tracks[tracks.length - 1].fromClip = c, goTab("audio"), toast("Audio sent. Edit it, then use File > Send back to video clip.")
     } catch (err) {
       toast("Could not read the audio of this clip: " + (err && err.message || err))
     }
@@ -11785,40 +11792,46 @@ async function pxiMidi() {
 
 function pxiRecToggle() {
   if (PXI.rec) return void pxiRecStop();
-  "suspended" === AC.state && AC.resume(), clips.length && !playing && play(), PXI.rec = {
+  "suspended" === AC.state && AC.resume(), syncTrack(), stopA();
+  let n = 0;
+  tracks.forEach(t => {
+    if (!t.buf) return;
+    const g = AC.createGain();
+    g.gain.value = gainOf(t), g.connect(gn), t.node = g;
+    const sr = AC.createBufferSource();
+    sr.buffer = t.buf, sr.connect(g), sr.start(), srcs.push(sr), n++
+  }), src = srcs[0] || null, PXI.rec = {
     ev: [],
     t0a: AC.currentTime,
-    T0: T
+    backing: n
   }, pxiRender()
 }
 
 async function pxiRecStop() {
   const r = PXI.rec;
-  PXI.rec = null, playing && pause(), [...PXI.held.keys()].forEach(pxiNoteOff), pxiRender();
+  PXI.rec = null, stopA(), [...PXI.held.keys()].forEach(pxiNoteOff), pxiRender();
   if (!r || !r.ev.length) return void toast("Nothing was played, so nothing was added.");
-  const lead = Math.max(0, Math.min(...r.ev.map(e => e.t)) - .02),
-    sr = 44100,
-    end = Math.max(...r.ev.map(e => "n" === e.k ? null == e.off ? e.t + .3 : e.off : e.t)) - lead + 2.2,
+  const sr = AC.sampleRate,
+    end = Math.max(...r.ev.map(e => "n" === e.k ? null == e.off ? e.t + .3 : e.off : e.t)) + 2.2,
     oc = new OfflineAudioContext(2, Math.ceil(end * sr), sr),
     m = oc.createGain();
   m.gain.value = PXI.vol, m.connect(oc.destination), r.ev.forEach(e => {
-    const t = e.t - lead;
-    "n" === e.k ? PXSYN.start(oc, m, t, e.inst, e.note, e.vel).release(null == e.off ? t + .3 : e.off - lead) : PXSYN.drum(oc, m, t, e.kit, e.piece, e.vel)
+    "n" === e.k ? PXSYN.start(oc, m, e.t, e.inst, e.note, e.vel).release(null == e.off ? e.t + .3 : e.off) : PXSYN.drum(oc, m, e.t, e.kit, e.piece, e.vel)
   }), toast("Rendering your take…");
-  const buf = await oc.startRendering(),
-    item = {
-      name: "Instrument take.wav",
-      url: URL.createObjectURL(wavBlob(buf)),
-      type: "audio"
-    },
-    t0 = r.T0 + lead;
-  items.push(item), bin(), addClip(item, buf.duration);
-  let tries = 0;
-  const wait = setInterval(() => {
-    const c = clips.find(x => x.it === item);
-    (c || ++tries > 60) && (clearInterval(wait), c && (c.start = t0, tl(), render(T), toast("Take added to the audio track at " + t0.toFixed(1) + " s.")))
-  }, 100)
+  const buf = await oc.startRendering();
+  addTrack(buf, "Instrument take " + (tracks.length + 1)), toast("Take added as a new track. Edit it here, or use File > Send to Video library.")
 }
+
+function pxiClose() {
+  const p = document.getElementById("pxipanel");
+  PXI.rec && pxiRecStop(), pxiReleaseAll(), PXI.open = !1, p && (p.style.display = "none")
+}
+new MutationObserver(() => {
+  PXI.open && !document.getElementById("audio").classList.contains("on") && pxiClose()
+}).observe(document.getElementById("audio"), {
+  attributes: !0,
+  attributeFilter: ["class"]
+});
 
 function pxiRender() {
   const p = document.getElementById("pxipanel");
@@ -11830,7 +11843,7 @@ function pxiRender() {
   p.innerHTML = `<div class="row" style="justify-content:space-between;gap:8px;margin-bottom:6px"><b>Instruments</b><span style="color:var(--mut);font-size:11px;flex:1;text-align:center">Your computer keys play while this panel is open.</span><button id="pxix" title="Close">✕</button></div>
 <div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:6px;align-items:center"><button id="pxim1" class="${keys?"p":""}">Keyboard</button><button id="pxim2" class="${keys?"":"p"}">Drums</button>${keys?`<select id="pxiin">${opt(I,PXI.inst)}</select><button id="pxiodn">Octave −</button><button id="pxioup">Octave +</button>`:`<select id="pxikit">${opt(K,PXI.kit)}</select>`}<label class="s" style="grid-template-columns:auto 90px">Volume <input type="range" id="pxivol" min="0" max="100" value="${Math.round(100*PXI.vol)}"></label><button id="pximidi" title="Use a MIDI keyboard or drum pad">MIDI</button></div>
 <div id="pxisurf" style="touch-action:none"></div>
-<div class="row" style="margin-top:8px;gap:8px;align-items:center;flex-wrap:wrap"><button id="pxirec" class="${PXI.rec?"p":""}">${PXI.rec?"■ Stop and add to timeline":"● Record"}</button><span id="pxist" style="color:var(--mut)">${PXI.rec?"Recording…":"Record plays the timeline from the playhead and puts your take on the audio track."}</span></div>`;
+<div class="row" style="margin-top:8px;gap:8px;align-items:center;flex-wrap:wrap"><button id="pxirec" class="${PXI.rec?"p":""}">${PXI.rec?"■ Stop and add as a new track":"● Record"}</button><span id="pxist" style="color:var(--mut)">${PXI.rec?"Recording…":"Record plays your tracks (if any) and adds what you play as a new track."}</span></div>`;
   const surf = p.querySelector("#pxisurf");
   if (keys) {
     const base = PXI.base(),
@@ -11863,9 +11876,7 @@ function pxiRender() {
     k && k.dataset.id !== cur && (pxiNoteOff(cur), pxiNoteOn(k.dataset.id, +k.dataset.n, vel(ev, k)), PXI.ptr.set(ev.pointerId, k.dataset.id))
   };
   const $p = s => p.querySelector(s);
-  $p("#pxix").onclick = () => {
-    PXI.rec && pxiRecStop(), pxiReleaseAll(), PXI.open = !1, p.style.display = "none"
-  }, $p("#pxim1").onclick = () => {
+  $p("#pxix").onclick = pxiClose, $p("#pxim1").onclick = () => {
     pxiReleaseAll(), PXI.mode = "keys", pxiRender()
   }, $p("#pxim2").onclick = () => {
     pxiReleaseAll(), PXI.mode = "drums", pxiRender()
@@ -13216,7 +13227,7 @@ function applyRes() {
     t = 0 | +$("xh").value;
   e >= 64 && t >= 64 && (e !== W || t !== H) && (PS.w = e, PS.h = t, PS.ar = "custom", applyPS())
 }
-$("pdev").onclick = openDevelop, $("vinst").onclick = openInstruments, $("vmgsel").onchange = ev => {
+$("pdev").onclick = openDevelop, $("ainst").onclick = $("ainst2").onclick = openInstruments, $("vmgsel").onchange = ev => {
   const k = ev.target.value;
   ev.target.value = "", k && GFX.templates[k] && addGfxClip(GFX.templates[k][1], GFX.templates[k][0])
 }, $("vmgf").onchange = ev => {
@@ -17731,7 +17742,8 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
           "Photo: <b>Color mixer</b> (hue, saturation and luminance for eight colors) and <b>color grading</b> for shadows and highlights, inside the Develop panel.",
           "Photo: <b>local adjustments</b>. Limit any Develop settings to a linear gradient or a radial area, with feathering, invert and a Show mask preview.",
           "Photo: new <b>Healing brush</b> (J). Click a blemish and it samples a nearby area and matches the color and brightness, or Alt-click to choose the source yourself. Also <b>Red-eye removal</b> in the Develop menu: select the eyes first.",
-          "Video: <b>Instruments</b>. Play a piano and ten other instruments (electric piano, organ, synth, bass, pad, strings, guitar, marimba, bells, brass) and five drum kits on screen, with your computer keyboard, or with a MIDI device. Press Record to play the timeline and add your take to the audio track.",
+          "Audio: <b>Instruments</b> (button next to Record). Play a piano and ten other instruments (electric piano, organ, synth, bass, pad, strings, guitar, marimba, bells, brass) and five drum kits on screen, with your computer keyboard, or with a MIDI device. Press Record to play along with your tracks and add what you play as a new track.",
+          "Audio: you can now open a <b>video file</b> directly in the Audio editor to edit its sound.",
           "Video: <b>custom motion graphics</b>. The new + Motion graphic menu starts a graphic from shapes and text. Each shape has its own position, size, color, gradient, outline and animation (in, out and keep moving). Six starting templates, <b>Save template</b> and <b>Load graphic</b> let you reuse your work.",
           "Fonts: <b>Manage fonts</b> in Photo and Video. Add several font files at once, or drop them on the editor. Fonts are now remembered in this browser, and Chrome or Edge can use fonts installed on your computer. Video titles can also use Google fonts.",
           "Note: Photo layer masks, liquify and Premiere <code>.mogrt</code> templates are not included."
@@ -17741,7 +17753,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
       if (box && typeof WN !== "undefined") {
         box.innerHTML = `<h2>What's new</h2>
           <p>Everything added in this version. The latest release is at the top.</p>
-          <div class="px-note px-good"><b>PRO X 1.21 is here.</b> The editor is still a single file. This release adds a Lightroom-style Develop panel and a healing brush in Photo, instruments with recording and custom motion graphics in Video, and a font manager with installed-font support.</div>` +
+          <div class="px-note px-good"><b>PRO X 1.21 is here.</b> The editor is still a single file. This release adds a Lightroom-style Develop panel and a healing brush in Photo, instruments with recording in Audio, custom motion graphics in Video, and a font manager with installed-font support.</div>` +
           WN.map(([title, items]) => `<div class="wn"><h4>${esc(title)}</h4><ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul></div>`).join("");
       }
     } catch (e) { console.warn("PRO X: could not update What's new", e); }
@@ -22267,7 +22279,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
     setTimeout(() => {
       if (!localStorage.getItem("prox.greeted")) {
         LS.set("greeted", true);
-        say("PRO X 1.21 is ready. Try the new Develop panel in Photo, instruments and custom motion graphics in Video, and the font manager.");
+        say("PRO X 1.21 is ready. Try the new Develop panel in Photo, instruments in Audio, custom motion graphics in Video, and the font manager.");
       }
     }, 900);
   }
