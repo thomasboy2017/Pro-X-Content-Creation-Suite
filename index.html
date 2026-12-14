@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111418">
-<meta name="description" content="Studio Editor PRO X 1.21 - local-first photo, video, audio and 3D studio with perspective warping, RAW previews, video effects, 3D text, demos, captions, thumbnails, platform presets, watermarks and recovery snapshots.">
-<title>Studio Editor PRO X 1.21</title>
+<meta name="description" content="Studio Editor PRO X 2.0 - local-first photo, video, audio and 3D studio with perspective warping, RAW previews, video effects, 3D text, demos, captions, thumbnails, platform presets, watermarks and recovery snapshots.">
+<title>Studio Editor PRO X 2.0</title>
 <script>/* Usage statistics (optional, asks visitors first). Put your collector address here, for example "https://stats.example.com/collect". Leave it empty to keep the feature off. */window.PX_ANALYTICS_URL = "";</script>
 <style>
 :root{--bg:#1c1c1c;--p:#282828;--p2:#333;--ln:#0d0d0d;--tx:#d6d6d6;--mut:#8c8c8c;--ac:#378ef0;--ac2:#e8505b;color-scheme:dark}
@@ -736,8 +736,8 @@ body.px-compat .px-hub-panel.px-on{animation:none}
 <button class="tab" role="tab" aria-selected="false" data-t="video">Video</button>
 <button class="tab" role="tab" aria-selected="false" data-t="audio">Audio</button><button class="tab" role="tab" aria-selected="false" data-t="model">3D</button><button class="tab" role="tab" aria-selected="false" data-t="resources">Resources</button><button class="tab" role="tab" aria-selected="false" data-t="whatsnew">What's new</button><span style="flex:1"></span><select id="pxDemos" title="Load ready-made demo content or download the full demo project"><option value="">Demos…</option><option value="photo">Photo demo</option><option value="video">Video demo</option><option value="audio">Audio demo</option><option value="model">3D demo</option><option value="all">Load all four demos</option><option value="download">Download full .studio demo</option></select><select id="lvl" title="Workspace level: Simple, Advanced or Pro"><option value="1">Simple</option><option value="2">Advanced</option><option value="3">Pro</option></select><button id="projOpen" style="margin-left:8px" title="Open a saved project">Open project</button><button id="projSave" title="Save everything so you can keep editing later">Save project</button><input id="projFile" type="file" accept=".studio"><button id="helpbtn" style="margin-left:8px" title="How to use this editor">? Help</button><button id="fsbtn" style="margin-left:8px" title="Full screen">⛶ Full screen</button><button id="savebtn" class="p" style="margin-left:8px" title="Save or export the current work">Save file</button><button id="about" style="margin-left:8px">About</button></div>
 
-<section id="photo" class="on"><div class="mb"><div class="m"><button>File</button><div class="dd"><button id="pnewfile">New file…</button><label class="bt" for="pf" title="Images, Photoshop PSD/PSB composites, PDF-compatible AI and RAW camera previews">Open image, PSD, AI or RAW…</label><input id="pf" type="file" accept="image/*,.psd,.psb,.ai,.pdf,.dng,.cr2,.cr3,.nef,.arw,.raf,.rw2,.orf,.pef,.srw,.x3f,.raw"><label class="bt" for="pf2" title="Place an image, PSD composite, AI artboard or RAW preview as a new layer">Place image, PSD, AI or RAW as layer…</label><input id="pf2" type="file" accept="image/*,.psd,.psb,.ai,.pdf,.dng,.cr2,.cr3,.nef,.arw,.raf,.rw2,.orf,.pef,.srw,.x3f,.raw"><button id="pexp">Export PNG</button><button id="pjpg">Export JPG</button><button id="psendv">Send to Video library</button></div></div><div class="m"><button>Edit</button><div class="dd"><button data-a="undo">Undo (Ctrl+Z)</button><button data-a="redo">Redo (Ctrl+Y)</button><button data-a="fillfg">Fill with foreground</button><button data-a="fillbg">Fill with background</button><button data-a="copy">Copy (Ctrl+C)</button><button data-a="cut">Cut (Ctrl+X)</button><button data-a="paste">Paste (Ctrl+V)</button><button data-a="caf">Content-aware fill…</button><button data-a="clear">Clear (Delete)</button></div></div><div class="m"><button>Image</button><div class="dd"><button data-a="rcw">Rotate 90° clockwise</button><button data-a="rccw">Rotate 90° counter-clockwise</button><button data-a="r180">Rotate 180°</button><button data-a="fh">Flip horizontal</button><button data-a="fv">Flip vertical</button><button data-a="size">Image size…</button><button data-a="crop">Crop to selection</button><button data-a="auto">Auto levels</button><button data-a="cas">Content-aware scale…</button><button data-a="crar">Crop to aspect ratio…</button><button data-a="csz">Canvas size…</button><button data-a="rany">Rotate any angle…</button></div></div><div class="m"><button>Layer</button><div class="dd"><button data-a="lnew">New layer</button><button data-a="ldup">Duplicate layer</button><button data-a="ldel">Delete layer</button><button data-a="lmerge">Merge down</button><button data-a="lup">Move up</button><button data-a="ldn">Move down</button><button data-a="lshadow">Drop shadow on/off</button><button data-a="lcopy">New layer via copy</button><button data-a="lcut">New layer via cut</button><button data-a="lscale">Scale layer…</button></div></div><div class="m"><button>Select</button><div class="dd"><button data-a="all">All</button><button data-a="none">None</button><button data-a="inv">Invert</button><button data-a="feather">Feather</button></div></div><div class="m"><button>Filter</button><div class="dd"><button data-a="fblur">Gaussian blur</button><button data-a="fmotion">Motion blur…</button><button data-a="fglow">Glow</button><button data-a="fdenoise">Denoise</button><button data-a="fsharp">Sharpen</button><button data-a="fnoise">Add noise</button><button data-a="fpix">Pixelate</button><button data-a="femb">Emboss</button><button data-a="fedge">Edge detect</button><button data-a="fvig">Vignette</button><button data-a="fpost">Posterize</button><button data-a="finv">Invert colors</button><button data-a="fdes">Desaturate</button><button data-a="fsepia">Sepia</button><button data-a="fvintage">Vintage film</button><button data-a="fthresh">Threshold</button><button data-a="fsketch">Pencil sketch</button><button data-a="fduo">Duotone (FG and BG)</button><button data-a="fgmap">Gradient map</button><button data-a="fswirl">Swirl</button><button data-a="fwave">Wave</button><label class="bt" for="plutf">Load LUT (.cube)…</label><button data-a="flut">Apply LUT</button></div></div><div class="m"><button>Develop</button><div class="dd"><button id="pdev" title="Exposure, highlights, shadows, clarity, dehaze, color mixer, grading, local adjustments">Develop panel…</button><button data-a="fredeye">Red-eye removal (select the eyes first)</button></div></div></div>
-<div class="opt"><b id="tname">Brush</b><label>Size <input type="range" id="psz" min="1" max="200" value="16"><output id="pszo">16</output></label><label>Brush <select id="bty"><option value="round">Round</option><option value="soft">Soft</option><option value="airbrush">Airbrush</option><option value="pencil">Pencil</option><option value="marker">Marker</option><option value="calligraphy">Calligraphy</option><option value="chalk">Chalk</option><option value="spray">Spray</option><option value="watercolor">Watercolor</option><option value="bristle">Bristle</option></select></label><label>Hardness <input type="range" id="bhard" min="0" max="100" value="80"></label><label>Gradient <select id="gty"><option value="linear">Linear</option><option value="radial">Radial</option><option value="angle">Angle</option><option value="reflected">Reflected</option><option value="diamond">Diamond</option></select><select id="gpr"></select></label><label>Flow <input type="range" id="flow" min="5" max="100" value="100"></label><label>Ratio <select id="pratio"><option value="0">Free</option><option value="1:1">1:1</option><option value="4:3">4:3</option><option value="3:2">3:2</option><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="4:5">4:5</option></select></label><label>Tolerance <input type="range" id="tol" min="0" max="100" value="30"></label><label>Filter amount <input type="range" id="famt" min="1" max="100" value="30"></label></div>
+<section id="photo" class="on"><div class="mb"><div class="m"><button>File</button><div class="dd"><button id="pnewfile">New file…</button><label class="bt" for="pf" title="Images, Photoshop PSD/PSB composites, PDF-compatible AI and RAW camera previews">Open image, PSD, AI or RAW…</label><input id="pf" type="file" accept="image/*,.psd,.psb,.ai,.pdf,.dng,.cr2,.cr3,.nef,.arw,.raf,.rw2,.orf,.pef,.srw,.x3f,.raw"><label class="bt" for="pf2" title="Place an image, PSD composite, AI artboard or RAW preview as a new layer">Place image, PSD, AI or RAW as layer…</label><input id="pf2" type="file" accept="image/*,.psd,.psb,.ai,.pdf,.dng,.cr2,.cr3,.nef,.arw,.raf,.rw2,.orf,.pef,.srw,.x3f,.raw"><button id="pexp">Export PNG</button><button id="pjpg">Export JPG</button><button id="psendv">Send to Video library</button></div></div><div class="m"><button>Edit</button><div class="dd"><button data-a="undo">Undo (Ctrl+Z)</button><button data-a="redo">Redo (Ctrl+Y)</button><button data-a="fillfg">Fill with foreground</button><button data-a="fillbg">Fill with background</button><button data-a="copy">Copy (Ctrl+C)</button><button data-a="cut">Cut (Ctrl+X)</button><button data-a="paste">Paste (Ctrl+V)</button><button data-a="caf">Content-aware fill…</button><button data-a="clear">Clear (Delete)</button></div></div><div class="m"><button>Image</button><div class="dd"><button data-a="rcw">Rotate 90° clockwise</button><button data-a="rccw">Rotate 90° counter-clockwise</button><button data-a="r180">Rotate 180°</button><button data-a="fh">Flip horizontal</button><button data-a="fv">Flip vertical</button><button data-a="size">Image size…</button><button data-a="crop">Crop to selection</button><button data-a="auto">Auto levels</button><button data-a="cas">Content-aware scale…</button><button data-a="crar">Crop to aspect ratio…</button><button data-a="csz">Canvas size…</button><button data-a="rany">Rotate any angle…</button></div></div><div class="m"><button>Layer</button><div class="dd"><button data-a="lnew">New layer</button><button data-a="ldup">Duplicate layer</button><button data-a="ldel">Delete layer</button><button data-a="lmerge">Merge down</button><button data-a="lup">Move up</button><button data-a="ldn">Move down</button><button data-a="lshadow">Drop shadow on/off</button><button data-a="lcopy">New layer via copy</button><button data-a="lcut">New layer via cut</button><button data-a="lscale">Scale layer…</button></div></div><div class="m"><button>Select</button><div class="dd"><button data-a="all">All</button><button data-a="none">None</button><button data-a="inv">Invert</button><button data-a="feather">Feather</button></div></div><div class="m"><button>Filter</button><div class="dd"><button data-a="fblur">Gaussian blur</button><button data-a="fmotion">Motion blur…</button><button data-a="fglow">Glow</button><button data-a="fdenoise">Denoise</button><button data-a="fsharp">Sharpen</button><button data-a="fnoise">Add noise</button><button data-a="fpix">Pixelate</button><button data-a="femb">Emboss</button><button data-a="fedge">Edge detect</button><button data-a="fvig">Vignette</button><button data-a="fpost">Posterize</button><button data-a="finv">Invert colors</button><button data-a="fdes">Desaturate</button><button data-a="fsepia">Sepia</button><button data-a="fvintage">Vintage film</button><button data-a="fthresh">Threshold</button><button data-a="fsketch">Pencil sketch</button><button data-a="fduo">Duotone (FG and BG)</button><button data-a="fgmap">Gradient map</button><button data-a="fswirl">Swirl</button><button data-a="fwave">Wave</button><label class="bt" for="plutf">Load LUT (.cube)…</label><button data-a="flut">Apply LUT</button></div></div><div class="m"><button>Arrange</button><div class="dd"><button data-pxa="left">Align left edge to picture</button><button data-pxa="hcenter">Center horizontally</button><button data-pxa="right">Align right edge</button><button data-pxa="top">Align top edge</button><button data-pxa="vcenter">Center vertically</button><button data-pxa="bottom">Align bottom edge</button><button data-pxa="center" title="With a selection active, aligns to the selection instead">Center in the picture</button><button id="pxarul">Rulers and guides (Ctrl+R)</button><button id="pxasnap">Snap to guides and edges: on</button><button id="pxagc">Add guides at the center</button><button id="pxagx">Clear all guides</button><button id="pxasym">Symbols…</button><button id="pxaca">Clip art…</button></div></div><div class="m"><button>Develop</button><div class="dd"><button id="pdev" title="Exposure, highlights, shadows, clarity, dehaze, color mixer, grading, local adjustments">Develop panel…</button><button data-a="fredeye">Red-eye removal (select the eyes first)</button></div></div></div>
+<div class="opt"><b id="tname">Brush</b><label>Size <input type="range" id="psz" min="1" max="200" value="16"><output id="pszo">16</output></label><label>Brush <select id="bty"><option value="round">Round</option><option value="soft">Soft</option><option value="airbrush">Airbrush</option><option value="pencil">Pencil</option><option value="marker">Marker</option><option value="calligraphy">Calligraphy</option><option value="chalk">Chalk</option><option value="spray">Spray</option><option value="watercolor">Watercolor</option><option value="bristle">Bristle</option></select></label><label>Hardness <input type="range" id="bhard" min="0" max="100" value="80"></label><label>Gradient <select id="gty"><option value="linear">Linear</option><option value="radial">Radial</option><option value="angle">Angle</option><option value="reflected">Reflected</option><option value="diamond">Diamond</option></select><select id="gpr"></select></label><label>Flow <input type="range" id="flow" min="5" max="100" value="100"></label><label>Ratio <select id="pratio"><option value="0">Free</option><option value="1:1">1:1</option><option value="4:3">4:3</option><option value="3:2">3:2</option><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="4:5">4:5</option></select></label><label>Tolerance <input type="range" id="tol" min="0" max="100" value="30"></label><label title="Select only the connected area, like the magic wand"><input type="checkbox" id="pxcsc"> Connected only</label><label>Filter amount <input type="range" id="famt" min="1" max="100" value="30"></label></div>
 <div class="opt" id="ptoolopts" style="display:none">
 <span id="pcrophint" style="display:none;color:var(--mut);font-size:11px">Drag a rectangle on the picture to crop. The Ratio menu controls the aspect ratio.</span>
 <span id="ptransopts" style="display:none"><b>Transform layer</b><label>Scale <input type="range" id="ptranss" min="10" max="400" value="100"><output id="ptransso">100%</output></label><label>Rotate <input type="range" id="ptransr" min="-180" max="180" step="1" value="0"><output id="ptransro">0°</output></label><button id="pperspbtn" title="Warp this layer into a four-corner perspective">Perspective…</button><button id="ptransa" class="p">Apply transform</button><button id="ptransreset">Reset</button></span>
@@ -881,10 +881,10 @@ body.px-compat .px-hub-panel.px-on{animation:none}
 <dialog id="abt"><h3>Studio Editor</h3><p style="margin-bottom:12px">Created by Matthew J Thomas</p><button id="abtc" class="p">Close</button></dialog>
 <section id="model">
 <div class="mb">
-<div class="m"><button>File</button><div class="dd"><label class="bt" for="m3tex">Load texture image…</label><input id="m3tex" type="file" accept="image/*"><label class="bt" for="m3imp">Import 3D model (GLB / glTF)…</label><input id="m3imp" type="file" accept=".glb,.gltf,.bin,image/*" multiple><button id="m3png">Export render (PNG)</button><button id="m3obj" data-min="2">Export model (OBJ)</button></div></div>
+<div class="m"><button>File</button><div class="dd"><label class="bt" for="m3tex">Load texture image…</label><input id="m3tex" type="file" accept="image/*"><label class="bt" for="m3imp" title="Pick the model file. For OBJ, also pick its .mtl and texture images at the same time.">Import 3D model (GLB, glTF, OBJ, FBX, DAE, 3MF, STL, PLY, OFF)…</label><input id="m3imp" type="file" accept=".glb,.gltf,.bin,.obj,.mtl,.stl,.ply,.off,.dae,.3mf,.fbx,image/*" multiple><button id="m3png">Export render (PNG)</button><button id="m3obj" data-min="2">Export model (OBJ)</button></div></div>
 <div class="m"><button>Add</button><div class="dd"><button data-m="cube">Cube</button><button data-m="sphere">Sphere</button><button data-m="cylinder">Cylinder</button><button data-m="cone">Cone</button><button data-m="torus">Torus</button><button data-m="plane">Plane</button><button data-m="text">3D text</button><button data-m="point">Point light</button></div></div>
 <div class="m" data-min="2"><button>Effects</button><div class="dd"><button data-m="fire">Fire</button><button data-m="smoke">Smoke</button><button data-m="water">Water</button><button data-m="gun">Gunshot</button></div></div>
-<div class="m"><button>Send to</button><div class="dd"><button id="m3p">Photo (new layer)</button><button id="m3v">Video library (still)</button><button id="m3r" data-min="2">Video library (5 s clip)</button></div></div><label style="display:flex;align-items:center;gap:4px;padding:0 10px;color:var(--mut)">Render aspect <select id="m3ar"><option value="0">Fit window</option><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option><option value="4:3">4:3</option><option value="21:9">21:9</option></select></label><button id="m3fs" style="margin:3px 8px" title="Full screen viewport">⛶ Full screen</button>
+<div class="m"><button>Mesh</button><div class="dd"><button id="pxeedit" title="Select and edit the parts of the selected object">Edit mesh (Tab)</button><button id="pxev">Select vertices (1)</button><button id="pxee">Select edges (2)</button><button id="pxef">Select faces (3)</button></div></div><div class="m"><button>Game</button><div class="dd"><button id="g3play" title="Run your scene as a game in an isolated window">▶ Play test</button><button id="g3set">Game settings…</button><button id="g3start" title="Adds a small platformer level you can edit">Add starter level</button><button id="g3exp" title="One HTML file that runs in any modern browser">Export game (HTML)…</button></div></div><div class="m"><button>Send to</button><div class="dd"><button id="m3p">Photo (new layer)</button><button id="m3v">Video library (still)</button><button id="m3r" data-min="2">Video library (5 s clip)</button></div></div><label style="display:flex;align-items:center;gap:4px;padding:0 10px;color:var(--mut)">Render aspect <select id="m3ar"><option value="0">Fit window</option><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option><option value="4:3">4:3</option><option value="21:9">21:9</option></select></label><button id="m3fs" style="margin:3px 8px" title="Full screen viewport">⛶ Full screen</button>
 </div>
 <div class="body"><div class="cv3" id="m3wrap"><canvas id="m3c"></canvas></div>
 <div class="rp" style="width:290px"><div class="pn" style="height:150px;flex:none"><h4>Outliner</h4><div id="ol" style="overflow:auto"></div></div>
@@ -8163,12 +8163,13 @@ function renderText(e) {
   text.split("\n").forEach(para => {
     if (boxW > 0) {
       if (!para) return void lines.push("");
-      const words = para.split(/\s+/).filter(Boolean);
-      let line = "";
+      const words = para.split(" ");
+      let line = null;
       words.forEach(word => {
-        const test = line ? line + " " + word : word;
-        measure(test) <= boxW || !line ? line = test : (lines.push(line), line = word)
-      }), lines.push(line)
+        if (null === line) return void(line = word);
+        const test = line + " " + word;
+        measure(test) <= boxW ? line = test : (lines.push(line), line = word)
+      }), lines.push(null === line ? "" : line)
     } else lines.push(para)
   });
   lines.length || lines.push("");
@@ -9059,6 +9060,7 @@ const TL = [
     ["ell", "", "Elliptical marquee", "◯"],
     ["lasso", "L", "Lasso", "➰"],
     ["wand", "W", "Magic wand", "✦"],
+    ["colsel", "K", "Select by color (click a color; Shift adds, Alt subtracts)", "◐"],
     ["eye", "I", "Eyedropper", "✒"],
     ["brush", "B", "Brush", "✎"],
     ["erase", "E", "Eraser", "⌫"],
@@ -9631,6 +9633,8 @@ stack.onpointerdown = e => {
       for (let t = 0; t < e.length; t++) e[t] && a.data.fill(255, 4 * t, 4 * t + 4);
       t.putImageData(a, 0, 0)
     }, pd.mode), pd = null
+  } else if ("colsel" === tool) {
+    pxpColSel(a, o, pd.mode), pd = null
   } else if ("bucket" === tool) {
     beg();
     const e = flood(a, o, +$("tol").value),
@@ -9681,7 +9685,7 @@ stack.onpointerdown = e => {
     snap: snapFull()
   };
   else if ("move" === tool) {
-    beg();
+    beg(), pd.bb = PXP.snap ? pxpBounds(A()) : null;
     const e = tmpc(),
       t = e.getContext("2d");
     if (t.drawImage(A().c, 0, 0), pd.cp = e, hasSel) {
@@ -9700,15 +9704,16 @@ stack.onpointerdown = e => {
   else if (DAB.includes(tool)) dab(t);
   else if (pd.tm) {
     const e = pd.tm.l;
-    e.txt.x = pd.tm.ox + t[0] - pd.s[0], e.txt.y = pd.tm.oy + t[1] - pd.s[1], renderText(e)
+    e.txt.x = pd.tm.ox + t[0] - pd.s[0], e.txt.y = pd.tm.oy + t[1] - pd.s[1], renderText(e), pxpSnapText(e)
   } else if ("move" === tool) {
     const e = A().x,
-      a = Math.round(t[0] - pd.s[0]),
-      o = Math.round(t[1] - pd.s[1]);
+      sn = pxpSnapMove(Math.round(t[0] - pd.s[0]), Math.round(t[1] - pd.s[1])),
+      a = sn[0],
+      o = sn[1];
     e.clearRect(0, 0, pw, ph), pd.sel ? (e.drawImage(pd.cp, 0, 0), e.drawImage(pd.sel, a, o), smx.clearRect(0, 0, pw, ph), smx.drawImage(pd.sm, a, o), showSel()) : e.drawImage(pd.cp, a, o)
   } else prev()
 }, stack.onpointerup = () => {
-  if (!pd) return;
+  if (PXP.hit = null, !pd) return;
   const e = pd.s,
     t = pd.last;
   if (pd.pan) return stack.style.cursor = "grab", void(pd = null);
@@ -13003,6 +13008,3334 @@ function healAuto(t) {
 }
 
 
+/* 1.21 model import: OBJ (+MTL), STL and PLY are converted to a GLB in memory, so they use the same import, saving, rigging and game paths as glTF. */
+
+/* 2.0 more 3D formats: OFF, Collada (.dae), 3MF and binary FBX. All return the same "prims" the OBJ/STL/PLY importers return. */
+const pxFlatN = pos => {
+  const n = new Float32Array(pos.length);
+  for (let i = 0; i < pos.length; i += 9) {
+    const ux = pos[i + 3] - pos[i],
+      uy = pos[i + 4] - pos[i + 1],
+      uz = pos[i + 5] - pos[i + 2],
+      wx = pos[i + 6] - pos[i],
+      wy = pos[i + 7] - pos[i + 1],
+      wz = pos[i + 8] - pos[i + 2];
+    let x = uy * wz - uz * wy,
+      y = uz * wx - ux * wz,
+      z = ux * wy - uy * wx;
+    const L = Math.hypot(x, y, z) || 1;
+    x /= L, y /= L, z /= L;
+    for (let k = 0; k < 3; k++) n[i + 3 * k] = x, n[i + 3 * k + 1] = y, n[i + 3 * k + 2] = z
+  }
+  return n
+};
+const pxMat4 = {
+  id: () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+  mul: (a, b) => {
+    const o = new Array(16);
+    for (let r = 0; r < 4; r++)
+      for (let c = 0; c < 4; c++) o[4 * r + c] = a[4 * r] * b[c] + a[4 * r + 1] * b[4 + c] + a[4 * r + 2] * b[8 + c] + a[4 * r + 3] * b[12 + c];
+    return o
+  },
+  pt: (m, x, y, z) => [m[0] * x + m[1] * y + m[2] * z + m[3], m[4] * x + m[5] * y + m[6] * z + m[7], m[8] * x + m[9] * y + m[10] * z + m[11]],
+  dir: (m, x, y, z) => [m[0] * x + m[1] * y + m[2] * z, m[4] * x + m[5] * y + m[6] * z, m[8] * x + m[9] * y + m[10] * z],
+  trs: (t, r, s) => {
+    const [rx, ry, rz] = r.map(v => v * Math.PI / 180), cx = Math.cos(rx), sx = Math.sin(rx), cy = Math.cos(ry), sy = Math.sin(ry), cz = Math.cos(rz), sz = Math.sin(rz);
+    // R = Rz * Ry * Rx (FBX default XYZ order)
+    const m = [cz * cy, cz * sy * sx - sz * cx, cz * sy * cx + sz * sx, 0, sz * cy, sz * sy * sx + cz * cx, sz * sy * cx - cz * sx, 0, -sy, cy * sx, cy * cx, 0, 0, 0, 0, 1];
+    for (let i = 0; i < 3; i++) m[4 * i] *= s[0], m[4 * i + 1] *= s[1], m[4 * i + 2] *= s[2];
+    return m[3] = t[0], m[7] = t[1], m[11] = t[2], m
+  }
+};
+const pxZup = (p) => {
+  for (let i = 0; i < p.length; i += 3) {
+    const y = p[i + 1];
+    p[i + 1] = p[i + 2], p[i + 2] = -y
+  }
+};
+
+function pxParseOFF(text) {
+  const t = text.replace(/#.*$/gm, "").trim().split(/\s+/);
+  let i = 0;
+  const head = t[i++] || "";
+  if (!/^C?N?OFF$/.test(head)) throw new Error("not a valid OFF file");
+  const nv = +t[i++],
+    nf = +t[i++];
+  i++;
+  if (!(nv > 0 && nf >= 0)) throw new Error("not a valid OFF file");
+  const hasCol = /^C/.test(head),
+    V = [],
+    C = [];
+  for (let v = 0; v < nv; v++) {
+    V.push(+t[i++], +t[i++], +t[i++]), /N/.test(head) && (i += 3), hasCol && (C.push(+t[i++], +t[i++], +t[i++]), i++)
+  }
+  const pos = [],
+    col = [];
+  for (let f = 0; f < nf; f++) {
+    const n = +t[i++],
+      ids = [];
+    for (let k = 0; k < n; k++) ids.push(+t[i++]);
+    let fc = null;
+    if (hasCol && 0) fc = null;
+    for (let k = 1; k < n - 1; k++)
+      for (const id of [ids[0], ids[k], ids[k + 1]]) {
+        if (!(id >= 0 && id < nv)) continue;
+        pos.push(V[3 * id], V[3 * id + 1], V[3 * id + 2]), hasCol && col.push(C[3 * id], C[3 * id + 1], C[3 * id + 2])
+      }
+  }
+  pos.length -= pos.length % 9;
+  const p = new Float32Array(pos);
+  return [{
+    pos: p,
+    nor: pxFlatN(p),
+    col: hasCol && col.length >= p.length ? new Uint8Array(col.slice(0, p.length)) : null,
+    mat: {
+      name: "OFF",
+      color: [.8, .8, .85, 1],
+      rough: .6
+    }
+  }]
+}
+
+function pxParseDAE(text) {
+  const doc = new DOMParser().parseFromString(text, "application/xml");
+  if (doc.getElementsByTagName("parsererror").length) throw new Error("not a valid Collada file");
+  const els = (p, n) => [...p.getElementsByTagName(n)],
+    first = (p, n) => p.getElementsByTagName(n)[0],
+    nums = s => (s || "").trim().split(/\s+/).filter(Boolean).map(Number),
+    byId = {};
+  doc.querySelectorAll("[id]").forEach(e => byId[e.getAttribute("id")] = e);
+  const refId = s => (s || "").replace(/^#/, ""),
+    up = (first(doc, "up_axis") || {}).textContent || "Y_UP",
+    unit = +((first(doc, "unit") || {
+      getAttribute: () => 1
+    }).getAttribute("meter") || 1);
+  const effCol = {};
+  els(doc, "effect").forEach(e => {
+    const d = first(e, "diffuse"),
+      c = d && first(d, "color");
+    effCol[e.getAttribute("id")] = c ? nums(c.textContent) : [.8, .8, .8, 1]
+  });
+  const matCol = {};
+  els(doc, "material").forEach(m => {
+    const ie = first(m, "instance_effect");
+    matCol[m.getAttribute("id")] = effCol[refId(ie && ie.getAttribute("url"))] || [.8, .8, .8, 1]
+  });
+  const geoms = {};
+  els(doc, "geometry").forEach(g => {
+    const mesh = first(g, "mesh");
+    if (!mesh) return;
+    const src = {};
+    els(mesh, "source").forEach(s => {
+      const fa = first(s, "float_array"),
+        acc = first(s, "accessor");
+      src[s.getAttribute("id")] = {
+        a: nums(fa && fa.textContent),
+        st: +(acc && acc.getAttribute("stride") || 3)
+      }
+    });
+    const verts = first(mesh, "vertices"),
+      vpos = verts && els(verts, "input").find(i => "POSITION" === i.getAttribute("semantic")),
+      vid = verts && verts.getAttribute("id"),
+      prims = [];
+    for (const tag of ["triangles", "polylist", "polygons"])
+      for (const t of els(mesh, tag)) {
+        const inputs = els(t, "input").map(i => ({
+            sem: i.getAttribute("semantic"),
+            off: +i.getAttribute("offset"),
+            src: refId(i.getAttribute("source")),
+            set: i.getAttribute("set")
+          })),
+          stride = Math.max(...inputs.map(i => i.off)) + 1,
+          vin = inputs.find(i => "VERTEX" === i.sem),
+          nin = inputs.find(i => "NORMAL" === i.sem),
+          tin = inputs.find(i => "TEXCOORD" === i.sem);
+        if (!vin) continue;
+        const P = src[refId(vpos.getAttribute("source"))],
+          N = nin && src[nin.src],
+          TX = tin && src[tin.src];
+        let polys = [];
+        if ("triangles" === tag) {
+          const p = nums(first(t, "p").textContent);
+          for (let k = 0; k < p.length; k += 3 * stride) polys.push([0, 1, 2].map(j => p.slice(k + j * stride, k + (j + 1) * stride)))
+        } else if ("polylist" === tag) {
+          const vc = nums(first(t, "vcount").textContent),
+            p = nums(first(t, "p").textContent);
+          let k = 0;
+          for (const n of vc) {
+            const poly = [];
+            for (let j = 0; j < n; j++) poly.push(p.slice(k, k + stride)), k += stride;
+            polys.push(poly)
+          }
+        } else
+          for (const pe of els(t, "p")) {
+            const p = nums(pe.textContent),
+              poly = [];
+            for (let k = 0; k < p.length; k += stride) poly.push(p.slice(k, k + stride));
+            polys.push(poly)
+          }
+        const pos = [],
+          nor = [],
+          uv = [];
+        let anyN = !!N,
+          anyUV = !!TX;
+        for (const poly of polys)
+          for (let k = 1; k < poly.length - 1; k++)
+            for (const c of [poly[0], poly[k], poly[k + 1]]) {
+              const vi = c[vin.off];
+              pos.push(P.a[vi * P.st], P.a[vi * P.st + 1], P.a[vi * P.st + 2]), N ? nor.push(N.a[c[nin.off] * N.st], N.a[c[nin.off] * N.st + 1], N.a[c[nin.off] * N.st + 2]) : nor.push(0, 0, 0), TX ? uv.push(TX.a[c[tin.off] * TX.st], 1 - TX.a[c[tin.off] * TX.st + 1]) : uv.push(0, 0)
+            }
+        pos.length && prims.push({
+          pos: new Float32Array(pos),
+          nor: N ? new Float32Array(nor) : null,
+          uv: anyUV ? new Float32Array(uv) : null,
+          mat: t.getAttribute("material") || ""
+        })
+      }
+    geoms[g.getAttribute("id")] = prims
+  });
+  const out = [];
+  const walk = (node, parent) => {
+    let m = pxMat4.id();
+    for (const ch of node.children) {
+      const tag = ch.tagName,
+        v = nums(ch.textContent);
+      if ("matrix" === tag && 16 === v.length) m = pxMat4.mul(m, v);
+      else if ("translate" === tag) m = pxMat4.mul(m, [1, 0, 0, v[0], 0, 1, 0, v[1], 0, 0, 1, v[2], 0, 0, 0, 1]);
+      else if ("scale" === tag) m = pxMat4.mul(m, [v[0], 0, 0, 0, 0, v[1], 0, 0, 0, 0, v[2], 0, 0, 0, 0, 1]);
+      else if ("rotate" === tag) {
+        const [x, y, z, a] = v, L = Math.hypot(x, y, z) || 1, ux = x / L, uy = y / L, uz = z / L, c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), C = 1 - c;
+        m = pxMat4.mul(m, [c + ux * ux * C, ux * uy * C - uz * s, ux * uz * C + uy * s, 0, uy * ux * C + uz * s, c + uy * uy * C, uy * uz * C - ux * s, 0, uz * ux * C - uy * s, uz * uy * C + ux * s, c + uz * uz * C, 0, 0, 0, 0, 1])
+      }
+    }
+    const W = pxMat4.mul(parent, m);
+    for (const ig of [...node.children].filter(c => "instance_geometry" === c.tagName)) {
+      const prims = geoms[refId(ig.getAttribute("url"))] || [],
+        map = {};
+      els(ig, "instance_material").forEach(im => map[im.getAttribute("symbol")] = refId(im.getAttribute("target")));
+      for (const p of prims) {
+        const pos = new Float32Array(p.pos.length),
+          nor = p.nor ? new Float32Array(p.nor.length) : null;
+        for (let i = 0; i < p.pos.length; i += 3) {
+          const q = pxMat4.pt(W, p.pos[i], p.pos[i + 1], p.pos[i + 2]);
+          pos[i] = q[0] * unit, pos[i + 1] = q[1] * unit, pos[i + 2] = q[2] * unit;
+          if (nor) {
+            const d = pxMat4.dir(W, p.nor[i], p.nor[i + 1], p.nor[i + 2]),
+              L = Math.hypot(...d) || 1;
+            nor[i] = d[0] / L, nor[i + 1] = d[1] / L, nor[i + 2] = d[2] / L
+          }
+        }
+        if ("Z_UP" === up) pxZup(pos), nor && pxZup(nor);
+        const col = matCol[map[p.mat]] || [.8, .8, .8, 1];
+        out.push({
+          pos,
+          nor: nor || pxFlatN(pos),
+          uv: p.uv,
+          mat: {
+            name: p.mat || "material",
+            color: [col[0], col[1], col[2], col[3] == null ? 1 : col[3]],
+            rough: .7
+          }
+        })
+      }
+    }
+    for (const ch of [...node.children].filter(c => "node" === c.tagName)) walk(ch, W)
+  };
+  const vs = first(doc, "visual_scene");
+  if (!vs) throw new Error("the Collada file has no scene");
+  for (const n of [...vs.children].filter(c => "node" === c.tagName)) walk(n, pxMat4.id());
+  return out
+}
+async function pxInflate(bytes, raw) {
+  const ds = new DecompressionStream(raw ? "deflate-raw" : "deflate"),
+    w = ds.writable.getWriter();
+  w.write(bytes), w.close();
+  return new Uint8Array(await new Response(ds.readable).arrayBuffer())
+}
+async function pxUnzip(buf) {
+  const u8 = new Uint8Array(buf),
+    dv = new DataView(buf);
+  let e = u8.length - 22;
+  for (; e >= 0 && 101010256 !== dv.getUint32(e, !0);) e--;
+  if (e < 0) throw new Error("not a valid 3MF (zip) file");
+  const n = dv.getUint16(e + 10, !0);
+  let p = dv.getUint32(e + 16, !0);
+  const out = {};
+  for (let i = 0; i < n; i++) {
+    if (33639248 !== dv.getUint32(p, !0)) break;
+    const method = dv.getUint16(p + 10, !0),
+      csize = dv.getUint32(p + 20, !0),
+      nl = dv.getUint16(p + 28, !0),
+      el = dv.getUint16(p + 30, !0),
+      cl = dv.getUint16(p + 32, !0),
+      lo = dv.getUint32(p + 42, !0),
+      name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl)),
+      lnl = dv.getUint16(lo + 26, !0),
+      lel = dv.getUint16(lo + 28, !0),
+      ds = lo + 30 + lnl + lel,
+      data = u8.subarray(ds, ds + csize);
+    out[name] = 0 === method ? data : 8 === method ? await pxInflate(data, !0) : null, p += 46 + nl + el + cl
+  }
+  return out
+}
+async function pxParse3MF(buf) {
+  const z = await pxUnzip(buf),
+    key = Object.keys(z).find(k => /3D\/.*\.model$/i.test(k));
+  if (!key || !z[key]) throw new Error("the 3MF file has no model");
+  const doc = new DOMParser().parseFromString(new TextDecoder().decode(z[key]), "application/xml");
+  if (doc.getElementsByTagName("parsererror").length) throw new Error("not a valid 3MF file");
+  const els = (p, n) => [...p.getElementsByTagName(n)],
+    bases = {};
+  els(doc, "basematerials").forEach(b => bases[b.getAttribute("id")] = els(b, "base").map(x => {
+    const c = (x.getAttribute("displaycolor") || "#cccccc").replace("#", "");
+    return [parseInt(c.slice(0, 2), 16) / 255, parseInt(c.slice(2, 4), 16) / 255, parseInt(c.slice(4, 6), 16) / 255, c.length >= 8 ? parseInt(c.slice(6, 8), 16) / 255 : 1]
+  }));
+  const objs = {};
+  els(doc, "object").forEach(o => objs[o.getAttribute("id")] = o);
+  const tf = s => {
+      if (!s) return pxMat4.id();
+      const v = s.trim().split(/\s+/).map(Number);
+      return [v[0], v[3], v[6], v[9], v[1], v[4], v[7], v[10], v[2], v[5], v[8], v[11], 0, 0, 0, 1]
+    },
+    out = [],
+    emit = (o, M) => {
+      const mesh = els(o, "mesh")[0];
+      if (mesh) {
+        const V = els(mesh, "vertex").map(v => [+v.getAttribute("x"), +v.getAttribute("y"), +v.getAttribute("z")]),
+          groups = new Map();
+        els(mesh, "triangle").forEach(t => {
+          const pid = t.getAttribute("pid") || o.getAttribute("pid"),
+            pi = +(t.getAttribute("p1") || o.getAttribute("pindex") || 0),
+            col = pid && bases[pid] && bases[pid][pi] || [.8, .8, .8, 1],
+            k = col.join(","),
+            g = groups.get(k) || groups.set(k, {
+              col,
+              pos: []
+            }).get(k);
+          for (const a of ["v1", "v2", "v3"]) {
+            const v = V[+t.getAttribute(a)];
+            if (!v) return;
+            const q = pxMat4.pt(M, v[0], v[1], v[2]);
+            g.pos.push(q[0], q[1], q[2])
+          }
+        });
+        for (const g of groups.values()) {
+          const pos = new Float32Array(g.pos);
+          pxZup(pos), pos.length >= 9 && out.push({
+            pos,
+            nor: pxFlatN(pos),
+            mat: {
+              name: "3MF",
+              color: g.col,
+              rough: .6
+            }
+          })
+        }
+      }
+      for (const c of els(o, "component")) {
+        const t = objs[c.getAttribute("objectid")];
+        t && emit(t, pxMat4.mul(M, tf(c.getAttribute("transform"))))
+      }
+    },
+    items = els(doc, "item");
+  if (items.length)
+    for (const it of items) {
+      const o = objs[it.getAttribute("objectid")];
+      o && emit(o, tf(it.getAttribute("transform")))
+    } else Object.values(objs).forEach(o => emit(o, pxMat4.id()));
+  return out
+}
+async function pxParseFBX(buf) {
+  const u8 = new Uint8Array(buf),
+    dv = new DataView(buf);
+  if ("; FBX" === new TextDecoder().decode(u8.subarray(0, 5)) || !/^Kaydara FBX Binary/.test(new TextDecoder().decode(u8.subarray(0, 20)))) throw new Error("only binary FBX files are supported. Export it as binary FBX or as GLB");
+  const ver = dv.getUint32(23, !0),
+    w64 = ver >= 7500,
+    td = new TextDecoder();
+  let p = 27;
+  const rd = async () => {
+    const hl = w64 ? 25 : 13;
+    if (p + hl > u8.length) return null;
+    const end = w64 ? Number(dv.getBigUint64(p, !0)) : dv.getUint32(p, !0),
+      np = w64 ? Number(dv.getBigUint64(p + 8, !0)) : dv.getUint32(p + 4, !0),
+      nl = u8[p + hl - 1];
+    if (0 === end) return p += hl, null;
+    const node = {
+      name: td.decode(u8.subarray(p + hl, p + hl + nl)),
+      props: [],
+      kids: []
+    };
+    let q = p + hl + nl;
+    for (let i = 0; i < np; i++) {
+      const t = String.fromCharCode(u8[q++]);
+      if ("Y" === t) node.props.push(dv.getInt16(q, !0)), q += 2;
+      else if ("C" === t) node.props.push(u8[q++]);
+      else if ("I" === t) node.props.push(dv.getInt32(q, !0)), q += 4;
+      else if ("F" === t) node.props.push(dv.getFloat32(q, !0)), q += 4;
+      else if ("D" === t) node.props.push(dv.getFloat64(q, !0)), q += 8;
+      else if ("L" === t) node.props.push(Number(dv.getBigInt64(q, !0))), q += 8;
+      else if ("S" === t || "R" === t) {
+        const l = dv.getUint32(q, !0);
+        q += 4, node.props.push("S" === t ? td.decode(u8.subarray(q, q + l)) : u8.slice(q, q + l)), q += l
+      } else if ("fdlib".includes(t)) {
+        const n = dv.getUint32(q, !0),
+          enc = dv.getUint32(q + 4, !0),
+          cl = dv.getUint32(q + 8, !0);
+        q += 12;
+        const sz = {
+          f: 4,
+          d: 8,
+          l: 8,
+          i: 4,
+          b: 1
+        } [t];
+        let raw = u8.subarray(q, q + (enc ? cl : n * sz));
+        1 === enc && (raw = await pxInflate(raw, !1));
+        const ab = raw.buffer.slice(raw.byteOffset, raw.byteOffset + n * sz),
+          arr = "f" === t ? new Float32Array(ab) : "d" === t ? new Float64Array(ab) : "i" === t ? new Int32Array(ab) : "b" === t ? new Uint8Array(ab) : Array.from(new BigInt64Array(ab), Number);
+        node.props.push(arr), q += enc ? cl : n * sz
+      } else throw new Error("unknown FBX property type")
+    }
+    for (p = q; p < end;) {
+      const k = await rd();
+      if (!k) break;
+      node.kids.push(k)
+    }
+    return p = end, node
+  };
+  const roots = [];
+  for (; p < u8.length - 8;) {
+    const n = await rd();
+    if (!n) break;
+    roots.push(n)
+  }
+  const get = (n, name) => n.kids.find(k => k.name === name),
+    all = (n, name) => n.kids.filter(k => k.name === name),
+    obj = get({
+      kids: roots
+    }, "Objects"),
+    conns = get({
+      kids: roots
+    }, "Connections");
+  if (!obj) throw new Error("the FBX file has no objects");
+  const geos = {},
+    models = {},
+    mats = {};
+  for (const n of obj.kids) {
+    const id = n.props[0];
+    if ("Geometry" === n.name && "Mesh" === n.props[2]) geos[id] = n;
+    else if ("Model" === n.name) models[id] = n;
+    else if ("Material" === n.name) mats[id] = n
+  }
+  const parent = {},
+    mGeo = {},
+    mMat = {};
+  for (const c of conns ? all(conns, "C") : []) {
+    const [ty, a, b] = c.props;
+    if ("OO" !== ty) continue;
+    geos[a] && models[b] ? mGeo[b] = a : mats[a] && models[b] ? (mMat[b] = mMat[b] || []).push(a) : models[a] && (parent[a] = b)
+  }
+  const prop70 = (n, key) => {
+      const P = get(n, "Properties70"),
+        r = P && all(P, "P").find(x => x.props[0] === key);
+      return r ? r.props.slice(4, 7) : null
+    },
+    local = m => {
+      const t = prop70(m, "Lcl Translation") || [0, 0, 0],
+        r = prop70(m, "Lcl Rotation") || [0, 0, 0],
+        s = prop70(m, "Lcl Scaling") || [1, 1, 1];
+      return pxMat4.trs(t, r, s)
+    },
+    world = id => {
+      const m = models[id];
+      if (!m) return pxMat4.id();
+      return pxMat4.mul(parent[id] && models[parent[id]] ? world(parent[id]) : pxMat4.id(), local(m))
+    },
+    gs = get({
+      kids: roots
+    }, "GlobalSettings"),
+    gp = gs && get(gs, "Properties70"),
+    upA = gp && all(gp, "P").find(x => "UpAxis" === x.props[0]),
+    zup = upA && 2 === upA.props[4],
+    out = [];
+  for (const [mid, gid] of Object.entries(mGeo)) {
+    const g = geos[gid],
+      W = world(+mid),
+      V = get(g, "Vertices").props[0],
+      PI = get(g, "PolygonVertexIndex").props[0],
+      ne = get(g, "LayerElementNormal"),
+      ue = get(g, "LayerElementUV"),
+      me = get(g, "LayerElementMaterial"),
+      N = ne && get(ne, "Normals") && get(ne, "Normals").props[0],
+      NI = ne && get(ne, "NormalsIndex") && get(ne, "NormalsIndex").props[0],
+      nMap = ne && get(ne, "MappingInformationType") && get(ne, "MappingInformationType").props[0],
+      UVs = ue && get(ue, "UV") && get(ue, "UV").props[0],
+      UI = ue && get(ue, "UVIndex") && get(ue, "UVIndex").props[0],
+      MI = me && get(me, "Materials") && get(me, "Materials").props[0],
+      groups = new Map();
+    let poly = [],
+      pvi = 0,
+      pi = 0;
+    const flush = () => {
+      const mi = MI ? MI.length === 1 ? MI[0] : MI[pi] || 0 : 0;
+      let gr = groups.get(mi);
+      gr || groups.set(mi, gr = {
+        pos: [],
+        nor: [],
+        uv: [],
+        n: !!N,
+        u: !!UVs
+      });
+      for (let k = 1; k < poly.length - 1; k++)
+        for (const c of [poly[0], poly[k], poly[k + 1]]) {
+          const q = pxMat4.pt(W, V[3 * c.v], V[3 * c.v + 1], V[3 * c.v + 2]);
+          if (gr.pos.push(q[0], q[1], q[2]), N) {
+            const ni = "ByPolygonVertex" === nMap ? NI ? NI[c.pv] : c.pv : c.v,
+              d = pxMat4.dir(W, N[3 * ni], N[3 * ni + 1], N[3 * ni + 2]),
+              L = Math.hypot(...d) || 1;
+            gr.nor.push(d[0] / L, d[1] / L, d[2] / L)
+          }
+          if (UVs) {
+            const ui = UI ? UI[c.pv] : c.pv;
+            gr.uv.push(UVs[2 * ui], 1 - UVs[2 * ui + 1])
+          }
+        }
+      poly = [], pi++
+    };
+    for (let i = 0; i < PI.length; i++) {
+      let v = PI[i];
+      const last = v < 0;
+      last && (v = ~v), poly.push({
+        v,
+        pv: pvi++
+      }), last && flush()
+    }
+    const ms = (mMat[mid] || []).map(id => mats[id]);
+    for (const [mi, gr] of groups) {
+      const pos = new Float32Array(gr.pos),
+        nor = gr.n ? new Float32Array(gr.nor) : null,
+        m = ms[mi],
+        dc = m && (prop70(m, "DiffuseColor") || prop70(m, "Diffuse")) || [.8, .8, .8];
+      zup && (pxZup(pos), nor && pxZup(nor)), pos.length >= 9 && out.push({
+        pos,
+        nor: nor || pxFlatN(pos),
+        uv: gr.u ? new Float32Array(gr.uv) : null,
+        mat: {
+          name: m ? String(m.props[1]).split("\0")[0] : "material",
+          color: [dc[0], dc[1], dc[2], 1],
+          rough: .7
+        }
+      })
+    }
+  }
+  return out
+}
+
+
+const PX3D = (() => {
+  const ext = n => (String(n).match(/\.([^.]+)$/) || [, ""])[1].toLowerCase(),
+    base = n => String(n).replace(/^.*[\\/]/, ""),
+    dec = new TextDecoder();
+
+  function parseMTL(text) {
+    const mats = {};
+    let cur = null;
+    for (const raw of text.split(/\r?\n/)) {
+      const l = raw.trim();
+      if (!l || "#" === l[0]) continue;
+      const p = l.split(/\s+/),
+        k = p[0].toLowerCase(),
+        num = (a, d) => Number.isFinite(+a) ? +a : d;
+      if ("newmtl" === k) cur = mats[p.slice(1).join(" ")] = {
+        kd: [.8, .8, .8],
+        d: 1,
+        ke: [0, 0, 0],
+        ns: 100,
+        map: ""
+      };
+      else if (cur) "kd" === k ? cur.kd = [num(p[1], .8), num(p[2], .8), num(p[3], .8)] : "ke" === k ? cur.ke = [num(p[1], 0), num(p[2], 0), num(p[3], 0)] : "d" === k ? cur.d = num(p[1], 1) : "tr" === k ? cur.d = 1 - num(p[1], 0) : "ns" === k ? cur.ns = num(p[1], 100) : "map_kd" === k && (cur.map = p[p.length - 1])
+    }
+    return mats
+  }
+
+  function parseOBJ(text, mtls) {
+    const V = [],
+      VT = [],
+      VN = [],
+      groups = new Map();
+    let cur = "default";
+    const grp = m => {
+        let g = groups.get(m);
+        return g || groups.set(m, g = {
+          pos: [],
+          nor: [],
+          uv: [],
+          vi: [],
+          anyUV: !1
+        }), g
+      },
+      ix = (s, n) => {
+        const i = parseInt(s, 10);
+        return i < 0 ? n + i : i - 1
+      },
+      acc = [];
+    for (const raw of text.split(/\r?\n/)) {
+      const l = raw.trim();
+      if (!l || "#" === l[0]) continue;
+      const p = l.split(/\s+/),
+        k = p[0];
+      if ("v" === k) V.push(+p[1] || 0, +p[2] || 0, +p[3] || 0);
+      else if ("vt" === k) VT.push(+p[1] || 0, +p[2] || 0);
+      else if ("vn" === k) VN.push(+p[1] || 0, +p[2] || 0, +p[3] || 0);
+      else if ("usemtl" === k) cur = p.slice(1).join(" ") || "default";
+      else if ("f" === k) {
+        const vs = p.slice(1).map(t => {
+          const s = t.split("/");
+          return {
+            v: ix(s[0], V.length / 3),
+            t: s[1] ? ix(s[1], VT.length / 2) : -1,
+            n: s[2] ? ix(s[2], VN.length / 3) : -1
+          }
+        }).filter(o => o.v >= 0 && 3 * o.v < V.length);
+        for (let i = 1; i < vs.length - 1; i++) {
+          const tri = [vs[0], vs[i], vs[i + 1]],
+            g = grp(cur);
+          let fn = null;
+          if (tri.some(o => o.n < 0 || 3 * o.n >= VN.length)) {
+            const a = tri.map(o => [V[3 * o.v], V[3 * o.v + 1], V[3 * o.v + 2]]),
+              u = [a[1][0] - a[0][0], a[1][1] - a[0][1], a[1][2] - a[0][2]],
+              w = [a[2][0] - a[0][0], a[2][1] - a[0][1], a[2][2] - a[0][2]];
+            fn = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+            for (const o of tri)
+              if (o.n < 0 || 3 * o.n >= VN.length) {
+                const q = acc[o.v] || (acc[o.v] = [0, 0, 0]);
+                q[0] += fn[0], q[1] += fn[1], q[2] += fn[2]
+              }
+          }
+          for (const o of tri) {
+            g.pos.push(V[3 * o.v], V[3 * o.v + 1], V[3 * o.v + 2]);
+            if (o.n >= 0 && 3 * o.n < VN.length) g.nor.push(VN[3 * o.n], VN[3 * o.n + 1], VN[3 * o.n + 2]), g.vi.push(-1);
+            else g.nor.push(0, 0, 0), g.vi.push(o.v);
+            o.t >= 0 && 2 * o.t < VT.length ? (g.uv.push(VT[2 * o.t], 1 - VT[2 * o.t + 1]), g.anyUV = !0) : g.uv.push(0, 0)
+          }
+        }
+      }
+    }
+    const prims = [];
+    for (const [m, g] of groups) {
+      if (g.pos.length < 9) continue;
+      for (let i = 0; i < g.vi.length; i++)
+        if (g.vi[i] >= 0) {
+          const q = acc[g.vi[i]] || [0, 1, 0],
+            L = Math.hypot(q[0], q[1], q[2]) || 1;
+          g.nor[3 * i] = q[0] / L, g.nor[3 * i + 1] = q[1] / L, g.nor[3 * i + 2] = q[2] / L
+        }
+      const d = mtls[m];
+      prims.push({
+        pos: new Float32Array(g.pos),
+        nor: new Float32Array(g.nor),
+        uv: g.anyUV ? new Float32Array(g.uv) : null,
+        mat: d ? {
+          name: m,
+          color: [...d.kd, d.d],
+          emissive: d.ke,
+          rough: Math.max(.15, 1 - Math.sqrt(Math.min(1000, Math.max(0, d.ns)) / 1000)),
+          tex: g.anyUV ? d.map : ""
+        } : {
+          name: m,
+          color: [.8, .8, .8, 1],
+          rough: .8
+        }
+      })
+    }
+    return prims
+  }
+
+  function flatNormals(pos) {
+    const n = new Float32Array(pos.length);
+    for (let i = 0; i < pos.length; i += 9) {
+      const ux = pos[i + 3] - pos[i],
+        uy = pos[i + 4] - pos[i + 1],
+        uz = pos[i + 5] - pos[i + 2],
+        wx = pos[i + 6] - pos[i],
+        wy = pos[i + 7] - pos[i + 1],
+        wz = pos[i + 8] - pos[i + 2];
+      let x = uy * wz - uz * wy,
+        y = uz * wx - ux * wz,
+        z = ux * wy - uy * wx;
+      const L = Math.hypot(x, y, z) || 1;
+      x /= L, y /= L, z /= L;
+      for (let k = 0; k < 3; k++) n[i + 3 * k] = x, n[i + 3 * k + 1] = y, n[i + 3 * k + 2] = z
+    }
+    return n
+  }
+
+  function parseSTL(buf) {
+    const dv = new DataView(buf),
+      pos = [];
+    let isBin = !1;
+    if (buf.byteLength > 84) {
+      const n = dv.getUint32(80, !0);
+      isBin = buf.byteLength === 84 + 50 * n
+    }
+    if (isBin) {
+      const n = dv.getUint32(80, !0);
+      for (let i = 0; i < n; i++) {
+        const o = 84 + 50 * i + 12;
+        for (let v = 0; v < 3; v++)
+          for (let c = 0; c < 3; c++) pos.push(dv.getFloat32(o + 12 * v + 4 * c, !0))
+      }
+    } else {
+      const re = /vertex\s+([-+0-9.eE]+)\s+([-+0-9.eE]+)\s+([-+0-9.eE]+)/g,
+        t = dec.decode(buf);
+      let m;
+      for (; m = re.exec(t);) pos.push(+m[1], +m[2], +m[3])
+    }
+    pos.length % 9 && pos.length--, pos.length % 9 && (pos.length -= pos.length % 9);
+    // STL is normally Z-up; glTF and this editor are Y-up
+    for (let i = 0; i < pos.length; i += 3) {
+      const y = pos[i + 1];
+      pos[i + 1] = pos[i + 2], pos[i + 2] = -y
+    }
+    const p = new Float32Array(pos);
+    return [{
+      pos: p,
+      nor: flatNormals(p),
+      mat: {
+        name: "STL",
+        color: [.75, .78, .85, 1],
+        rough: .55
+      }
+    }]
+  }
+
+  const PT = {
+    char: [1, "getInt8"],
+    int8: [1, "getInt8"],
+    uchar: [1, "getUint8"],
+    uint8: [1, "getUint8"],
+    short: [2, "getInt16"],
+    int16: [2, "getInt16"],
+    ushort: [2, "getUint16"],
+    uint16: [2, "getUint16"],
+    int: [4, "getInt32"],
+    int32: [4, "getInt32"],
+    uint: [4, "getUint32"],
+    uint32: [4, "getUint32"],
+    float: [4, "getFloat32"],
+    float32: [4, "getFloat32"],
+    double: [8, "getFloat64"],
+    float64: [8, "getFloat64"]
+  };
+
+  function parsePLY(buf) {
+    const u8 = new Uint8Array(buf);
+    let he = -1;
+    const key = "end_header";
+    for (let i = 0; i < Math.min(u8.length - 10, 20000); i++) {
+      let ok = !0;
+      for (let k = 0; k < 10; k++)
+        if (u8[i + k] !== key.charCodeAt(k)) {
+          ok = !1;
+          break
+        }
+      if (ok) {
+        he = i;
+        break
+      }
+    }
+    if (he < 0) throw new Error("not a valid PLY file");
+    let bs = he + 10;
+    "\r" === String.fromCharCode(u8[bs]) && bs++, "\n" === String.fromCharCode(u8[bs]) && bs++;
+    const head = dec.decode(u8.subarray(0, he)).split(/\r?\n/),
+      els = [];
+    let fmt = "ascii";
+    for (const l of head) {
+      const p = l.trim().split(/\s+/);
+      "format" === p[0] ? fmt = p[1] : "element" === p[0] ? els.push({
+        name: p[1],
+        n: +p[2],
+        props: []
+      }) : "property" === p[0] && els.length && ("list" === p[1] ? els[els.length - 1].props.push({
+        list: !0,
+        ct: p[2],
+        it: p[3],
+        name: p[4]
+      }) : els[els.length - 1].props.push({
+        t: p[1],
+        name: p[2]
+      }))
+    }
+    const ascii = "ascii" === fmt,
+      le = "binary_big_endian" !== fmt,
+      dv = new DataView(buf);
+    let off = bs,
+      toks = null,
+      ti = 0;
+    if (ascii) toks = dec.decode(u8.subarray(bs)).split(/\s+/).filter(Boolean);
+    const rd = t => {
+      if (ascii) return +toks[ti++];
+      const [s, f] = PT[t] || PT.float, v = dv[f](off, le);
+      return off += s, v
+    };
+    let verts = null,
+      tris = [];
+    for (const el of els) {
+      if ("vertex" === el.name) {
+        verts = {
+          n: el.n,
+          cols: {}
+        };
+        for (const p of el.props) verts.cols[p.name] = new Float64Array(el.n);
+        for (let i = 0; i < el.n; i++)
+          for (const p of el.props)
+            if (p.list) {
+              const c = rd(p.ct);
+              for (let k = 0; k < c; k++) rd(p.it)
+            } else verts.cols[p.name][i] = rd(p.t)
+      } else if ("face" === el.name) {
+        for (let i = 0; i < el.n; i++)
+          for (const p of el.props)
+            if (p.list) {
+              const c = rd(p.ct),
+                ids = [];
+              for (let k = 0; k < c; k++) ids.push(rd(p.it));
+              if (/vertex_ind/.test(p.name))
+                for (let k = 1; k < ids.length - 1; k++) tris.push(ids[0], ids[k], ids[k + 1])
+            } else rd(p.t)
+      } else
+        for (let i = 0; i < el.n; i++)
+          for (const p of el.props)
+            if (p.list) {
+              const c = rd(p.ct);
+              for (let k = 0; k < c; k++) rd(p.it)
+            } else rd(p.t)
+    }
+    if (!verts || !verts.cols.x) throw new Error("PLY has no vertices");
+    const C = verts.cols,
+      pos = [],
+      nor = [],
+      col = [],
+      uv = [],
+      hasN = !!C.nx,
+      hasC = !!C.red,
+      uc = C.u || C.s,
+      vc = C.v || C.t;
+    const src = tris.length ? tris : Array.from({
+      length: verts.n - verts.n % 3
+    }, (_, i) => i);
+    for (const i of src) {
+      if (i >= verts.n) continue;
+      pos.push(C.x[i], C.y[i], C.z[i]), hasN && nor.push(C.nx[i], C.ny[i], C.nz[i]), hasC && col.push(Math.min(255, Math.max(0, C.red[i])), Math.min(255, Math.max(0, C.green[i])), Math.min(255, Math.max(0, C.blue[i]))), uc && uv.push(uc[i], 1 - vc[i])
+    }
+    pos.length -= pos.length % 9;
+    const p = new Float32Array(pos),
+      cnt = p.length / 3;
+    return [{
+      pos: p,
+      nor: hasN ? new Float32Array(nor.slice(0, p.length)) : flatNormals(p),
+      col: hasC ? new Uint8Array(col.slice(0, 3 * cnt)) : null,
+      uv: uc ? new Float32Array(uv.slice(0, 2 * cnt)) : null,
+      mat: {
+        name: "PLY",
+        color: [.85, .85, .85, 1],
+        rough: .6
+      }
+    }]
+  }
+
+  function toGLB(prims, images) {
+    const bins = [],
+      views = [],
+      accs = [];
+    let off = 0;
+    const addBytes = (b, target) => {
+        const pad = (4 - b.byteLength % 4) % 4;
+        bins.push(b), pad && bins.push(new Uint8Array(pad));
+        const o = {
+          buffer: 0,
+          byteOffset: off,
+          byteLength: b.byteLength
+        };
+        return target && (o.target = target), views.push(o), off += b.byteLength + pad, views.length - 1
+      },
+      addAcc = (arr, ctype, type, count, extra) => {
+        const bv = addBytes(new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength), 34962);
+        return accs.push(Object.assign({
+          bufferView: bv,
+          componentType: ctype,
+          count,
+          type
+        }, extra || {})), accs.length - 1
+      },
+      mats = [],
+      textures = [],
+      imgs = [],
+      imgIx = {},
+      primitives = [];
+    for (const p of prims) {
+      const n = p.pos.length / 3,
+        mn = [1 / 0, 1 / 0, 1 / 0],
+        mx = [-1 / 0, -1 / 0, -1 / 0];
+      for (let i = 0; i < p.pos.length; i += 3)
+        for (let c = 0; c < 3; c++) {
+          const v = p.pos[i + c];
+          v < mn[c] && (mn[c] = v), v > mx[c] && (mx[c] = v)
+        }
+      const attrs = {
+        POSITION: addAcc(p.pos, 5126, "VEC3", n, {
+          min: mn,
+          max: mx
+        })
+      };
+      p.nor && (attrs.NORMAL = addAcc(p.nor, 5126, "VEC3", n)), p.uv && (attrs.TEXCOORD_0 = addAcc(p.uv, 5126, "VEC2", n)), p.col && (attrs.COLOR_0 = addAcc(p.col, 5121, "VEC3", n, {
+        normalized: !0
+      }));
+      const m = p.mat || {},
+        mat = {
+          name: m.name || "material",
+          pbrMetallicRoughness: {
+            baseColorFactor: (m.color || [.8, .8, .8, 1]).map(v => Math.min(1, Math.max(0, v))),
+            metallicFactor: 0,
+            roughnessFactor: m.rough == null ? .8 : m.rough
+          },
+          doubleSided: !0
+        };
+      if (m.emissive && m.emissive.some(v => v > 0) && (mat.emissiveFactor = m.emissive.map(v => Math.min(1, v))), m.color && m.color[3] < .999 && (mat.alphaMode = "BLEND"), m.tex && images) {
+        const im = images[base(m.tex).toLowerCase()];
+        if (im) {
+          null == imgIx[im.name] && (imgs.push({
+            bufferView: addBytes(im.bytes),
+            mimeType: im.mime
+          }), imgIx[im.name] = imgs.length - 1, textures.push({
+            source: imgs.length - 1,
+            sampler: 0
+          })), mat.pbrMetallicRoughness.baseColorTexture = {
+            index: imgIx[im.name]
+          }
+        }
+      }
+      mats.push(mat), primitives.push({
+        attributes: attrs,
+        material: mats.length - 1,
+        mode: 4
+      })
+    }
+    const json = {
+        asset: {
+          version: "2.0",
+          generator: "Studio Editor PRO X"
+        },
+        scene: 0,
+        scenes: [{
+          nodes: [0]
+        }],
+        nodes: [{
+          mesh: 0,
+          name: "model"
+        }],
+        meshes: [{
+          primitives
+        }],
+        materials: mats,
+        accessors: accs,
+        bufferViews: views,
+        buffers: [{
+          byteLength: off
+        }]
+      },
+      enc = new TextEncoder();
+    textures.length && (json.textures = textures, json.images = imgs, json.samplers = [{
+      magFilter: 9729,
+      minFilter: 9987,
+      wrapS: 10497,
+      wrapT: 10497
+    }]);
+    let jb = enc.encode(JSON.stringify(json));
+    const jp = (4 - jb.length % 4) % 4,
+      jbuf = new Uint8Array(jb.length + jp).fill(32);
+    jbuf.set(jb);
+    const total = 12 + 8 + jbuf.length + 8 + off,
+      out = new Uint8Array(total),
+      dv = new DataView(out.buffer);
+    dv.setUint32(0, 1179937895, !0), dv.setUint32(4, 2, !0), dv.setUint32(8, total, !0), dv.setUint32(12, jbuf.length, !0), dv.setUint32(16, 1313821514, !0), out.set(jbuf, 20);
+    let o = 20 + jbuf.length;
+    dv.setUint32(o, off, !0), dv.setUint32(o + 4, 5130562, !0), o += 8;
+    for (const b of bins) out.set(b, o), o += b.byteLength + 0;
+    return out
+  }
+
+  async function convert(files) {
+    const main = files.find(f => /\.(obj|stl|ply|off|dae|3mf|fbx)$/i.test(f.name));
+    if (!main) {
+      const bad = files.find(f => /\.(3ds|blend|usdz|abc|max|c4d|skp|lwo|x3d|wrl)$/i.test(f.name));
+      if (bad) throw new Error("." + ext(bad.name) + " files are not supported. Export it as GLB first (in Blender: File > Export > glTF 2.0) and import that.");
+      return files
+    }
+    const e = ext(main.name),
+      name = base(main.name).replace(/\.[^.]+$/, "");
+    let prims;
+    const imgs = {};
+    for (const f of files) {
+      const x = ext(f.name);
+      /^(png|jpe?g|webp|gif|bmp)$/.test(x) && (imgs[base(f.name).toLowerCase()] = {
+        name: base(f.name).toLowerCase(),
+        bytes: new Uint8Array(await f.arrayBuffer()),
+        mime: "png" === x ? "image/png" : "webp" === x ? "image/webp" : "image/jpeg"
+      })
+    }
+    if ("obj" === e) {
+      const mtls = {};
+      for (const f of files) "mtl" === ext(f.name) && Object.assign(mtls, parseMTL(await f.text()));
+      prims = parseOBJ(await main.text(), mtls)
+    } else prims = "stl" === e ? parseSTL(await main.arrayBuffer()) : "ply" === e ? parsePLY(await main.arrayBuffer()) : "off" === e ? pxParseOFF(await main.text()) : "dae" === e ? pxParseDAE(await main.text()) : "3mf" === e ? await pxParse3MF(await main.arrayBuffer()) : await pxParseFBX(await main.arrayBuffer());
+    if (prims = prims.filter(p => p.pos.length >= 9), !prims.length) throw new Error("the file has no triangles to import");
+    const tri = prims.reduce((s, p) => s + p.pos.length / 9, 0);
+    if (tri > 3e6) throw new Error("the model has " + Math.round(tri / 1e3) + "k triangles, which is too many for the browser. Simplify it first.");
+    const glb = toGLB(prims, imgs);
+    return [new File([glb], name + ".glb", {
+      type: "model/gltf-binary"
+    })]
+  }
+  return {
+    convert,
+    parseOBJ,
+    parseMTL,
+    parseSTL,
+    parsePLY,
+    toGLB
+  }
+})();
+window.pxConvert3D = PX3D.convert;
+
+
+/* 1.21 game runtime. This one function runs the play test and is copied word for word into exported games, so the two always behave the same. */
+function pxGameMain(CFG, SJ) {
+  "use strict";
+  const T = THREE,
+    doc = document,
+    V3 = T.Vector3,
+    bs = doc.body.style;
+  doc.title = CFG.title || "Game", bs.margin = "0", bs.overflow = "hidden", bs.background = "#000", bs.fontFamily = "system-ui,-apple-system,Segoe UI,sans-serif", bs.touchAction = "none", bs.userSelect = bs.webkitUserSelect = "none";
+  const cv = doc.createElement("canvas");
+  cv.style.cssText = "display:block;width:100vw;height:100vh;outline:none", cv.tabIndex = 0, doc.body.append(cv);
+  let R;
+  try {
+    R = new T.WebGLRenderer({
+      canvas: cv,
+      antialias: !0
+    })
+  } catch (e) {
+    doc.body.innerHTML = '<p style="color:#fff;padding:20px;font:16px system-ui">This device cannot run 3D graphics (WebGL is not available).</p>';
+    return
+  }
+  R.shadowMap.enabled = !0, R.shadowMap.type = T.PCFSoftShadowMap, R.toneMapping = T.ACESFilmicToneMapping, R.outputEncoding = T.sRGBEncoding, R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const scene = new T.ObjectLoader().parse(SJ);
+  (CFG.skip || []).forEach(id => {
+    const o = scene.getObjectByProperty("uuid", id);
+    o && o.parent && o.parent.remove(o)
+  }), scene.background = new T.Color(CFG.bg || "#1b1f2a");
+  const cam = new T.PerspectiveCamera("first" === CFG.cam ? 75 : 60, 1, .05, 1e3);
+  scene.updateMatrixWorld(!0);
+  let sun = null;
+  scene.traverse(o => {
+    o.isDirectionalLight && !sun && (sun = o)
+  });
+  const sunOff = sun ? sun.position.clone() : null;
+  if (sun) {
+    scene.add(sun.target), sun.target.position.set(0, 0, 0), sun.castShadow = !0;
+    const sc = sun.shadow.camera;
+    sc.left = sc.bottom = -26, sc.right = sc.top = 26, sc.near = .5, sc.far = 90, sc.updateProjectionMatrix(), sun.shadow.bias = -4e-4, sun.shadow.normalBias = .04, sun.shadow.mapSize.set(2048, 2048)
+  }
+  const L = {
+    solid: [],
+    platform: [],
+    collect: [],
+    enemy: [],
+    hazard: [],
+    goal: []
+  };
+  let P = null;
+  scene.children.slice().forEach(o => {
+    const g = o.userData && o.userData.game;
+    if (!g || !g.role || "none" === g.role) return;
+    const e = {
+      o,
+      g,
+      box: (new T.Box3).setFromObject(o),
+      start: o.position.clone(),
+      rot: o.rotation.y,
+      alive: !0,
+      prev: o.position.clone(),
+      delta: new V3
+    };
+    "player" === g.role ? P = P || e : L[g.role] && L[g.role].push(e)
+  });
+  const el = (css, html) => {
+      const d = doc.createElement("div");
+      return d.style.cssText = css, html && (d.textContent = html), doc.body.append(d), d
+    },
+    hud = el("position:fixed;left:12px;top:10px;color:#fff;font:600 17px system-ui;text-shadow:0 1px 3px #000;pointer-events:none;white-space:pre"),
+    hint = el("position:fixed;left:12px;bottom:10px;color:#fffc;font:13px system-ui;text-shadow:0 1px 3px #000;pointer-events:none"),
+    note = el("position:fixed;left:50%;top:18%;transform:translateX(-50%);color:#fff;font:600 18px system-ui;text-shadow:0 1px 4px #000;pointer-events:none;opacity:0;transition:opacity .3s;text-align:center"),
+    card = el("position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#000a;color:#fff;font-family:system-ui;text-align:center;z-index:5");
+  if (!P) return hud.textContent = "", card.style.display = "flex", card.innerHTML = '<div style="max-width:420px;padding:24px"><h2>No player yet</h2><p>Select an object in the editor and set its Game role to Player, or use Game > Add starter.</p></div>', void(window.__game = {
+    noPlayer: !0
+  });
+  const pb = P.box,
+    size = pb.getSize(new V3),
+    PR = Math.max(.25, Math.min(.7, Math.min(size.x, size.z) / 2)),
+    PH = Math.max(.8, Math.min(2.6, size.y)),
+    feet0 = new V3((pb.min.x + pb.max.x) / 2, pb.min.y, (pb.min.z + pb.max.z) / 2),
+    off = P.o.position.clone().sub(feet0),
+    feet = feet0.clone(),
+    vel = new V3,
+    pbox = new T.Box3,
+    zLock = feet0.z;
+  let grounded = !1,
+    ridden = null,
+    yaw = 0,
+    pit = .35,
+    t = 0,
+    over = !1,
+    won = !1,
+    paused = !1,
+    score = 0,
+    health = CFG.lives || 3,
+    got = 0,
+    tleft = CFG.time || 0,
+    invul = 0,
+    coyote = 0,
+    jbuf = 0,
+    stepG = !1,
+    vy0 = 0,
+    jumped = !1,
+    noteT = 0;
+  const look = feet.clone(),
+    keys = {
+      left: 0,
+      right: 0,
+      up: 0,
+      down: 0
+    },
+    joy = {
+      x: 0,
+      y: 0
+    },
+    cm = CFG.cam || "third",
+    G = CFG.gravity || -22;
+  let AC_ = null;
+  const snd = (f, d, ty, v, f2) => {
+      try {
+        AC_ || (AC_ = new(window.AudioContext || window.webkitAudioContext)), "suspended" === AC_.state && AC_.resume();
+        const o = AC_.createOscillator(),
+          g = AC_.createGain(),
+          t0 = AC_.currentTime;
+        o.type = ty || "square", o.frequency.setValueAtTime(f, t0), f2 && o.frequency.exponentialRampToValueAtTime(f2, t0 + d), g.gain.setValueAtTime(v || .1, t0), g.gain.exponentialRampToValueAtTime(1e-4, t0 + d), o.connect(g), g.connect(AC_.destination), o.start(t0), o.stop(t0 + d + .02)
+      } catch (e) {}
+    },
+    say = m => {
+      note.textContent = m, note.style.opacity = 1, noteT = 2.2
+    },
+    setP = () => {
+      pbox.min.set(feet.x - PR, feet.y, feet.z - PR), pbox.max.set(feet.x + PR, feet.y + PH, feet.z + PR)
+    },
+    hit = (a, b) => a.min.x < b.max.x && a.max.x > b.min.x && a.min.y < b.max.y && a.max.y > b.min.y && a.min.z < b.max.z && a.max.z > b.min.z,
+    block = L.solid.concat(L.platform);
+
+  function moveAxis(ax, d) {
+    if (!d) return !1;
+    feet[ax] += d, setP();
+    let h = !1;
+    for (const s of block) {
+      if (!hit(pbox, s.box)) continue;
+      if ("y" !== ax && (stepG || grounded) && s.box.max.y - feet.y <= .4 && s.box.max.y - feet.y > 0) {
+        feet.y = s.box.max.y + .001, setP();
+        continue
+      }
+      h = !0, "y" === ax ? d < 0 ? (feet.y = s.box.max.y, ridden = s) : feet.y = s.box.min.y - PH : feet[ax] = d > 0 ? s.box.min[ax] - PR - 1e-4 : s.box.max[ax] + PR + 1e-4, setP()
+    }
+    return h
+  }
+
+  function end(win, msg, sub) {
+    over = !0, won = win, card.style.display = "flex", card.innerHTML = "", win ? snd(660, .12, "square", .1) || setTimeout(() => snd(880, .12), 120) || setTimeout(() => snd(1320, .25), 240) : snd(300, .4, "sawtooth", .12, 80);
+    const d = doc.createElement("div");
+    d.style.cssText = "padding:24px;max-width:420px";
+    const h = doc.createElement("h1");
+    h.style.cssText = "margin:0 0 8px;font-size:34px", h.textContent = msg;
+    const p = doc.createElement("p");
+    p.style.cssText = "margin:0 0 18px;font-size:18px;opacity:.9", p.textContent = sub || "";
+    const b = doc.createElement("button");
+    b.textContent = "Play again", b.style.cssText = "font:600 18px system-ui;padding:12px 28px;border:0;border-radius:10px;background:#4f8cff;color:#fff;cursor:pointer", b.onclick = restart, d.append(h, p, b), card.append(d), b.focus()
+  }
+
+  function respawn() {
+    feet.copy(feet0), vel.set(0, 0, 0), invul = 1.2, setP()
+  }
+
+  function restart() {
+    over = !1, won = !1, paused = !1, score = 0, got = 0, health = CFG.lives || 3, tleft = CFG.time || 0, invul = 0, t = 0, card.style.display = "none";
+    for (const k in L) L[k].forEach(e => {
+      e.alive = !0, e.o.visible = !0, e.o.position.copy(e.start), e.o.rotation.y = e.rot, e.o.updateMatrixWorld(!0), e.box.setFromObject(e.o)
+    });
+    P.o.visible = "first" !== cm, respawn(), cv.focus()
+  }
+
+  function hurt(d, from) {
+    if (invul > 0 || over) return;
+    if (health -= d, invul = 1.3, vel.y = 6, from) {
+      const dx = feet.x - from.x,
+        dz = feet.z - from.z,
+        m = Math.hypot(dx, dz) || 1;
+      vel.x = dx / m * 6, vel.z = dz / m * 6
+    }
+    snd(180, .3, "sawtooth", .14, 60), health <= 0 ? end(!1, "Game over", "Score " + score) : say("Ouch!")
+  }
+
+  function tryWin() {
+    if (over) return;
+    const r = CFG.rule || "goal";
+    if ("all" === r && got < L.collect.length) return void(noteT <= 0 && say("Collect everything first! (" + got + "/" + L.collect.length + ")"));
+    if ("score" === r && score < (CFG.winScore || 100)) return void(noteT <= 0 && say("You need " + (CFG.winScore || 100) + " points (you have " + score + ")"));
+    end(!0, "You win!", "Score " + score)
+  }
+
+  function step(dt) {
+    t += dt, invul = Math.max(0, invul - dt), noteT > 0 && (noteT -= dt, noteT <= 0 && (note.style.opacity = 0)), CFG.time > 0 && (tleft -= dt, tleft <= 0 && end(!1, "Time's up", "Score " + score));
+    L.platform.forEach(e => {
+      const g = e.g,
+        ax = g.axis || "x",
+        d = null == g.dist ? 3 : g.dist,
+        sp = null == g.speed ? 1.5 : g.speed;
+      e.prev.copy(e.o.position), e.o.position.copy(e.start), e.o.position[ax] += Math.sin(t * sp / Math.max(.3, d)) * d, e.delta.copy(e.o.position).sub(e.prev), e.o.updateMatrixWorld(!0), e.box.setFromObject(e.o)
+    }), L.enemy.forEach(e => {
+      if (!e.alive) return;
+      const g = e.g,
+        sp = null == g.speed ? 2 : g.speed,
+        rg = null == g.range ? 4 : g.range;
+      if ("chase" === g.ai) {
+        const dx = feet.x - e.o.position.x,
+          dz = feet.z - e.o.position.z,
+          d = Math.hypot(dx, dz);
+        d < rg && d > .05 && (e.o.position.x += dx / d * sp * dt, e.o.position.z += dz / d * sp * dt, e.o.rotation.y = Math.atan2(dx, dz))
+      } else {
+        const ax = "z" === g.axis ? "z" : "x",
+          p0 = e.o.position[ax];
+        e.o.position.copy(e.start), e.o.position[ax] += Math.sin(t * sp / Math.max(.5, rg)) * rg;
+        const dv = e.o.position[ax] - p0;
+        Math.abs(dv) > 1e-5 && (e.o.rotation.y = "x" === ax ? dv > 0 ? Math.PI / 2 : -Math.PI / 2 : dv > 0 ? 0 : Math.PI)
+      }
+      e.o.updateMatrixWorld(!0), e.box.setFromObject(e.o)
+    }), L.collect.forEach(e => {
+      e.alive && (e.o.rotation.y += 2.2 * dt, e.o.position.y = e.start.y + .12 * Math.sin(3 * t + e.start.x), e.o.updateMatrixWorld(!0), e.box.setFromObject(e.o))
+    });
+    const ix = keys.right - keys.left + joy.x,
+      iz = keys.up - keys.down - joy.y,
+      m = Math.hypot(ix, iz),
+      sc = m > 1 ? 1 / m : 1;
+    let dx, dz;
+    if ("side" === cm) dx = ix * sc, dz = 0;
+    else if ("top" === cm) dx = ix * sc, dz = -iz * sc;
+    else {
+      const sy = Math.sin(yaw),
+        cy = Math.cos(yaw);
+      dx = (ix * cy - iz * sy) * sc, dz = (-ix * sy - iz * cy) * sc
+    }
+    const sp = null == P.g.speed ? 5 : P.g.speed,
+      k = Math.min(1, dt * (grounded ? 14 : 5));
+    vel.x += (dx * sp - vel.x) * k, vel.z += (dz * sp - vel.z) * k, coyote = grounded ? .1 : coyote - dt, jbuf -= dt, jbuf > 0 && coyote > 0 && (vel.y = Math.sqrt(2 * -G * (null == P.g.jump ? 1.6 : P.g.jump)), coyote = 0, jbuf = 0, grounded = !1, snd(300, .15, "square", .07, 640)), vy0 = vel.y, vel.y = Math.max(-40, vel.y + G * dt), ridden && feet.add(ridden.delta);
+    const n = Math.max(1, Math.ceil(dt * 90));
+    const vyA = (vy0 + vel.y) / 2;
+    stepG = grounded, ridden = null, grounded = !1;
+    for (let i = 0; i < n; i++) {
+      const h = dt / n;
+      moveAxis("x", vel.x * h), "side" === cm ? feet.z = zLock : moveAxis("z", vel.z * h);
+      const c = moveAxis("y", vyA * h);
+      c && (vel.y < 0 && (grounded = !0), vel.y = 0)
+    }
+    if (setP(), P.o.position.set(feet.x + off.x, feet.y + off.y, feet.z + off.z), m > .1) {
+      const f = Math.atan2(dx, dz);
+      let d = f - P.o.rotation.y;
+      d = Math.atan2(Math.sin(d), Math.cos(d)), P.o.rotation.y += d * Math.min(1, 12 * dt)
+    }
+    P.o.updateMatrixWorld(!0);
+    for (const e of L.collect) e.alive && hit(pbox, e.box) && (e.alive = !1, e.o.visible = !1, score += null == e.g.points ? 10 : e.g.points, got++, snd(880, .08, "square", .08), setTimeout(() => snd(1320, .12, "square", .08), 70));
+    for (const e of L.hazard) hit(pbox, e.box) && hurt(null == e.g.damage ? 1 : e.g.damage, e.o.position);
+    for (const e of L.enemy) {
+      if (!e.alive || !hit(pbox, e.box)) continue;
+      vel.y < -1 && feet.y > e.box.max.y - .35 ? (e.alive = !1, e.o.visible = !1, vel.y = 7, score += 50, snd(220, .1, "square", .1, 110)) : hurt(null == e.g.damage ? 1 : e.g.damage, e.o.position)
+    }
+    for (const e of L.goal) hit(pbox, e.box) && tryWin();
+    feet.y < (null == CFG.fall ? -12 : CFG.fall) && !over && (health--, health <= 0 ? end(!1, "Game over", "You fell. Score " + score) : (snd(150, .4, "sawtooth", .12, 50), say("You fell!"), respawn()))
+  }
+
+  function camUpdate(dt) {
+    const hd = feet.y + .8 * PH;
+    if ("first" === cm) cam.position.set(feet.x, feet.y + .9 * PH, feet.z), cam.rotation.set(pit - .35, yaw, 0, "YXZ"), P.o.visible = !1;
+    else if ("side" === cm) cam.position.set(feet.x, feet.y + 2.2, zLock + 11), cam.lookAt(feet.x, feet.y + 1.2, zLock);
+    else if ("top" === cm) cam.position.set(feet.x, feet.y + 15, feet.z + 5), cam.lookAt(feet.x, feet.y, feet.z);
+    else {
+      look.lerp(new V3(feet.x, hd, feet.z), 1 - Math.exp(-10 * dt));
+      const d = 6.5,
+        cp = Math.cos(pit);
+      cam.position.set(look.x + Math.sin(yaw) * cp * d, look.y + Math.sin(pit) * d, look.z + Math.cos(yaw) * cp * d), cam.lookAt(look)
+    }
+    sun && (sun.position.set(feet.x + sunOff.x, sunOff.y, feet.z + sunOff.z), sun.target.position.set(feet.x, 0, feet.z), sun.target.updateMatrixWorld())
+  }
+
+  function hudUpdate() {
+    const tt = CFG.time > 0 ? "   ⏱ " + Math.floor(Math.max(0, tleft) / 60) + ":" + String(Math.floor(Math.max(0, tleft) % 60)).padStart(2, "0") : "";
+    hud.textContent = (CFG.title || "") + "\n★ " + score + "   " + "♥".repeat(Math.max(0, health)) + (L.collect.length ? "   ● " + got + "/" + L.collect.length : "") + tt
+  }
+  const touch = !1 !== CFG.touch && (window.matchMedia && matchMedia("(pointer:coarse)").matches || "ontouchstart" in window);
+  hint.textContent = touch ? "" : "side" === cm ? "A / D or ← → move · Space jumps · Esc pauses" : "first" === cm ? "WASD / arrows move · mouse looks (click to capture) · Space jumps" : "WASD / arrows move · drag to look · Space jumps · Esc pauses";
+  const KM = {
+    KeyA: "left",
+    ArrowLeft: "left",
+    KeyD: "right",
+    ArrowRight: "right",
+    KeyW: "up",
+    ArrowUp: "up",
+    KeyS: "down",
+    ArrowDown: "down"
+  };
+  addEventListener("keydown", e => {
+    if (KM[e.code]) keys[KM[e.code]] = 1, e.preventDefault();
+    else if ("Space" === e.code) e.preventDefault(), e.repeat || (jbuf = .12);
+    else if ("Escape" === e.code) !over && (paused = !paused, paused ? (card.style.display = "flex", card.innerHTML = '<div style="padding:24px;font-size:28px">Paused<div style="font-size:15px;opacity:.8;margin-top:8px">Esc to resume</div></div>') : card.style.display = "none");
+    else if ("KeyR" === e.code && over) restart()
+  }), addEventListener("keyup", e => {
+    KM[e.code] && (keys[KM[e.code]] = 0)
+  }), addEventListener("blur", () => {
+    for (const k in keys) keys[k] = 0
+  });
+  let lp = null;
+  const lookBy = (dx, dy) => {
+    "side" !== cm && "top" !== cm && (yaw -= .005 * dx, pit = Math.max("first" === cm ? -.9 : -.15, Math.min("first" === cm ? 1.9 : 1.2, pit + .005 * dy)))
+  };
+  cv.addEventListener("pointerdown", e => {
+    "mouse" === e.pointerType ? ("first" === cm && cv.requestPointerLock && cv.requestPointerLock(), lp = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY
+    }) : e.clientX > innerWidth / 2 && (lp = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY
+    }), AC_ && "suspended" === AC_.state && AC_.resume(), cv.focus()
+  }), cv.addEventListener("pointermove", e => {
+    lp && lp.id === e.pointerId && (lookBy(e.clientX - lp.x, e.clientY - lp.y), lp.x = e.clientX, lp.y = e.clientY)
+  }), addEventListener("pointerup", e => {
+    lp && lp.id === e.pointerId && (lp = null)
+  }), doc.addEventListener("mousemove", e => {
+    doc.pointerLockElement === cv && lookBy(e.movementX, e.movementY)
+  });
+  if (touch) {
+    const base = el("position:fixed;left:24px;bottom:34px;width:130px;height:130px;border-radius:50%;background:#ffffff22;border:2px solid #fff6;touch-action:none"),
+      knob = el("position:absolute;left:35px;top:35px;width:60px;height:60px;border-radius:50%;background:#ffffffaa;pointer-events:none"),
+      jb = el("position:fixed;right:28px;bottom:44px;width:96px;height:96px;border-radius:50%;background:#4f8cffcc;color:#fff;font:700 18px system-ui;display:flex;align-items:center;justify-content:center;touch-action:none", "JUMP");
+    base.append(knob);
+    let jp = null;
+    const jm = e => {
+      if (!jp || jp !== e.pointerId) return;
+      const r = base.getBoundingClientRect();
+      let x = (e.clientX - r.left - 65) / 50,
+        y = (e.clientY - r.top - 65) / 50;
+      const l = Math.hypot(x, y);
+      l > 1 && (x /= l, y /= l), joy.x = x, joy.y = y, knob.style.left = 35 + 35 * x + "px", knob.style.top = 35 + 35 * y + "px"
+    };
+    base.addEventListener("pointerdown", e => {
+      jp = e.pointerId, base.setPointerCapture(e.pointerId), jm(e)
+    }), base.addEventListener("pointermove", jm);
+    const jr = () => {
+      jp = null, joy.x = joy.y = 0, knob.style.left = knob.style.top = "35px"
+    };
+    base.addEventListener("pointerup", jr), base.addEventListener("pointercancel", jr), jb.addEventListener("pointerdown", e => {
+      e.preventDefault(), jbuf = .12
+    })
+  }
+
+  function size_() {
+    R.setSize(innerWidth, innerHeight, !1), cam.aspect = innerWidth / innerHeight, cam.updateProjectionMatrix()
+  }
+  addEventListener("resize", size_), size_(), setP(), P.o.visible = "first" !== cm, camUpdate(1);
+  let last = performance.now(),
+    hudT = 0;
+
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = Math.max(0, Math.min(.05, (now - last) / 1e3));
+    last = now, !over && !paused && step(dt), camUpdate(dt), hudT -= dt, hudT <= 0 && (hudUpdate(), hudT = .1), R.render(scene, cam)
+  }
+  window.__game = {
+    get: () => ({
+      score,
+      health,
+      got,
+      total: L.collect.length,
+      over,
+      won,
+      paused,
+      grounded,
+      t,
+      feet: [feet.x, feet.y, feet.z],
+      alive: L.enemy.filter(e => e.alive).length
+    }),
+    teleport: (x, y, z) => {
+      feet.set(x, y, z), vel.set(0, 0, 0), setP()
+    },
+    set: (k, v) => {
+      "yaw" === k && (yaw = v)
+    },
+    restart,
+    dbg: () => ({ PR, PH, off: off.toArray(), feet0: feet0.toArray(), blocks: block.map(e => [e.o.userData.name, e.box.min.toArray().map(v => +v.toFixed(2)), e.box.max.toArray().map(v => +v.toFixed(2))]) })
+  }, requestAnimationFrame(loop)
+}
+
+function pxGameHTML(cfg, sceneJSON) {
+  const three = [...document.scripts].map(s => s.textContent).find(x => /Copyright 2010-2021 Three\.js Authors/.test(x.slice(0, 400)));
+  if (!three) throw new Error("the 3D engine source could not be found");
+  const safe = o => JSON.stringify(o).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029"),
+    esc = s => String(s).replace(/[&<>"']/g, c => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[c]);
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>' + esc(cfg.title || "Game") + "</title></head><body><script>" + three.replace(/<\/script/gi, "<\\/script") + "<\/script><script>" + pxGameMain.toString() + "\npxGameMain(" + safe(cfg) + "," + safe(sceneJSON) + ");<\/script></body></html>"
+}
+
+
+/* 1.21 game development in the 3D workspace */
+const GCFG_DEF = {
+  title: "My game",
+  cam: "third",
+  gravity: -22,
+  rule: "goal",
+  winScore: 100,
+  time: 0,
+  lives: 3,
+  fall: -12,
+  touch: !0
+};
+const GCFG = {
+  ...GCFG_DEF
+};
+const G3ROLES = {
+  none: "None (scenery)",
+  solid: "Solid (blocks the player)",
+  player: "Player",
+  collect: "Collectible",
+  enemy: "Enemy",
+  hazard: "Hazard (hurts)",
+  goal: "Goal",
+  platform: "Moving platform"
+};
+const G3DEF = {
+  player: {
+    speed: 5,
+    jump: 1.6
+  },
+  collect: {
+    points: 10
+  },
+  enemy: {
+    ai: "patrol",
+    axis: "x",
+    speed: 2,
+    range: 4,
+    damage: 1
+  },
+  hazard: {
+    damage: 1
+  },
+  platform: {
+    axis: "x",
+    dist: 3,
+    speed: 1.5
+  }
+};
+const G3PARAMS = {
+  player: [
+    ["speed", "Speed", 1, 15, .5],
+    ["jump", "Jump height", .4, 4, .1]
+  ],
+  collect: [
+    ["points", "Points", 1, 1e3, 1]
+  ],
+  enemy: [
+    ["ai", "Behavior", ["patrol", "Patrol back and forth", "chase", "Chase the player"]],
+    ["axis", "Patrol axis", ["x", "Left and right (X)", "z", "Forward and back (Z)"]],
+    ["speed", "Speed", .3, 10, .1],
+    ["range", "Distance or range", 1, 20, .5],
+    ["damage", "Damage", 1, 5, 1]
+  ],
+  hazard: [
+    ["damage", "Damage", 1, 99, 1]
+  ],
+  platform: [
+    ["axis", "Moves along", ["x", "X", "y", "Y (up and down)", "z", "Z"]],
+    ["dist", "Distance", .5, 20, .1],
+    ["speed", "Speed", .2, 6, .1]
+  ]
+};
+
+function g3Esc(x) {
+  return String(x).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c])
+}
+
+function g3Panel(o) {
+  let p = document.getElementById("m3game");
+  if (!p) {
+    const host = document.getElementById("m3prop");
+    if (!host) return;
+    p = document.createElement("div"), p.id = "m3game", p.style.cssText = "display:none;margin-top:8px;border-top:1px solid var(--ln);padding-top:6px", host.append(p), p.addEventListener("input", g3Input), p.addEventListener("change", g3Input)
+  }
+  if (!o || o.isLight) return void(p.style.display = "none");
+  const g = o.userData.game || {
+      role: "none"
+    },
+    role = g.role || "none";
+  let h = `<b style="font-size:11px;color:#fff">Game</b><label class="s" style="grid-template-columns:76px 1fr"><span>Role</span><select data-g="role">${Object.entries(G3ROLES).map(([k,v])=>`<option value="${k}"${k===role?" selected":""}>${v}</option>`).join("")}</select></label>`;
+  (G3PARAMS[role] || []).forEach(([k, lab, a, b, st]) => {
+    const v = null == g[k] ? G3DEF[role][k] : g[k];
+    h += Array.isArray(a) ? `<label class="s" style="grid-template-columns:76px 1fr"><span>${lab}</span><select data-g="${k}">${a.map((x,i)=>i%2?"":`<option value="${x}"${x===v?" selected":""}>${a[i+1]}</option>`).join("")}</select></label>` : `<label class="s" style="grid-template-columns:76px 1fr 40px"><span>${lab}</span><input type="range" data-g="${k}" min="${a}" max="${b}" step="${st}" value="${v}"><o>${v}</o></label>`
+  }), "none" === role && (h += '<div style="color:var(--mut);font-size:11px">Set a role to make this object part of your game. Use <b>Game > Play test</b> to try it.</div>'), p.innerHTML = h, p.style.display = ""
+}
+
+function g3Input(ev) {
+  const t = ev.target,
+    k = t.dataset && t.dataset.g;
+  if (!k || !so) return;
+  const u = so.userData;
+  if ("role" === k) {
+    const r = t.value;
+    u.game = "none" === r ? void 0 : {
+      role: r,
+      ...G3DEF[r] || {}
+    }, olist(), g3Panel(so);
+    return
+  }
+  u.game = u.game || {
+    role: "none"
+  }, u.game[k] = "range" === t.type ? +t.value : t.value, t.nextElementSibling && "O" === t.nextElementSibling.tagName && (t.nextElementSibling.textContent = t.value)
+}
+
+function g3Serialize() {
+  const dropped = [],
+    parents = [];
+  try {
+    for (let i = 0; i < 12; i++) try {
+      return {
+        json: S3.toJSON(),
+        dropped
+      }
+    } catch (e) {
+      const bad = objs.filter(o => {
+        try {
+          o.toJSON();
+          return !1
+        } catch (_) {
+          return !0
+        }
+      });
+      if (!bad.length) throw e;
+      bad.forEach(o => {
+        dropped.push(o.userData.name || "object"), o.parent && (parents.push([o, o.parent]), o.parent.remove(o))
+      })
+    }
+    throw new Error("the scene could not be packed")
+  } finally {
+    parents.forEach(([o, p]) => p.add(o))
+  }
+}
+
+function g3Build() {
+  PXE.on && pxeExit();
+  if (!objs.some(o => o.userData.game && "player" === o.userData.game.role)) return toast("Select an object and set its Game role to Player first (or use Game > Add starter), then try again."), null;
+  S3.updateMatrixWorld(!0);
+  const stash = [];
+  S3.traverse(o => {
+    stash.push([o, o.userData]);
+    const u = o.userData || {};
+    o.userData = objs.includes(o) && u.game ? {
+      game: JSON.parse(JSON.stringify(u.game)),
+      name: u.name
+    } : {}
+  });
+  let res;
+  try {
+    res = g3Serialize()
+  } catch (e) {
+    return toast("Could not pack the scene for the game: " + e.message), null
+  } finally {
+    stash.forEach(([o, u]) => o.userData = u)
+  }
+  res.dropped.length && toast(res.dropped.length + " object" + (res.dropped.length > 1 ? "s" : "") + " could not be included (" + res.dropped.slice(0, 3).join(", ") + ").");
+  const cfg = {
+    ...GCFG,
+    bg: document.getElementById("s3bg") ? document.getElementById("s3bg").value : "#2b3140",
+    skip: [grid.uuid, bh.uuid]
+  };
+  try {
+    return {
+      html: pxGameHTML(cfg, res.json),
+      cfg
+    }
+  } catch (e) {
+    return toast("Could not build the game: " + e.message), null
+  }
+}
+
+function g3Play() {
+  const b = g3Build();
+  if (!b) return;
+  const url = URL.createObjectURL(new Blob([b.html], {
+      type: "text/html"
+    })),
+    ov = document.createElement("div");
+  ov.id = "g3ov", ov.style.cssText = "position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column", ov.innerHTML = '<div style="display:flex;gap:8px;align-items:center;padding:6px 10px;background:var(--p);color:var(--tx);flex:none"><b>Play test</b><span style="flex:1;color:var(--mut);font-size:11px">Click the game first. Esc pauses.</span><button id="g3exp2">Export…</button><button id="g3stop" class="p">Stop</button></div>';
+  const fr = document.createElement("iframe");
+  fr.style.cssText = "flex:1;border:0;width:100%;min-height:0", fr.setAttribute("sandbox", "allow-scripts allow-pointer-lock"), fr.setAttribute("allow", "autoplay; fullscreen"), fr.src = url, ov.append(fr), document.body.append(ov);
+  const stop = () => {
+    ov.remove(), URL.revokeObjectURL(url)
+  };
+  ov.querySelector("#g3stop").onclick = stop, ov.querySelector("#g3exp2").onclick = () => {
+    stop(), g3Export()
+  }, fr.onload = () => fr.focus()
+}
+
+function g3Export() {
+  const b = g3Build();
+  if (!b) return;
+  const name = (GCFG.title || "game").replace(/[^\w -]+/g, "").trim().replace(/\s+/g, "-") || "game";
+  dl(new Blob([b.html], {
+    type: "text/html"
+  }), name + ".html"), toast("Your game is a single HTML file. Open it in any modern browser, or upload it to your website.")
+}
+
+function g3Settings() {
+  let d = document.getElementById("g3dlg");
+  d || (d = document.createElement("dialog"), d.id = "g3dlg", document.body.append(d));
+  const num = (k, lab, mn, mx, st) => `<label>${lab}</label><input type="number" data-c="${k}" min="${mn}" max="${mx}" step="${st}" value="${GCFG[k]}">`;
+  d.innerHTML = `<h3>Game settings</h3><div class="fg"><label>Title</label><input type="text" data-c="title" maxlength="60" value="${g3Esc(GCFG.title)}"><label>Camera</label><select data-c="cam">${[["third","Third person (follow)"],["first","First person"],["side","Side view (2.5D platformer)"],["top","Top-down"]].map(([v,n])=>`<option value="${v}"${GCFG.cam===v?" selected":""}>${n}</option>`).join("")}</select>${num("gravity","Gravity",-60,-2,1)}${num("lives","Lives",1,9,1)}${num("fall","Fall-off height (y)",-200,0,1)}<label>You win when</label><select data-c="rule">${[["goal","You reach the Goal"],["all","You collect everything, then reach the Goal"],["score","You reach a score, then the Goal"]].map(([v,n])=>`<option value="${v}"${GCFG.rule===v?" selected":""}>${n}</option>`).join("")}</select>${num("winScore","Score needed",1,1e5,1)}${num("time","Time limit (seconds, 0 = none)",0,3600,5)}<label>Phone controls</label><label class="s" style="grid-template-columns:auto auto"><input type="checkbox" data-c="touch"${GCFG.touch?" checked":""}> Show on-screen stick and jump button on touch devices</label></div><div class="row" style="margin-top:12px"><button id="g3dok" class="p">Done</button></div>`, d.oninput = ev => {
+    const t = ev.target,
+      k = t.dataset.c;
+    k && (GCFG[k] = "checkbox" === t.type ? t.checked : "number" === t.type ? Number.isFinite(+t.value) ? +t.value : GCFG_DEF[k] : t.value)
+  }, d.querySelector("#g3dok").onclick = () => d.close(), d.showModal()
+}
+
+function g3mk(type, pos, sc, color, game, name) {
+  addMesh(type);
+  const o = objs[objs.length - 1];
+  return o.position.set(...pos), o.scale.set(...sc), o.userData.mp.color = color, applyMat(o), o.userData.game = game, o.userData.name = name, o
+}
+
+function g3Starter() {
+  g3mk("cube", [0, -.25, 0], [14, .25, 10], "#6f9a62", {
+    role: "solid"
+  }, "Ground"), g3mk("cube", [-3, .9, 0], [1.5, .2, 1.5], "#8a7f72", {
+    role: "solid"
+  }, "Platform 1"), g3mk("cube", [2.5, 2.1, -2], [1.5, .2, 1.5], "#8a7f72", {
+    role: "solid"
+  }, "Platform 2"), g3mk("cube", [8, 2.3, -2], [1.5, .2, 1.5], "#b0885a", {
+    role: "platform",
+    ...G3DEF.platform
+  }, "Moving platform"), g3mk("cube", [14, 3.5, -2], [1.5, .2, 1.5], "#8a7f72", {
+    role: "solid"
+  }, "Platform 3"), g3mk("cylinder", [14, 4.3, -2], [.5, .5, .5], "#37c78f", {
+    role: "goal"
+  }, "Goal"), g3mk("sphere", [-9, .6, 0], [.5, .5, .5], "#4f8cff", {
+    role: "player",
+    ...G3DEF.player
+  }, "Player");
+  [
+    [-6, .8, 0],
+    [-3, 1.6, 0],
+    [2.5, 2.8, -2],
+    [6, 3.1, -2],
+    [11, 3.4, -2],
+    [14, 4.4, 1]
+  ].forEach((p, i) => g3mk("sphere", p, [.15, .15, .15], "#ffcc00", {
+    role: "collect",
+    ...G3DEF.collect
+  }, "Coin " + (i + 1))), g3mk("sphere", [-1, .6, 2], [.4, .4, .4], "#e53935", {
+    role: "enemy",
+    ...G3DEF.enemy,
+    axis: "z",
+    range: 3
+  }, "Enemy"), g3mk("cone", [4, .5, 2], [.5, .5, .5], "#8d6e63", {
+    role: "hazard",
+    ...G3DEF.hazard
+  }, "Spikes"), select(null), olist(), toast("Starter level added. Choose Game > Play test.")
+}
+(() => {
+  const prev = window.px3Sel;
+  window.addEventListener("load", () => {
+    const p = window.px3Sel;
+    window.px3Sel = e => {
+      p && p(e), g3Panel(e)
+    };
+    const sec = document.getElementById("model");
+    if (sec) {
+      sec.addEventListener("dragover", ev => {
+        ev.dataTransfer && [...ev.dataTransfer.types || []].includes("Files") && ev.preventDefault()
+      }), sec.addEventListener("drop", ev => {
+        const fs = [...ev.dataTransfer && ev.dataTransfer.files || []];
+        if (fs.some(f => /\.(glb|gltf|obj|mtl|stl|ply|fbx|dae|3mf|off)$/i.test(f.name))) {
+          ev.preventDefault(), ev.stopPropagation();
+          const i = document.getElementById("m3imp");
+          i && i.onchange && i.onchange({
+            target: {
+              files: fs,
+              value: ""
+            }
+          })
+        }
+      })
+    }
+  })
+})();
+
+
+/* 2.0 Photo: rulers and guides with snapping, align tools, symbols, clip art, select by color, nudging */
+const PXP = {
+  rul: !1,
+  snap: !0,
+  gx: [],
+  gy: [],
+  hit: null,
+  drag: null,
+  mx: null,
+  my: null,
+  txtUS: 0
+};
+
+function pxpBoundsCtx(ctx, w, h) {
+  const d = ctx.getImageData(0, 0, w, h).data;
+  let x0 = w,
+    y0 = h,
+    x1 = -1,
+    y1 = -1;
+  for (let y = 0; y < h; y++) {
+    const o = y * w * 4;
+    for (let x = 0; x < w; x++)
+      if (d[o + 4 * x + 3] > 8) {
+        x < x0 && (x0 = x), x > x1 && (x1 = x), y < y0 && (y0 = y), y > y1 && (y1 = y)
+      }
+  }
+  return x1 < 0 ? null : {
+    x: x0,
+    y: y0,
+    w: x1 - x0 + 1,
+    h: y1 - y0 + 1
+  }
+}
+const pxpBounds = l => pxpBoundsCtx(l.x, pw, ph);
+
+function pxpTextBounds(b) {
+  if (!b) return null;
+  if (!b.rot) return {
+    x: b.x,
+    y: b.y,
+    w: b.w,
+    h: b.h
+  };
+  const r = b.rot * Math.PI / 180,
+    c = Math.cos(r),
+    s = Math.sin(r),
+    pts = [
+      [b.x - b.ax, b.y - b.ay],
+      [b.x + b.w - b.ax, b.y - b.ay],
+      [b.x - b.ax, b.y + b.h - b.ay],
+      [b.x + b.w - b.ax, b.y + b.h - b.ay]
+    ].map(([lx, ly]) => [b.ax + lx * c - ly * s, b.ay + lx * s + ly * c]),
+    xs = pts.map(p => p[0]),
+    ys = pts.map(p => p[1]);
+  return {
+    x: Math.min(...xs),
+    y: Math.min(...ys),
+    w: Math.max(...xs) - Math.min(...xs),
+    h: Math.max(...ys) - Math.min(...ys)
+  }
+}
+
+function pxpTargets(axis) {
+  const a = "x" === axis ? [0, pw / 2, pw] : [0, ph / 2, ph];
+  return PXP.rul ? a.concat("x" === axis ? PXP.gx : PXP.gy) : a
+}
+
+function pxpSnap(vals, axis) {
+  if (!PXP.snap) return null;
+  const tol = 8 / (stack.getBoundingClientRect().width / pw);
+  let best = null;
+  for (const v of vals)
+    for (const g of pxpTargets(axis)) {
+      const d = g - v;
+      Math.abs(d) <= tol && (!best || Math.abs(d) < Math.abs(best.d)) && (best = {
+        d,
+        g
+      })
+    }
+  return best
+}
+
+function pxpSnapText(e) {
+  const b = e.txt.bx;
+  if (!b || b.rot) return void(PXP.hit = null);
+  const sx = pxpSnap([b.x, b.x + b.w / 2, b.x + b.w], "x"),
+    sy = pxpSnap([b.y, b.y + b.h / 2, b.y + b.h], "y");
+  PXP.hit = {
+    x: sx ? sx.g : null,
+    y: sy ? sy.g : null
+  }, (sx || sy) && (e.txt.x += sx ? sx.d : 0, e.txt.y += sy ? sy.d : 0, renderText(e))
+}
+
+function pxpSnapMove(a, o) {
+  if (!pd || !pd.bb) return PXP.hit = null, [a, o];
+  const b = pd.bb,
+    sx = pxpSnap([b.x + a, b.x + a + b.w / 2, b.x + a + b.w], "x"),
+    sy = pxpSnap([b.y + o, b.y + o + b.h / 2, b.y + o + b.h], "y");
+  return PXP.hit = {
+    x: sx ? sx.g : null,
+    y: sy ? sy.g : null
+  }, [a + (sx ? Math.round(sx.d) : 0), o + (sy ? Math.round(sy.d) : 0)]
+}
+
+function pxpAlign(kind) {
+  const l = A();
+  if (!l) return;
+  const b = l.txt ? pxpTextBounds(l.txt.bx) : pxpBounds(l);
+  if (!b) return void toast("This layer is empty, so there is nothing to align.");
+  const full = {
+      x: 0,
+      y: 0,
+      w: pw,
+      h: ph
+    },
+    tg = hasSel ? pxpBoundsCtx(smx, pw, ph) || full : full;
+  let dx = 0,
+    dy = 0;
+  "left" === kind ? dx = tg.x - b.x : "right" === kind ? dx = tg.x + tg.w - (b.x + b.w) : "hcenter" !== kind && "center" !== kind || (dx = tg.x + tg.w / 2 - (b.x + b.w / 2)), "top" === kind ? dy = tg.y - b.y : "bottom" === kind ? dy = tg.y + tg.h - (b.y + b.h) : "vcenter" !== kind && "center" !== kind || (dy = tg.y + tg.h / 2 - (b.y + b.h / 2));
+  if (Math.abs(dx) < .5 && Math.abs(dy) < .5) return void toast("Already aligned.");
+  structural("Align", () => {
+    if (l.txt) l.txt.x += dx, l.txt.y += dy, renderText(l);
+    else {
+      const s = tmpc();
+      s.getContext("2d").drawImage(l.c, 0, 0), l.x.clearRect(0, 0, pw, ph), l.x.drawImage(s, Math.round(dx), Math.round(dy))
+    }
+  })
+}
+
+function pxpFrame() {
+  requestAnimationFrame(pxpFrame);
+  const on = document.getElementById("photo").classList.contains("on") && A(),
+    g = PXP.g;
+  if (!g) return;
+  const show = on && (PXP.rul || PXP.hit || PXP.drag);
+  if (g.style.display = show ? "" : "none", PXP.h.style.display = PXP.v.style.display = PXP.c.style.display = on && PXP.rul ? "" : "none", !show) return;
+  const cv = document.getElementById("cv"),
+    cr = cv.getBoundingClientRect(),
+    sr = stack.getBoundingClientRect(),
+    k = sr.width / pw,
+    RW = PXP.rul ? 18 : 0,
+    dpr = window.devicePixelRatio || 1,
+    W = cv.clientWidth,
+    H = cv.clientHeight,
+    sig = [cr.left, cr.top, W, H, sr.left, sr.top, k, PXP.gx.join(), PXP.gy.join(), JSON.stringify(PXP.hit), JSON.stringify(PXP.drag), PXP.mx, PXP.my, PXP.rul].join("|");
+  if (sig === PXP.sig) return;
+  PXP.sig = sig;
+  const place = (c, x, y, w, h) => {
+    c.style.left = x + "px", c.style.top = y + "px", c.style.width = w + "px", c.style.height = h + "px", c.width = Math.max(1, Math.round(w * dpr)), c.height = Math.max(1, Math.round(h * dpr))
+  };
+  PXP.rul && (place(PXP.h, cr.left + RW, cr.top, W - RW, RW), place(PXP.v, cr.left, cr.top + RW, RW, H - RW), PXP.c.style.cssText = `position:fixed;z-index:41;background:#2d3139;left:${cr.left}px;top:${cr.top}px;width:${RW}px;height:${RW}px`), place(g, cr.left + RW, cr.top + RW, W - RW, H - RW);
+  const nice = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1e3, 2e3, 5e3, 1e4],
+    step = nice.find(n => n * k >= 60) || 1e4,
+    ruler = (c, horiz) => {
+      const x = c.getContext("2d");
+      x.setTransform(dpr, 0, 0, dpr, 0, 0), x.fillStyle = "#23262d", x.fillRect(0, 0, c.width, c.height), x.strokeStyle = "#8b93a3", x.fillStyle = "#b8bfcc", x.font = "10px system-ui", x.lineWidth = 1;
+      const off = horiz ? sr.left - (cr.left + RW) : sr.top - (cr.top + RW),
+        len = horiz ? W - RW : H - RW,
+        v0 = Math.floor(-off / k / step) * step,
+        v1 = -off / k + len / k;
+      for (let v = v0; v <= v1 + step; v += step) {
+        const p = Math.round(off + v * k) + .5;
+        if (!(p < -40 || p > len)) {
+          x.beginPath(), horiz ? (x.moveTo(p, 18), x.lineTo(p, 6)) : (x.moveTo(18, p), x.lineTo(6, p)), x.stroke(), horiz ? x.fillText(String(Math.round(v)), p + 3, 10) : (x.save(), x.translate(10, p - 3), x.rotate(-Math.PI / 2), x.fillText(String(Math.round(v)), 0, 0), x.restore());
+          for (let m = 1; m < 5; m++) {
+            const q = Math.round(off + (v + step * m / 5) * k) + .5;
+            q > 0 && q < len && (x.beginPath(), horiz ? (x.moveTo(q, 18), x.lineTo(q, 14)) : (x.moveTo(18, q), x.lineTo(14, q)), x.stroke())
+          }
+        }
+      }
+      x.strokeStyle = "#ff5a5a";
+      const m = horiz ? PXP.mx : PXP.my;
+      if (null != m) {
+        const p = Math.round(off + m * k) + .5;
+        x.beginPath(), horiz ? (x.moveTo(p, 0), x.lineTo(p, 18)) : (x.moveTo(0, p), x.lineTo(18, p)), x.stroke()
+      }
+    },
+    gx = g.getContext("2d");
+  PXP.rul && (ruler(PXP.h, !0), ruler(PXP.v, !1)), gx.setTransform(dpr, 0, 0, dpr, 0, 0), gx.clearRect(0, 0, g.width, g.height);
+  const line = (axis, val, col) => {
+    const p = "x" === axis ? Math.round(sr.left - (cr.left + RW) + val * k) + .5 : Math.round(sr.top - (cr.top + RW) + val * k) + .5;
+    gx.strokeStyle = col, gx.lineWidth = 1, gx.beginPath(), "x" === axis ? (gx.moveTo(p, 0), gx.lineTo(p, H)) : (gx.moveTo(0, p), gx.lineTo(W, p)), gx.stroke()
+  };
+  PXP.rul && (PXP.gx.forEach(v => line("x", v, "#00c8ff")), PXP.gy.forEach(v => line("y", v, "#00c8ff")), PXP.drag && line(PXP.drag.axis, PXP.drag.v, "#00c8ff")), PXP.hit && (null != PXP.hit.x && line("x", PXP.hit.x, "#ff3df2"), null != PXP.hit.y && line("y", PXP.hit.y, "#ff3df2"))
+}
+
+function pxpGuideDrag(axis, ev, idx) {
+  const arr = "y" === axis ? PXP.gy : PXP.gx,
+    val = e => {
+      const sr = stack.getBoundingClientRect(),
+        k = sr.width / pw;
+      return "y" === axis ? (e.clientY - sr.top) / k : (e.clientX - sr.left) / k
+    };
+  idx >= 0 && arr.splice(idx, 1), PXP.drag = {
+    axis,
+    v: val(ev)
+  };
+  const mv = e => {
+      PXP.drag = {
+        axis,
+        v: val(e)
+      }
+    },
+    up = e => {
+      removeEventListener("pointermove", mv, !0), removeEventListener("pointerup", up, !0);
+      const v = val(e),
+        t = document.elementFromPoint(e.clientX, e.clientY),
+        over = t === PXP.h || t === PXP.v || t === PXP.c,
+        max = "y" === axis ? ph : pw;
+      !over && v >= 0 && v <= max && arr.push(Math.round(2 * v) / 2), PXP.drag = null
+    };
+  addEventListener("pointermove", mv, !0), addEventListener("pointerup", up, !0)
+}
+
+function pxpRulerDown(axis, ev) {
+  ev.preventDefault(), pxpGuideDrag(axis, ev, -1)
+}
+
+function pxpNearGuide(ev) {
+  if (!PXP.rul || "move" !== tool) return null;
+  const sr = stack.getBoundingClientRect(),
+    k = sr.width / pw,
+    x = (ev.clientX - sr.left) / k,
+    y = (ev.clientY - sr.top) / k;
+  let i = PXP.gx.findIndex(g => Math.abs((g - x) * k) < 5);
+  if (i >= 0) return {
+    axis: "x",
+    i
+  };
+  i = PXP.gy.findIndex(g => Math.abs((g - y) * k) < 5);
+  return i >= 0 ? {
+    axis: "y",
+    i
+  } : null
+}
+
+function pxpInitRulers() {
+  const mkc = (id, tag, css) => {
+    const c = document.createElement(tag);
+    return c.id = id, c.style.cssText = css, document.body.append(c), c
+  };
+  PXP.h = mkc("pxrh", "canvas", "position:fixed;z-index:40;cursor:s-resize;touch-action:none;display:none"), PXP.v = mkc("pxrv", "canvas", "position:fixed;z-index:40;cursor:e-resize;touch-action:none;display:none"), PXP.c = mkc("pxrc", "div", "position:fixed;z-index:41;display:none"), PXP.g = mkc("pxrg", "canvas", "position:fixed;z-index:39;pointer-events:none;display:none"), PXP.h.addEventListener("pointerdown", e => pxpRulerDown("y", e)), PXP.v.addEventListener("pointerdown", e => pxpRulerDown("x", e)), stack.addEventListener("pointermove", e => {
+    const sr = stack.getBoundingClientRect(),
+      k = sr.width / pw;
+    PXP.mx = (e.clientX - sr.left) / k, PXP.my = (e.clientY - sr.top) / k
+  }), stack.addEventListener("pointerdown", ev => {
+    if (ev.button) return;
+    const g = pxpNearGuide(ev);
+    g && (ev.stopImmediatePropagation(), ev.preventDefault(), pxpGuideDrag(g.axis, ev, g.i))
+  }, !0), stack.addEventListener("pointermove", ev => {
+    const g = pxpNearGuide(ev);
+    stack.style.cursor = g ? "x" === g.axis ? "col-resize" : "row-resize" : ""
+  }), requestAnimationFrame(pxpFrame)
+}
+
+function pxpToggleRulers(on) {
+  PXP.rul = null == on ? !PXP.rul : on;
+  const b = document.getElementById("pxarul");
+  b && (b.textContent = (PXP.rul ? "✓ " : "") + "Rulers and guides (Ctrl+R)"), PXP.sig = null
+}
+
+function pxpToggleSnap() {
+  PXP.snap = !PXP.snap;
+  const b = document.getElementById("pxasnap");
+  b && (b.textContent = "Snap to guides and edges: " + (PXP.snap ? "on" : "off")), toast("Snapping " + (PXP.snap ? "on" : "off"))
+}
+
+function pxpColorMask(x, y) {
+  const tol = +$("tol").value,
+    d = A().x.getImageData(0, 0, pw, ph).data,
+    i0 = 4 * (y * pw + x),
+    r0 = d[i0],
+    g0 = d[i0 + 1],
+    b0 = d[i0 + 2],
+    a0 = d[i0 + 3],
+    m = new Uint8Array(pw * ph),
+    thr = Math.pow(tol / 100, 1.5) * 765;
+  for (let i = 0, j = 0; i < m.length; i++, j += 4) {
+    if (a0 < 8) {
+      m[i] = d[j + 3] < 8 ? 1 : 0;
+      continue
+    }
+    if (d[j + 3] < 8) continue;
+    const rm = (r0 + d[j]) / 2,
+      dr = r0 - d[j],
+      dg = g0 - d[j + 1],
+      db = b0 - d[j + 2];
+    Math.sqrt((2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db) <= thr && (m[i] = 1)
+  }
+  return {
+    m,
+    c: [r0, g0, b0]
+  }
+}
+
+function pxpColSel(x, y, mode) {
+  if (!A()) return;
+  x = Math.max(0, Math.min(pw - 1, x)), y = Math.max(0, Math.min(ph - 1, y));
+  const conn = document.getElementById("pxcsc") && document.getElementById("pxcsc").checked;
+  let m, c;
+  if (conn) {
+    m = flood(x, y, +$("tol").value);
+    const p = A().x.getImageData(x, y, 1, 1).data;
+    c = [p[0], p[1], p[2]]
+  } else {
+    const r = pxpColorMask(x, y);
+    m = r.m, c = r.c
+  }
+  let n = 0;
+  for (let i = 0; i < m.length; i++) m[i] && n++;
+  const hex = c.map(v => v.toString(16).padStart(2, "0")).join("");
+  setSel(t => {
+    const im = t.createImageData(pw, ph);
+    for (let i = 0; i < m.length; i++) m[i] && im.data.fill(255, 4 * i, 4 * i + 4);
+    t.putImageData(im, 0, 0)
+  }, mode), setFG("#" + hex), $("pst").textContent = n ? `Selected ${n.toLocaleString()} pixels (${(100*n/(pw*ph)).toFixed(1)}%) like #${hex}. Raise Tolerance for more, lower for less.` : "No pixels matched. Raise Tolerance.", n || toast("No pixels matched. Raise Tolerance.")
+}
+
+/* ---- symbols ---- */
+const PXSYM = {
+  Common: "© ® ™ ° ± × ÷ • · – — … ‹ › « » ¶ § † ‡ ‰ µ ¿ ¡ № ℓ ℮".split(" "),
+  Arrows: "← → ↑ ↓ ↔ ↕ ↖ ↗ ↘ ↙ ⇐ ⇒ ⇑ ⇓ ⇔ ➔ ➜ ➤ ➡ ⬅ ⬆ ⬇ ↩ ↪ ⟲ ⟳ ↺ ↻".split(" "),
+  Math: "± × ÷ ≈ ≠ ≤ ≥ ∞ √ ∑ ∏ ∫ ∂ ∆ π Ω µ ² ³ ¹ ½ ¼ ¾ ‰ ∠ ⊥ ∥ ∈ ∩ ∪ ⊂ ∴ ∵ ≡ ∝".split(" "),
+  Currency: "€ £ ¥ ¢ ₹ ₽ ₩ ₪ ₺ ฿ ₫ ₱ ₴ ₦ ¤ $".split(" "),
+  Shapes: "■ □ ▲ △ ▼ ▽ ◆ ◇ ● ○ ◐ ◑ ◉ ◎ ★ ☆ ✦ ✧ ❖ ♠ ♣ ♥ ♦ ✓ ✔ ✗ ✘ ✚ ✖ ❤ ⬟ ⬢".split(" "),
+  Misc: "☀ ☁ ☂ ☃ ☎ ✂ ✈ ✉ ✎ ✿ ❀ ☮ ☯ ♫ ♪ ⚑ ⚙ ⚠ ⚡ ☕ ⌘ ⌥ ⏎ ☑ ☒ ✆ ☺ ☹ ⚽ ♻ ☠ ✌".split(" "),
+  Accents: "Á À Â Ä Ã Å Æ Ç É È Ê Ë Í Ì Î Ï Ñ Ó Ò Ô Ö Õ Ø Œ Ú Ù Û Ü Ý Ÿ ß á à â ä ã å æ ç é è ê ë í ì î ï ñ ó ò ô ö õ ø œ ú ù û ü ý ÿ".split(" "),
+  Emoji: "😀 😂 😍 😎 😉 😊 🙂 😢 😡 👍 👏 🙌 🎉 🔥 ❤️ ⭐ ✅ ❌ 💡 📷 🎬 🎵 🌈 🌟 🍀 🎁 🏆 🚀 💯 ✨".split(" ")
+};
+
+function pxpInsertText(s) {
+  const e = document.getElementById("tedit");
+  if (ed && e) {
+    const a = e.selectionStart,
+      b = e.selectionEnd;
+    e.value = e.value.slice(0, a) + s + e.value.slice(b), e.selectionStart = e.selectionEnd = a + s.length, e.dispatchEvent(new Event("input", {
+      bubbles: !0
+    })), e.focus();
+    return
+  }
+  if (!A()) return void toast("Open a picture first.");
+  const l = A();
+  if (l.txt) {
+    const snap = snapFull();
+    l.txt.t += s, l.name = "Text: " + (l.txt.t.split("\n")[0] || "").slice(0, 18), renderText(l), layersUI(), U.push({
+      n: "Insert symbol",
+      full: snap
+    }), keep(), toast("Added to the end of the text layer.")
+  } else {
+    const snap = snapFull(),
+      t = TD(),
+      o = mk("Text");
+    t.fs = Math.max(t.fs, Math.round(Math.min(pw, ph) / 6)), t.t = s, t.x = pw / 2, t.y = ph / 2 + .35 * t.fs, t.align = "center", o.txt = t, o.name = "Text: " + s.slice(0, 18), L.splice(ai + 1, 0, o), ai++, sync(), layersUI(), renderText(o), U.push({
+      n: "Insert symbol",
+      full: snap
+    }), keep()
+  }
+}
+
+function pxpSymbols() {
+  let p = document.getElementById("pxsym");
+  if (p) return void(p.style.display = "none" === p.style.display ? "" : "none");
+  p = document.createElement("div"), p.id = "pxsym", p.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:60;width:min(94vw,380px);max-height:70vh;overflow:auto;background:var(--p);color:var(--tx);border:1px solid var(--ln);border-radius:8px;box-shadow:0 8px 30px #000a;padding:8px;font-size:12px", document.body.append(p);
+  let cat = "Common";
+  const recent = () => {
+      try {
+        return JSON.parse(localStorage.getItem("px.sym") || "[]")
+      } catch (e) {
+        return []
+      }
+    },
+    draw = () => {
+      const rc = recent();
+      p.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Symbols</b><button id="pxsx">✕</button></div><div class="row" style="flex-wrap:wrap;gap:3px;margin-bottom:6px">${Object.keys(PXSYM).map(c=>`<button data-c="${c}" class="${c===cat?"p":""}">${c}</button>`).join("")}</div>${rc.length?`<div style="color:var(--mut);margin:2px 0">Recent</div><div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px">${rc.map(s=>`<button data-s="${s}" style="font-size:20px;min-width:38px;height:38px">${s}</button>`).join("")}</div>`:""}<div style="display:flex;flex-wrap:wrap;gap:3px">${PXSYM[cat].map(s=>`<button data-s="${s}" style="font-size:20px;min-width:38px;height:38px">${s}</button>`).join("")}</div><div style="color:var(--mut);margin-top:6px">Click a symbol to add it to the text you are typing, to the active text layer, or as a new text layer.</div>`
+    };
+  p.addEventListener("mousedown", ev => {
+    ev.target.closest("button[data-s]") && ev.preventDefault()
+  }), p.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (b)
+      if (b.id === "pxsx") p.style.display = "none";
+      else if (b.dataset.c) cat = b.dataset.c, draw();
+    else if (b.dataset.s) {
+      pxpInsertText(b.dataset.s);
+      const r = recent().filter(x => x !== b.dataset.s);
+      r.unshift(b.dataset.s);
+      try {
+        localStorage.setItem("px.sym", JSON.stringify(r.slice(0, 12)))
+      } catch (e) {}
+      draw()
+    }
+  }), draw()
+}
+
+/* ---- clip art ---- */
+const PXCA = (() => {
+  const poly = (n, r = 48, rot = -90) => {
+      let d = "";
+      for (let i = 0; i < n; i++) {
+        const a = (rot + 360 * i / n) * Math.PI / 180;
+        d += (i ? "L" : "M") + (50 + r * Math.cos(a)).toFixed(1) + " " + (50 + r * Math.sin(a)).toFixed(1)
+      }
+      return d + "Z"
+    },
+    star = (n, ro = 48, ri = 20) => {
+      let d = "";
+      for (let i = 0; i < 2 * n; i++) {
+        const r = i % 2 ? ri : ro,
+          a = (-90 + 180 * i / n) * Math.PI / 180;
+        d += (i ? "L" : "M") + (50 + r * Math.cos(a)).toFixed(1) + " " + (50 + r * Math.sin(a)).toFixed(1)
+      }
+      return d + "Z"
+    },
+    circ = (cx, cy, r) => `M${cx+r} ${cy}a${r} ${r} 0 1 0 ${-2*r} 0a${r} ${r} 0 1 0 ${2*r} 0Z`,
+    sun = () => {
+      let d = circ(50, 50, 22);
+      for (let i = 0; i < 12; i++) {
+        const a = 2 * Math.PI * i / 12,
+          p = (r, o) => (50 + r * Math.cos(a + o)).toFixed(1) + " " + (50 + r * Math.sin(a + o)).toFixed(1);
+        d += "M" + p(30, -.12) + "L" + p(47, 0) + "L" + p(30, .12) + "Z"
+      }
+      return d
+    },
+    gear = () => {
+      let d = "";
+      for (let i = 0; i < 24; i++) {
+        const a = 2 * Math.PI * i / 24,
+          r = i % 2 ? 36 : 47,
+          a2 = a - Math.PI / 24;
+        d += (i ? "L" : "M") + (50 + r * Math.cos(a2)).toFixed(1) + " " + (50 + r * Math.sin(a2)).toFixed(1)
+      }
+      return d + "Z" + circ(50, 50, 16)
+    },
+    flower = () => {
+      let d = "";
+      for (let i = 0; i < 6; i++) {
+        const a = 2 * Math.PI * i / 6;
+        d += circ(50 + 27 * Math.cos(a), 50 + 27 * Math.sin(a), 18)
+      }
+      return d + circ(50, 50, 14)
+    },
+    I = (n, c, d, eo) => ({
+      n,
+      c,
+      d,
+      eo: !!eo
+    });
+  return [I("Circle", "Shapes", circ(50, 50, 48)), I("Square", "Shapes", "M4 4H96V96H4Z"), I("Rounded square", "Shapes", "M20 4H80Q96 4 96 20V80Q96 96 80 96H20Q4 96 4 80V20Q4 4 20 4Z"), I("Triangle", "Shapes", poly(3)), I("Right triangle", "Shapes", "M6 94V6L94 94Z"), I("Diamond", "Shapes", poly(4)), I("Pentagon", "Shapes", poly(5)), I("Hexagon", "Shapes", poly(6, 48, 0)), I("Octagon", "Shapes", poly(8, 48, 22.5)), I("Ellipse", "Shapes", "M50 14a48 36 0 1 0 .01 0Z"), I("Pill", "Shapes", "M30 24H70A26 26 0 0 1 70 76H30A26 26 0 0 1 30 24Z"), I("Parallelogram", "Shapes", "M24 20H96L76 80H4Z"), I("Trapezoid", "Shapes", "M24 24H76L96 76H4Z"), I("Semicircle", "Shapes", "M4 70A46 46 0 0 1 96 70Z"), I("Ring", "Shapes", circ(50, 50, 48) + circ(50, 50, 30), !0), I("Plus", "Shapes", "M38 6H62V38H94V62H62V94H38V62H6V38H38Z"), I("Star", "Stars", star(5, 48, 20)), I("Star, six points", "Stars", star(6, 48, 26)), I("Star, eight points", "Stars", star(8, 48, 32)), I("Burst", "Stars", star(12, 48, 36)), I("Seal", "Stars", star(24, 48, 42)), I("Sun", "Stars", sun()), I("Arrow right", "Arrows", "M4 36H56V14L96 50L56 86V64H4Z"), I("Arrow left", "Arrows", "M96 36H44V14L4 50L44 86V64H96Z"), I("Arrow up", "Arrows", "M36 96V44H14L50 4L86 44H64V96Z"), I("Arrow down", "Arrows", "M36 4V56H14L50 96L86 56H64V4Z"), I("Double arrow", "Arrows", "M2 50L30 22V40H70V22L98 50L70 78V60H30V78Z"), I("Chevron", "Arrows", "M20 6L64 50L20 94L4 78L32 50L4 22Z"), I("Play", "Arrows", "M20 6L92 50L20 94Z"), I("Pause", "Arrows", "M20 8H42V92H20ZM58 8H80V92H58Z"), I("Pointer", "Arrows", "M16 4L16 80L36 62L50 94L64 88L50 58L78 58Z"), I("Heart", "Symbols", "M50 90C10 60 4 38 4 28C4 14 16 6 28 6C38 6 46 12 50 20C54 12 62 6 72 6C84 6 96 14 96 28C96 38 90 60 50 90Z"), I("Check mark", "Symbols", "M6 54L22 38L40 56L78 12L94 28L40 88Z"), I("Cross mark", "Symbols", "M20 6L50 36L80 6L94 20L64 50L94 80L80 94L50 64L20 94L6 80L36 50L6 20Z"), I("Lightning", "Symbols", "M58 2L18 56H44L36 98L82 40H54Z"), I("Info", "Symbols", circ(50, 50, 48) + "M44 40H56V78H44Z" + circ(50, 24, 7), !0), I("Warning", "Symbols", "M50 6L96 90H4Z" + "M45 34H55V62H45Z" + circ(50, 76, 6), !0), I("Smiley", "Symbols", circ(50, 50, 48) + circ(34, 36, 8) + circ(66, 36, 8) + "M26 60Q50 90 74 60Q50 74 26 60Z", !0), I("Crown", "Symbols", "M6 80L14 26L36 52L50 14L64 52L86 26L94 80Z"), I("Gear", "Symbols", gear(), !0), I("Music note", "Symbols", "M36 6L88 18V68A16 14 0 1 1 80 56V32L44 24V76A16 14 0 1 1 36 64Z"), I("Magnifier", "Symbols", circ(40, 40, 34) + circ(40, 40, 22) + "M62 66L92 94L82 100L52 74Z", !0), I("Lock", "Symbols", "M26 42V30A24 24 0 0 1 74 30V42H86V94H14V42ZM38 42H62V30A12 12 0 0 0 38 30Z", !0), I("Bell", "Symbols", "M50 4C38 4 30 10 30 22C20 30 14 44 14 62L6 76V82H94V76L86 62C86 44 80 30 70 22C70 10 62 4 50 4ZM38 88H62A12 12 0 0 1 38 88Z"), I("Camera", "Symbols", "M4 28H26L34 14H66L74 28H96V86H4Z" + circ(50, 57, 20), !0), I("Cloud", "Nature", "M26 80C10 80 2 68 2 58C2 46 12 38 22 38C24 24 36 14 50 14C64 14 74 24 76 36C88 36 98 46 98 58C98 70 90 80 76 80Z"), I("Drop", "Nature", "M50 4C50 4 18 42 18 62A32 32 0 0 0 82 62C82 42 50 4 50 4Z"), I("Moon", "Nature", "M70 6A46 46 0 1 0 94 70A36 36 0 0 1 70 6Z"), I("Leaf", "Nature", "M10 90C10 40 40 8 92 8C92 60 60 92 10 90Z"), I("Flower", "Nature", flower()), I("Speech bubble", "Speech", "M50 8C26 8 6 24 6 44C6 56 12 66 22 72L14 94L42 78C44 78 47 78 50 78C74 78 94 62 94 44C94 24 74 8 50 8Z"), I("Speech box", "Speech", "M8 10H92V70H48L24 92V70H8Z"), I("Thought bubble", "Speech", "M50 8a40 30 0 1 0 .01 0Z" + circ(22, 82, 8) + circ(10, 94, 5)), I("Quote marks", "Speech", "M8 52V28Q8 12 28 8L30 18Q20 22 22 36H34V52ZM54 52V28Q54 12 74 8L76 18Q66 22 68 36H80V52Z"), I("Banner", "Speech", "M2 22H98L84 42L98 62H2L16 42Z"), I("Badge", "Speech", circ(50, 36, 32) + "M28 62L18 98L50 86L82 98L72 62Z"), I("Shield", "Icons", "M50 4L90 18V50C90 74 70 90 50 98C30 90 10 74 10 50V18Z"), I("Tag", "Icons", "M6 6H56L96 46L56 94L6 44Z" + circ(24, 24, 8), !0), I("Location pin", "Icons", "M50 2C30 2 16 16 16 36C16 62 50 98 50 98C50 98 84 62 84 36C84 16 70 2 50 2Z" + circ(50, 36, 12), !0), I("Home", "Icons", "M50 4L96 46H82V94H58V64H42V94H18V46H4Z"), I("Flag", "Icons", "M14 4H20V96H14ZM20 8H88L72 34L88 60H20Z"), I("Bookmark", "Icons", "M20 4H80V96L50 72L20 96Z")]
+})();
+
+function pxpClipart() {
+  let p = document.getElementById("pxca");
+  if (p) return void(p.style.display = "none" === p.style.display ? "" : "none");
+  p = document.createElement("div"), p.id = "pxca", p.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:60;width:min(94vw,400px);max-height:78vh;overflow:auto;background:var(--p);color:var(--tx);border:1px solid var(--ln);border-radius:8px;box-shadow:0 8px 30px #000a;padding:8px;font-size:12px", document.body.append(p);
+  const cats = ["All", ...new Set(PXCA.map(i => i.c))];
+  let cat = "All",
+    fill = "#4f8cff",
+    stroke = "#ffffff",
+    sw = 0,
+    size = 30;
+  const draw = () => {
+    p.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Clip art</b><button id="pxcax">✕</button></div><div class="row" style="flex-wrap:wrap;gap:3px;margin-bottom:6px">${cats.map(c=>`<button data-c="${c}" class="${c===cat?"p":""}">${c}</button>`).join("")}</div><div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:6px;align-items:center"><label>Fill <input type="color" id="pxcaf" value="${fill}"></label><label>Outline <input type="color" id="pxcas" value="${stroke}"></label><label>Outline width <input type="range" id="pxcaw" min="0" max="12" value="${sw}" style="width:80px"></label><label>Size <input type="range" id="pxcaz" min="5" max="100" value="${size}" style="width:90px"><o id="pxcazo">${size}%</o></label></div><div id="pxcag" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px"></div><div style="color:var(--mut);margin-top:6px">Click a shape to add it as a new layer in the middle of the picture. Resize and move it afterwards.</div>`;
+    const g = p.querySelector("#pxcag");
+    PXCA.filter(i => "All" === cat || i.c === cat).forEach(it => {
+      const b = document.createElement("button");
+      b.title = it.n, b.style.cssText = "height:64px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px", b.dataset.n = it.n;
+      const cv = document.createElement("canvas");
+      cv.width = cv.height = 64, cv.style.cssText = "width:36px;height:36px";
+      const x = cv.getContext("2d");
+      x.scale(.64, .64), x.fillStyle = fill, x.fill(new Path2D(it.d), it.eo ? "evenodd" : "nonzero"), b.append(cv, document.createTextNode(it.n)), g.append(b)
+    })
+  };
+  p.addEventListener("input", ev => {
+    const t = ev.target;
+    "pxcaf" === t.id ? (fill = t.value, draw()) : "pxcas" === t.id ? stroke = t.value : "pxcaw" === t.id ? sw = +t.value : "pxcaz" === t.id && (size = +t.value, p.querySelector("#pxcazo").textContent = size + "%")
+  }), p.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (b)
+      if ("pxcax" === b.id) p.style.display = "none";
+      else if (b.dataset.c) cat = b.dataset.c, draw();
+    else if (b.dataset.n) {
+      if (!A()) return void toast("Open a picture first.");
+      const it = PXCA.find(i => i.n === b.dataset.n);
+      structural("Clip art", () => {
+        const o = mk("Clip art: " + it.n);
+        L.splice(ai + 1, 0, o), ai++;
+        const s = Math.min(pw, ph) * size / 100,
+          x = o.x;
+        x.save(), x.translate((pw - s) / 2, (ph - s) / 2), x.scale(s / 100, s / 100), x.fillStyle = fill;
+        const path = new Path2D(it.d);
+        x.fill(path, it.eo ? "evenodd" : "nonzero"), sw > 0 && (x.lineWidth = sw * 100 / s, x.strokeStyle = stroke, x.lineJoin = "round", x.stroke(path)), x.restore()
+      })
+    }
+  }), draw()
+}
+
+/* ---- nudge with the arrow keys (Move tool) and Ctrl+R ---- */
+addEventListener("keydown", ev => {
+  if (!document.getElementById("photo").classList.contains("on") || ev.ctrlKey || ev.metaKey || ev.altKey || /INPUT|SELECT|TEXTAREA/.test(ev.target.tagName) || ed || "move" !== tool || !A()) return;
+  const k = {
+    ArrowLeft: [-1, 0],
+    ArrowRight: [1, 0],
+    ArrowUp: [0, -1],
+    ArrowDown: [0, 1]
+  } [ev.key];
+  if (!k) return;
+  ev.preventDefault();
+  const st = ev.shiftKey ? 10 : 1,
+    l = A();
+  if (l.txt) {
+    const now = Date.now();
+    now - PXP.txtUS > 700 && (U.push({
+      n: "Nudge text",
+      full: snapFull()
+    }), keep()), PXP.txtUS = now, l.txt.x += k[0] * st, l.txt.y += k[1] * st, renderText(l)
+  } else {
+    const s = tmpc();
+    s.getContext("2d").drawImage(l.c, 0, 0), beg(), l.x.clearRect(0, 0, pw, ph), l.x.drawImage(s, k[0] * st, k[1] * st), fin("Nudge layer")
+  }
+}), addEventListener("keydown", ev => {
+  document.getElementById("photo").classList.contains("on") && (ev.ctrlKey || ev.metaKey) && "r" === ev.key.toLowerCase() && !/INPUT|SELECT|TEXTAREA/.test(ev.target.tagName) && (ev.preventDefault(), pxpToggleRulers())
+});
+(() => {
+  const go = () => {
+    pxpInitRulers(), document.querySelectorAll("[data-pxa]").forEach(b => b.onclick = () => pxpAlign(b.dataset.pxa));
+    const q = (id, f) => {
+      const e = document.getElementById(id);
+      e && (e.onclick = f)
+    };
+    q("pxarul", () => pxpToggleRulers()), q("pxasnap", pxpToggleSnap), q("pxagc", () => {
+      PXP.rul || pxpToggleRulers(!0), PXP.gx.push(pw / 2), PXP.gy.push(ph / 2)
+    }), q("pxagx", () => {
+      PXP.gx.length = PXP.gy.length = 0, PXP.sig = null
+    }), q("pxasym", pxpSymbols), q("pxaca", pxpClipart);
+    const tv = id => {
+      const e = document.getElementById(id);
+      e && e.addEventListener("input", () => {
+        const t = A();
+        if (!t || !t.txt || ed) return;
+        const now = Date.now();
+        now - PXP.txtUS > 900 && (U.push({
+          n: "Text style",
+          full: snapFull()
+        }), keep()), PXP.txtUS = now
+      }, !0)
+    };
+    ["tsz", "twrap", "tcol", "tbold", "tital", "tout", "tocol", "tgr", "tgcol", "tlh", "tls", "tow", "trot", "tplate", "tpcol", "tpop", "tppad", "tprad", "tsh", "tshc", "tshd", "tsha", "tshb", "tsho", "tfont"].forEach(tv), document.querySelectorAll(".talign button").forEach(b => b.addEventListener("click", () => {
+      const t = A();
+      t && t.txt && !ed && (U.push({
+        n: "Text alignment",
+        full: snapFull()
+      }), keep())
+    }, !0))
+  };
+  "loading" === document.readyState ? addEventListener("DOMContentLoaded", go) : go()
+})();
+
+
+/* 2.0 seasonal greetings: a small card with an animation, shown once a day around a few holidays */
+const PXH = (() => {
+  const D = 864e5,
+    easter = y => {
+      const a = y % 19,
+        b = Math.floor(y / 100),
+        c = y % 100,
+        d = Math.floor(b / 4),
+        e = b % 4,
+        f = Math.floor((b + 8) / 25),
+        g = Math.floor((b - f + 1) / 3),
+        h = (19 * a + b - d - g + 15) % 30,
+        i = Math.floor(c / 4),
+        k = c % 4,
+        l = (32 + 2 * e + 2 * i - h - k) % 7,
+        m = Math.floor((a + 11 * h + 22 * l) / 451),
+        mo = Math.floor((h + l - 7 * m + 114) / 31),
+        da = (h + l - 7 * m + 114) % 31 + 1;
+      return new Date(y, mo - 1, da)
+    },
+    thanksgiving = y => {
+      const f = new Date(y, 10, 1).getDay();
+      return new Date(y, 10, 1 + (4 - f + 7) % 7 + 21)
+    },
+    pick = now => {
+      const y = now.getFullYear(),
+        m = now.getMonth(),
+        d = now.getDate(),
+        day = new Date(y, m, d).getTime(),
+        near = (dt, before, after) => {
+          const t = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
+          return day >= t - before * D && day <= t + after * D
+        };
+      return m === 11 && d >= 10 || 0 === m && d <= 1 ? {
+        id: "xmas",
+        ny: 11 === m && 31 === d || 0 === m && 1 === d
+      } : 1 === m && d >= 12 && d <= 14 ? {
+        id: "valentine"
+      } : 2 === m && d >= 15 && d <= 17 ? {
+        id: "stpat"
+      } : near(easter(y), 2, 1) ? {
+        id: "easter"
+      } : 6 === m && (3 === d || 4 === d) ? {
+        id: "july4"
+      } : 9 === m && d >= 29 ? {
+        id: "halloween"
+      } : near(thanksgiving(y), 1, 0) ? {
+        id: "thanks"
+      } : null
+    },
+    TXT = {
+      xmas: ["Happy holidays!", "Wishing you a cozy, creative season."],
+      xmasny: ["Happy holidays and Happy New Year!", "Here's to a creative year ahead."],
+      valentine: ["Happy Valentine's Day", "Make something you love today."],
+      stpat: ["Happy St. Patrick's Day", "May your edits be lucky."],
+      easter: ["Happy Easter", "Wishing you a bright, colorful weekend."],
+      july4: ["Happy 4th of July", "Have a great holiday."],
+      halloween: ["Happy Halloween", "Have a spooky, creative night."],
+      thanks: ["Happy Thanksgiving", "Thank you for creating with us."]
+    },
+    rnd = (() => {
+      let s = 7;
+      return () => (s = (1664525 * s + 1013904223) % 4294967296) / 4294967296
+    })(),
+    parts = (n, f) => Array.from({
+      length: n
+    }, (_, i) => f(i)),
+    heart = (x, c, cx, cy, s) => {
+      x.beginPath(), x.moveTo(cx, cy + .9 * s), x.bezierCurveTo(cx - 1.6 * s, cy - .1 * s, cx - .9 * s, cy - 1.1 * s, cx, cy - .4 * s), x.bezierCurveTo(cx + .9 * s, cy - 1.1 * s, cx + 1.6 * s, cy - .1 * s, cx, cy + .9 * s), x.fillStyle = c, x.fill()
+    },
+    star = (x, cx, cy, ro, ri, c, rot) => {
+      x.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 ? ri : ro,
+          a = (rot || -Math.PI / 2) + i * Math.PI / 5;
+        x[i ? "lineTo" : "moveTo"](cx + r * Math.cos(a), cy + r * Math.sin(a))
+      }
+      x.closePath(), x.fillStyle = c, x.fill()
+    },
+    sky = (x, W, H, a, b) => {
+      const g = x.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, a), g.addColorStop(1, b), x.fillStyle = g, x.fillRect(0, 0, W, H)
+    },
+    fw = () => ({
+      list: [],
+      next: 0
+    }),
+    fireworks = (x, st, t, W, H, cols, dt) => {
+      if (t > st.next) {
+        st.next = t + .7 + .5 * rnd();
+        const cx = 30 + rnd() * (W - 60),
+          cy = 20 + rnd() * (H * .5),
+          col = cols[Math.floor(rnd() * cols.length)];
+        for (let i = 0; i < 36; i++) {
+          const a = 2 * Math.PI * i / 36,
+            sp = 30 + 40 * rnd();
+          st.list.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp,
+            life: 1,
+            c: col
+          })
+        }
+      }
+      st.list = st.list.filter(p => p.life > 0), st.list.forEach(p => {
+        p.x += p.vx * dt, p.y += p.vy * dt, p.vy += 40 * dt, p.life -= .9 * dt, x.globalAlpha = Math.max(0, p.life), x.fillStyle = p.c, x.fillRect(p.x - 1, p.y - 1, 2.2, 2.2)
+      }), x.globalAlpha = 1
+    },
+    S = {};
+  S.xmas = (x, W, H, t, st, dt, o) => {
+    sky(x, W, H, "#0a1838", "#24457a"), st.stars = st.stars || parts(26, () => [rnd() * W, rnd() * H * .6, rnd() * 6]), st.stars.forEach(([sx, sy, ph]) => {
+      x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 1.5 + ph)), x.fillStyle = "#fff", x.fillRect(sx, sy, 1.5, 1.5)
+    }), x.globalAlpha = 1, o.ny && (st.fw = st.fw || fw(), fireworks(x, st.fw, t, W, H, ["#ffd23f", "#ff6b6b", "#7bdff2", "#b8f2e6", "#ff9ff3"], dt));
+    const cx = W / 2,
+      gy = H - 26;
+    x.fillStyle = "#eef3fb", x.beginPath(), x.ellipse(cx, H + 6, W * .75, 38, 0, Math.PI, 2 * Math.PI), x.fill();
+    const tiers = [
+      [34, 78, 30, "#1f8a4c"],
+      [56, 106, 42, "#25a35a"],
+      [80, 134, 54, "#2db36a"]
+    ];
+    x.fillStyle = "#6b4226", x.fillRect(cx - 7, gy - 24, 14, 22), tiers.forEach(([y0, y1, hw, c]) => {
+      x.beginPath(), x.moveTo(cx, y0), x.lineTo(cx + hw, y1), x.lineTo(cx - hw, y1), x.closePath(), x.fillStyle = c, x.fill(), x.strokeStyle = "#0d5a30", x.lineWidth = 1, x.stroke()
+    });
+    const lights = ["#ff4d4d", "#ffd23f", "#4dd2ff", "#ff9ff3", "#8affc1"];
+    let n = 0;
+    tiers.forEach(([y0, y1, hw], k) => {
+      for (let i = 0; i < 6; i++) {
+        const f = (i + .5) / 6,
+          y = y0 + (y1 - y0) * (.35 + .55 * (i % 2 ? f : 1 - f)),
+          half = hw * (y - y0) / (y1 - y0),
+          px = cx - half + 2 * half * f,
+          on = Math.sin(3 * t + n * 1.3) > -.2;
+        x.globalAlpha = on ? 1 : .25, x.fillStyle = lights[n % 5], x.beginPath(), x.arc(px, y, 2.6, 0, 7), x.fill(), on && (x.globalAlpha = .25, x.beginPath(), x.arc(px, y, 6, 0, 7), x.fill()), x.globalAlpha = 1, n++
+      }
+    });
+    const orn = [
+      [cx - 12, 70, "#e53935"],
+      [cx + 14, 92, "#ffd23f"],
+      [cx - 26, 108, "#4f8cff"],
+      [cx + 30, 120, "#e53935"],
+      [cx - 4, 124, "#ffd23f"]
+    ];
+    orn.forEach(([ox, oy, c], i) => {
+      const yy = oy + 1.2 * Math.sin(2 * t + i);
+      x.fillStyle = c, x.beginPath(), x.arc(ox, yy, 4.4, 0, 7), x.fill(), x.fillStyle = "#fff9", x.beginPath(), x.arc(ox - 1.4, yy - 1.4, 1.3, 0, 7), x.fill()
+    });
+    const pulse = 1 + .12 * Math.sin(4 * t);
+    x.globalAlpha = .35, star(x, cx, 28, 17 * pulse, 8 * pulse, "#ffe27a"), x.globalAlpha = 1, star(x, cx, 28, 11 * pulse, 5 * pulse, "#ffd23f");
+    [
+      [cx - 62, "#e53935", "#ffd23f"],
+      [cx + 48, "#4f8cff", "#fff"]
+    ].forEach(([gx, c, r]) => {
+      x.fillStyle = c, x.fillRect(gx, gy - 14, 22, 16), x.fillStyle = r, x.fillRect(gx + 9, gy - 14, 4, 16), x.fillRect(gx, gy - 8, 22, 4)
+    }), st.snow = st.snow || parts(55, () => ({
+      x: rnd() * W,
+      y: rnd() * H,
+      r: .8 + 1.8 * rnd(),
+      v: 14 + 22 * rnd(),
+      p: 6 * rnd()
+    })), x.fillStyle = "#fff", st.snow.forEach(s => {
+      s.y += s.v * dt, s.x += 6 * Math.sin(t + s.p) * dt, s.y > H && (s.y = -3, s.x = rnd() * W), x.globalAlpha = .85, x.beginPath(), x.arc(s.x, s.y, s.r, 0, 7), x.fill()
+    }), x.globalAlpha = 1
+  }, S.valentine = (x, W, H, t, st, dt) => {
+    sky(x, W, H, "#ffb3c7", "#ff6f91"), st.h = st.h || parts(22, () => ({
+      x: rnd() * W,
+      y: rnd() * H,
+      s: 4 + 8 * rnd(),
+      v: 14 + 20 * rnd(),
+      p: 6 * rnd(),
+      c: ["#ffffff", "#ff2d55", "#ffd1dc", "#c2185b"][Math.floor(4 * rnd())]
+    })), st.h.forEach(h => {
+      h.y -= h.v * dt, h.y < -14 && (h.y = H + 14, h.x = rnd() * W), x.globalAlpha = .85, heart(x, h.c, h.x + 8 * Math.sin(t + h.p), h.y, h.s)
+    }), x.globalAlpha = 1;
+    const b = 1 + .1 * Math.pow(Math.sin(3.2 * t), 2) + .06 * Math.sin(6.4 * t);
+    heart(x, "#d81b4f", W / 2, H / 2 + 6, 42 * b), x.globalAlpha = .45, heart(x, "#fff", W / 2 - 14, H / 2 - 14, 9 * b), x.globalAlpha = 1
+  }, S.stpat = (x, W, H, t, st, dt) => {
+    sky(x, W, H, "#6fcf97", "#1b8a4b");
+    const clover = (cx, cy, s, rot, c) => {
+      x.save(), x.translate(cx, cy), x.rotate(rot), x.fillStyle = c;
+      for (let i = 0; i < 4; i++) x.rotate(Math.PI / 2), heart(x, c, 0, -s * .55, s * .55);
+      x.fillStyle = "#14663a", x.fillRect(-s * .06, 0, s * .12, s * 1.1), x.restore()
+    };
+    st.c = st.c || parts(14, () => ({
+      x: rnd() * W,
+      y: rnd() * H,
+      s: 8 + 10 * rnd(),
+      v: 14 + 16 * rnd(),
+      r: 6 * rnd(),
+      w: 1 - 2 * rnd()
+    })), st.c.forEach(c => {
+      c.y += c.v * dt, c.r += c.w * dt, c.y > H + 20 && (c.y = -20, c.x = rnd() * W), x.globalAlpha = .75, clover(c.x, c.y, c.s, c.r, "#d9ffe8")
+    }), x.globalAlpha = 1, clover(W / 2, H / 2 - 4, 66 + 4 * Math.sin(2 * t), .15 * Math.sin(t), "#0f7a3d");
+    for (let i = 0; i < 5; i++) {
+      const a = 2 * Math.PI * i / 5 + t;
+      star(x, W / 2 + 70 * Math.cos(a), H / 2 + 38 * Math.sin(a), 4, 1.8, "#ffd23f", t)
+    }
+  }, S.easter = (x, W, H, t, st) => {
+    sky(x, W, H, "#cfe9ff", "#fdf1ff"), x.fillStyle = "#9bdc8a", x.beginPath(), x.ellipse(W * .3, H + 10, W * .6, 46, 0, 0, 7), x.fill(), x.fillStyle = "#7ccf75", x.beginPath(), x.ellipse(W * .8, H + 14, W * .55, 38, 0, 0, 7), x.fill();
+    [
+      [W * .22, "#ff9ec7", "#fff"],
+      [W * .5, "#8fd3ff", "#ffe27a"],
+      [W * .78, "#c3a6ff", "#ff9ec7"]
+    ].forEach(([ex, c1, c2], i) => {
+      const hop = Math.abs(Math.sin(2.4 * t + 1.1 * i)),
+        ey = H - 46 - 40 * hop;
+      x.save(), x.translate(ex, ey), x.rotate(.18 * Math.sin(2.4 * t + 1.1 * i)), x.fillStyle = c1, x.beginPath(), x.ellipse(0, 0, 17, 22, 0, 0, 7), x.fill(), x.strokeStyle = c2, x.lineWidth = 3, x.beginPath(), x.moveTo(-16, -4), x.quadraticCurveTo(0, 4, 16, -4), x.stroke(), x.beginPath(), x.moveTo(-14, 8), x.quadraticCurveTo(0, 16, 14, 8), x.stroke(), x.fillStyle = c2;
+      for (let k = 0; k < 4; k++) x.beginPath(), x.arc(-9 + 6 * k, -12 + 2 * (k % 2), 1.6, 0, 7), x.fill();
+      x.restore()
+    });
+    for (let i = 0; i < 9; i++) {
+      const fx = 14 + 34 * i,
+        fy = H - 8 - 6 * (i % 3);
+      x.fillStyle = ["#fff", "#ffd23f", "#ff9ec7"][i % 3], x.beginPath(), x.arc(fx, fy, 3.4, 0, 7), x.fill()
+    }
+  }, S.july4 = (x, W, H, t, st, dt) => {
+    sky(x, W, H, "#050b2a", "#1a2b6b"), st.fw = st.fw || fw(), fireworks(x, st.fw, t, W, H, ["#ff3b3b", "#ffffff", "#4f8cff"], dt);
+    for (let i = 0; i < 7; i++) star(x, 26 + 41 * i, H - 22 + 3 * Math.sin(2 * t + i), 9, 4, ["#ff3b3b", "#fff", "#4f8cff"][i % 3])
+  }, S.halloween = (x, W, H, t, st) => {
+    sky(x, W, H, "#1b1035", "#4a1f6b"), x.fillStyle = "#ffe9a8", x.beginPath(), x.arc(W - 50, 38, 20, 0, 7), x.fill(), x.fillStyle = "#34174f", x.beginPath(), x.arc(W - 42, 33, 18, 0, 7), x.fill();
+    const bat = (bx, by, k) => {
+      const f = Math.sin(14 * t + k);
+      x.fillStyle = "#0b0614", x.beginPath(), x.moveTo(bx, by), x.quadraticCurveTo(bx - 10, by - 12 * f - 2, bx - 20, by + 2), x.quadraticCurveTo(bx - 12, by + 2, bx - 8, by + 5), x.quadraticCurveTo(bx - 4, by + 1, bx, by + 6), x.quadraticCurveTo(bx + 4, by + 1, bx + 8, by + 5), x.quadraticCurveTo(bx + 12, by + 2, bx + 20, by + 2), x.quadraticCurveTo(bx + 10, by - 12 * f - 2, bx, by), x.fill()
+    };
+    bat((40 + 60 * t) % (W + 60) - 20, 36 + 12 * Math.sin(2 * t), 0), bat((W + 20 - 48 * t) % (W + 60), 70 + 10 * Math.sin(1.7 * t), 2), bat((10 + 38 * t) % (W + 60) - 10, 100 + 8 * Math.sin(2.3 * t), 4);
+    const cx = W / 2,
+      cy = H - 62;
+    x.fillStyle = "#f57c00", x.beginPath(), x.ellipse(cx, cy, 48, 40, 0, 0, 7), x.fill(), x.fillStyle = "#e65100", x.beginPath(), x.ellipse(cx - 24, cy, 24, 40, 0, 0, 7), x.ellipse(cx + 24, cy, 24, 40, 0, 0, 7), x.fill(), x.fillStyle = "#f57c00", x.beginPath(), x.ellipse(cx, cy, 24, 40, 0, 0, 7), x.fill(), x.fillStyle = "#2e7d32", x.fillRect(cx - 4, cy - 50, 8, 14);
+    const fl = .8 + .2 * Math.sin(9 * t) + .1 * Math.sin(23 * t);
+    x.fillStyle = `rgba(255,214,64,${fl})`, x.beginPath(), x.moveTo(cx - 24, cy - 14), x.lineTo(cx - 10, cy - 4), x.lineTo(cx - 28, cy - 4), x.closePath(), x.moveTo(cx + 24, cy - 14), x.lineTo(cx + 10, cy - 4), x.lineTo(cx + 28, cy - 4), x.closePath(), x.moveTo(cx - 26, cy + 10), x.quadraticCurveTo(cx, cy + 34, cx + 26, cy + 10), x.lineTo(cx + 16, cy + 8), x.lineTo(cx + 8, cy + 14), x.lineTo(cx, cy + 8), x.lineTo(cx - 8, cy + 14), x.lineTo(cx - 16, cy + 8), x.closePath(), x.fill()
+  }, S.thanks = (x, W, H, t, st, dt) => {
+    sky(x, W, H, "#ffcf8a", "#e8743b"), st.l = st.l || parts(18, () => ({
+      x: rnd() * W,
+      y: rnd() * H,
+      s: 6 + 8 * rnd(),
+      v: 16 + 20 * rnd(),
+      r: 6 * rnd(),
+      w: 2 - 4 * rnd(),
+      c: ["#b5371b", "#e8851c", "#f2b134", "#8a3b12"][Math.floor(4 * rnd())]
+    })), st.l.forEach(l => {
+      l.y += l.v * dt, l.r += l.w * dt, l.x += 10 * Math.sin(t + l.r) * dt, l.y > H + 12 && (l.y = -12, l.x = rnd() * W), x.save(), x.translate(l.x, l.y), x.rotate(l.r), x.fillStyle = l.c, x.beginPath(), x.moveTo(0, -l.s), x.quadraticCurveTo(l.s, -l.s * .3, 0, l.s), x.quadraticCurveTo(-l.s, -l.s * .3, 0, -l.s), x.fill(), x.restore()
+    });
+    const cx = W / 2,
+      cy = H - 56;
+    x.fillStyle = "#e0701a", x.beginPath(), x.ellipse(cx, cy, 52, 42, 0, 0, 7), x.fill(), x.fillStyle = "#c85d0f", x.beginPath(), x.ellipse(cx - 26, cy, 26, 42, 0, 0, 7), x.ellipse(cx + 26, cy, 26, 42, 0, 0, 7), x.fill(), x.fillStyle = "#e0701a", x.beginPath(), x.ellipse(cx, cy, 26, 42, 0, 0, 7), x.fill(), x.fillStyle = "#4e6b2a", x.fillRect(cx - 4, cy - 52, 8, 14)
+  };
+  let raf = 0,
+    card = null;
+
+  function show(h) {
+    const key = h.ny ? "xmasny" : h.id,
+      tx = TXT[key] || TXT[h.id];
+    if (!tx || !S[h.id]) return;
+    card && card.remove(), card = document.createElement("div"), card.id = "pxhol", card.setAttribute("role", "status");
+    const mb = document.getElementById("pxMbar"),
+      bottom = mb && mb.offsetHeight ? mb.offsetHeight + 12 : 14;
+    card.style.cssText = `position:fixed;left:14px;bottom:${bottom}px;z-index:300;width:min(92vw,320px);border-radius:14px;overflow:hidden;box-shadow:0 12px 40px #000b;background:#10131a;color:#fff;font-family:system-ui,sans-serif;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s`;
+    const W = 320,
+      H = 170,
+      dpr = Math.min(2, window.devicePixelRatio || 1),
+      cv = document.createElement("canvas");
+    cv.width = W * dpr, cv.height = H * dpr, cv.style.cssText = "display:block;width:100%;height:auto";
+    const info = document.createElement("div");
+    info.style.cssText = "padding:10px 14px 12px";
+    const t1 = document.createElement("div");
+    t1.style.cssText = "font:700 19px system-ui,sans-serif", t1.textContent = tx[0];
+    const t2 = document.createElement("div");
+    t2.style.cssText = "font-size:12px;opacity:.8;margin-top:2px", t2.textContent = tx[1], info.append(t1, t2);
+    const x = document.createElement("button");
+    x.textContent = "✕", x.setAttribute("aria-label", "Close greeting"), x.style.cssText = "position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:#0008;color:#fff;cursor:pointer;font-size:14px", card.append(cv, info, x), document.body.append(card), requestAnimationFrame(() => {
+      card.style.opacity = 1, card.style.transform = "none"
+    });
+    const ctx = cv.getContext("2d"),
+      st = {},
+      reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let last = performance.now(),
+      t = reduce ? 3 : 0,
+      life = 0;
+    const done = () => {
+        cancelAnimationFrame(raf), card && (card.style.opacity = 0, card.style.transform = "translateY(14px)", setTimeout(() => card && card.remove(), 600));
+        try {
+          localStorage.setItem("px.hol." + h.id + "." + (new Date).toDateString(), "1")
+        } catch (e) {}
+      },
+      frame = now => {
+        const dt = Math.min(.05, (now - last) / 1e3);
+        last = now, t += dt, life += dt, ctx.setTransform(dpr, 0, 0, dpr, 0, 0), ctx.clearRect(0, 0, W, H), S[h.id](ctx, W, H, t, st, dt, h), life > 16 ? done() : reduce || (raf = requestAnimationFrame(frame))
+      };
+    x.onclick = done, reduce ? frame(performance.now() + 16) : raf = requestAnimationFrame(frame), window.__holiday = {
+      id: h.id,
+      ny: !!h.ny
+    }
+  }
+  return {
+    pick,
+    easter,
+    thanksgiving,
+    show,
+    run() {
+      const q = new URLSearchParams(location.search),
+        force = q.get("holiday");
+      let h = force ? {
+        id: force,
+        ny: "1" === q.get("ny")
+      } : pick(new Date);
+      if (!h) return;
+      let emb = !1;
+      try {
+        emb = window.self !== window.top
+      } catch (e) {
+        emb = !0
+      }
+      if (!force) {
+        if (emb) return;
+        try {
+          if (localStorage.getItem("px.hol." + h.id + "." + (new Date).toDateString())) return
+        } catch (e) {}
+      }
+      show(h)
+    }
+  }
+})();
+window.addEventListener("load", () => setTimeout(PXH.run, 1500));
+
+
+
+/* 2.0 3D mesh edit mode: select vertices, edges or faces; move, extrude, delete, separate and flip. */
+const PXE = {
+  on: !1,
+  mesh: null,
+  ro: !1,
+  mode: "face",
+  flat: !0,
+  selV: new Set,
+  selE: new Set,
+  selF: new Set,
+  undo: [],
+  D: null,
+  ovl: null,
+  grab: null,
+  dn: null,
+  saved: null
+};
+
+function pxeEditable(m) {
+  const u = m.userData || {};
+  return m.isMesh && !["gltf", "text", "water", "light", "fx", "gun", "emitter", "cloud"].includes(u.type) && !m.userData.pxeOverlay && m.geometry && m.geometry.attributes.position
+}
+
+function pxeFindTarget() {
+  if (!so) return null;
+  if (so.isMesh) return so;
+  let f = null;
+  return so.traverse(o => {
+    !f && o.isMesh && !(o.userData && o.userData.pxeOverlay) && (f = o)
+  }), f
+}
+
+function pxeBuild() {
+  const m = PXE.mesh,
+    g = m.geometry,
+    pa = g.attributes.position,
+    ix = g.index,
+    nc = ix ? ix.count : pa.count,
+    nt = Math.floor(nc / 3),
+    vi = c => ix ? ix.getX(c) : c,
+    key = new Map,
+    wid = new Int32Array(pa.count),
+    wp = [],
+    wvs = [];
+  for (let i = 0; i < pa.count; i++) {
+    const x = pa.getX(i),
+      y = pa.getY(i),
+      z = pa.getZ(i),
+      k = Math.round(1e4 * x) + "," + Math.round(1e4 * y) + "," + Math.round(1e4 * z);
+    let w = key.get(k);
+    void 0 === w && (w = wp.length / 3, key.set(k, w), wp.push(x, y, z), wvs.push([])), wid[i] = w, wvs[w].push(i)
+  }
+  const tw = new Int32Array(3 * nt),
+    tn = new Float32Array(3 * nt),
+    em = new Map,
+    edges = [],
+    ek = (p, q) => p < q ? p + "_" + q : q + "_" + p;
+  for (let t = 0; t < nt; t++) {
+    for (let j = 0; j < 3; j++) tw[3 * t + j] = wid[vi(3 * t + j)];
+    const a = tw[3 * t],
+      b = tw[3 * t + 1],
+      c = tw[3 * t + 2],
+      ux = wp[3 * b] - wp[3 * a],
+      uy = wp[3 * b + 1] - wp[3 * a + 1],
+      uz = wp[3 * b + 2] - wp[3 * a + 2],
+      vx = wp[3 * c] - wp[3 * a],
+      vy = wp[3 * c + 1] - wp[3 * a + 1],
+      vz = wp[3 * c + 2] - wp[3 * a + 2];
+    let nx = uy * vz - uz * vy,
+      ny = uz * vx - ux * vz,
+      nz = ux * vy - uy * vx;
+    const L = Math.hypot(nx, ny, nz) || 1;
+    tn[3 * t] = nx / L, tn[3 * t + 1] = ny / L, tn[3 * t + 2] = nz / L;
+    for (const [p, q] of [
+        [a, b],
+        [b, c],
+        [c, a]
+      ]) {
+      if (p === q) continue;
+      const k = ek(p, q);
+      let e = em.get(k);
+      e || (e = {
+        a: Math.min(p, q),
+        b: Math.max(p, q),
+        tris: []
+      }, em.set(k, e), edges.push(e)), e.tris.push(t)
+    }
+  }
+  const reg = new Int32Array(nt).fill(-1),
+    regTris = [],
+    cosT = Math.cos(Math.PI / 180);
+  for (let t = 0; t < nt; t++) {
+    if (reg[t] >= 0) continue;
+    const r = regTris.length,
+      list = [t];
+    if (reg[t] = r, PXE.flat)
+      for (let h = 0; h < list.length; h++) {
+        const u = list[h];
+        for (const [p, q] of [
+            [0, 1],
+            [1, 2],
+            [2, 0]
+          ]) {
+          const e = em.get(ek(tw[3 * u + p], tw[3 * u + q]));
+          if (e)
+            for (const v of e.tris) reg[v] < 0 && tn[3 * u] * tn[3 * v] + tn[3 * u + 1] * tn[3 * v + 1] + tn[3 * u + 2] * tn[3 * v + 2] > cosT && (reg[v] = r, list.push(v))
+        }
+      }
+    regTris.push(list)
+  }
+  const vedges = edges.filter(e => !PXE.flat || 2 !== e.tris.length || reg[e.tris[0]] !== reg[e.tris[1]]);
+  vedges.forEach((e, i) => e.id = i), PXE.D = {
+    nt,
+    tw,
+    wp: Float32Array.from(wp),
+    wvs,
+    tn,
+    em,
+    edges,
+    reg,
+    regTris,
+    vedges,
+    ek
+  }
+}
+
+function pxeSelVerts() {
+  const D = PXE.D,
+    s = new Set;
+  if ("vertex" === PXE.mode) PXE.selV.forEach(v => s.add(v));
+  else if ("edge" === PXE.mode) PXE.selE.forEach(i => {
+    const e = D.vedges[i];
+    e && (s.add(e.a), s.add(e.b))
+  });
+  else PXE.selF.forEach(r => D.regTris[r] && D.regTris[r].forEach(t => {
+    for (let j = 0; j < 3; j++) s.add(D.tw[3 * t + j])
+  }));
+  return s
+}
+
+function pxeSelTris() {
+  const D = PXE.D,
+    s = new Set;
+  if ("face" === PXE.mode) PXE.selF.forEach(r => D.regTris[r] && D.regTris[r].forEach(t => s.add(t)));
+  else {
+    const v = pxeSelVerts();
+    if ("edge" === PXE.mode) PXE.selE.forEach(i => {
+      const e = D.vedges[i];
+      e && e.tris.forEach(t => s.add(t))
+    });
+    else
+      for (let t = 0; t < D.nt; t++) v.has(D.tw[3 * t]) && v.has(D.tw[3 * t + 1]) && v.has(D.tw[3 * t + 2]) && s.add(t)
+  }
+  return s
+}
+
+function pxeOverlay() {
+  const m = PXE.mesh,
+    D = PXE.D;
+  PXE.ovl && (m.remove(PXE.ovl), PXE.ovl.traverse(o => {
+    o.geometry && o.geometry.dispose(), o.material && o.material.dispose()
+  }));
+  const grp = new THREE.Group;
+  grp.userData.pxeOverlay = !0, grp.raycast = () => {};
+  const mk = (obj, order) => (obj.raycast = () => {}, obj.renderOrder = order || 10, obj.userData.pxeOverlay = !0, grp.add(obj), obj),
+    P = i => [D.wp[3 * i], D.wp[3 * i + 1], D.wp[3 * i + 2]],
+    lineGeo = idx => {
+      const a = [];
+      return idx.forEach(i => {
+        const e = D.vedges[i];
+        a.push(...P(e.a), ...P(e.b))
+      }), (new THREE.BufferGeometry).setAttribute("position", new THREE.Float32BufferAttribute(a, 3))
+    };
+  mk(new THREE.LineSegments(lineGeo(D.vedges.map((_, i) => i)), new THREE.LineBasicMaterial({
+    color: 9422072,
+    transparent: !0,
+    opacity: .6
+  })), 11), PXE.selE.size && mk(new THREE.LineSegments(lineGeo([...PXE.selE].filter(i => D.vedges[i])), new THREE.LineBasicMaterial({
+    color: 16755200,
+    depthTest: !1
+  })), 14);
+  const sv = pxeSelVerts();
+  if ("vertex" === PXE.mode) {
+    const all = [];
+    for (let i = 0; i < D.wp.length / 3; i++) all.push(...P(i));
+    mk(new THREE.Points((new THREE.BufferGeometry).setAttribute("position", new THREE.Float32BufferAttribute(all, 3)), new THREE.PointsMaterial({
+      color: 12111871,
+      size: 6,
+      sizeAttenuation: !1
+    })), 12)
+  }
+  if (sv.size && "face" !== PXE.mode) {
+    const a = [];
+    sv.forEach(i => a.push(...P(i))), mk(new THREE.Points((new THREE.BufferGeometry).setAttribute("position", new THREE.Float32BufferAttribute(a, 3)), new THREE.PointsMaterial({
+      color: 16755200,
+      size: 10,
+      sizeAttenuation: !1,
+      depthTest: !1
+    })), 15)
+  }
+  if ("face" === PXE.mode && PXE.selF.size) {
+    const a = [];
+    pxeSelTris().forEach(t => {
+      for (let j = 0; j < 3; j++) a.push(...P(D.tw[3 * t + j]))
+    }), mk(new THREE.Mesh((new THREE.BufferGeometry).setAttribute("position", new THREE.Float32BufferAttribute(a, 3)), new THREE.MeshBasicMaterial({
+      color: 16755200,
+      transparent: !0,
+      opacity: .45,
+      side: THREE.DoubleSide,
+      polygonOffset: !0,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2,
+      depthWrite: !1
+    })), 13)
+  }
+  m.add(grp), PXE.ovl = grp, pxePanel()
+}
+
+function pxeEnter() {
+  const t = pxeFindTarget();
+  if (!t) return void toast("Select an object first, then press Tab to edit its mesh.");
+  if (PXE.on && pxeExit(), PXE.mesh = t, PXE.ro = !pxeEditable(t) || t !== so && so && !so.isMesh, !PXE.ro && t.geometry.index && (t.geometry = t.geometry.toNonIndexed(), t.geometry.computeBoundingSphere()), PXE.on = !0, PXE.selV.clear(), PXE.selE.clear(), PXE.selF.clear(), PXE.undo.length = 0, !Array.isArray(t.material)) {
+    const mt = t.material;
+    PXE.saved = {
+      po: mt.polygonOffset,
+      pf: mt.polygonOffsetFactor,
+      pu: mt.polygonOffsetUnits
+    }, mt.polygonOffset = !0, mt.polygonOffsetFactor = 1, mt.polygonOffsetUnits = 1
+  }
+  pxeBuild(), pxeOverlay(), PXE.ro && toast("This is an imported model, so you can select and look at its parts, but editing is turned off. Use the built-in shapes to edit."), pxeMenuState()
+}
+
+function pxeExit() {
+  if (!PXE.on) return;
+  PXE.grab && pxeGrabEnd(!1);
+  const m = PXE.mesh;
+  PXE.ovl && (m.remove(PXE.ovl), PXE.ovl.traverse(o => {
+    o.geometry && o.geometry.dispose(), o.material && o.material.dispose()
+  }), PXE.ovl = null), PXE.saved && m && !Array.isArray(m.material) && (m.material.polygonOffset = PXE.saved.po, m.material.polygonOffsetFactor = PXE.saved.pf, m.material.polygonOffsetUnits = PXE.saved.pu), PXE.saved = null, PXE.on = !1, PXE.mesh = null, PXE.D = null, pxePanel(), pxeMenuState()
+}
+
+function pxeSetMode(mode) {
+  if (!PXE.on || mode === PXE.mode) return;
+  const D = PXE.D,
+    tris = pxeSelTris(),
+    verts = pxeSelVerts();
+  if (PXE.mode = mode, PXE.selV.clear(), PXE.selE.clear(), PXE.selF.clear(), "vertex" === mode) verts.forEach(v => PXE.selV.add(v));
+  else if ("edge" === mode) D.vedges.forEach((e, i) => verts.has(e.a) && verts.has(e.b) && PXE.selE.add(i));
+  else tris.forEach(t => PXE.selF.add(D.reg[t]));
+  pxeOverlay()
+}
+
+function pxeSel(kind, id, add) {
+  const set = "vertex" === kind ? PXE.selV : "edge" === kind ? PXE.selE : PXE.selF;
+  add ? set.has(id) ? set.delete(id) : set.add(id) : (set.clear(), set.add(id))
+}
+
+function pxePick(ev, add) {
+  const D = PXE.D,
+    m = PXE.mesh,
+    rc = m3c.getBoundingClientRect(),
+    mx = ev.clientX - rc.left,
+    my = ev.clientY - rc.top,
+    ndc = new THREE.Vector2(mx / rc.width * 2 - 1, -my / rc.height * 2 + 1);
+  rcast.setFromCamera(ndc, C3);
+  const hit = rcast.intersectObject(m, !1)[0],
+    clear = () => {
+      add || (PXE.selV.clear(), PXE.selE.clear(), PXE.selF.clear())
+    };
+  if ("face" === PXE.mode) hit && null != hit.faceIndex ? (add || (PXE.selV.clear(), PXE.selE.clear()), pxeSel("face", D.reg[hit.faceIndex], add)) : clear();
+  else {
+    m.updateMatrixWorld();
+    const proj = i => {
+        const v = new THREE.Vector3(D.wp[3 * i], D.wp[3 * i + 1], D.wp[3 * i + 2]).applyMatrix4(m.matrixWorld);
+        return {
+          w: v,
+          p: v.clone().project(C3)
+        }
+      },
+      sc = p => [(p.x + 1) / 2 * rc.width, (1 - p.y) / 2 * rc.height],
+      cam = C3.getWorldPosition(new THREE.Vector3),
+      visible = w => {
+        const d = cam.distanceTo(w);
+        rcast.set(cam, w.clone().sub(cam).normalize());
+        const h = rcast.intersectObject(m, !1)[0];
+        return !h || h.distance >= d - Math.max(.003, .004 * d)
+      };
+    if ("vertex" === PXE.mode) {
+      const c = [];
+      for (let i = 0; i < D.wp.length / 3; i++) {
+        const q = proj(i);
+        if (q.p.z > 1) continue;
+        const [x, y] = sc(q.p),
+          d = Math.hypot(x - mx, y - my);
+        d < 14 && c.push({
+          i,
+          d,
+          w: q.w
+        })
+      }
+      c.sort((a, b) => a.d - b.d);
+      const f = c.find(o => visible(o.w));
+      f ? (add || (PXE.selE.clear(), PXE.selF.clear()), pxeSel("vertex", f.i, add)) : clear()
+    } else {
+      const P = D.vedges.map(e => [proj(e.a), proj(e.b)]),
+        c = [];
+      D.vedges.forEach((e, i) => {
+        const [A, B] = P[i];
+        if (A.p.z > 1 || B.p.z > 1) return;
+        const [ax, ay] = sc(A.p),
+          [bx, by] = sc(B.p),
+          dx = bx - ax,
+          dy = by - ay,
+          L = dx * dx + dy * dy || 1,
+          t = Math.max(0, Math.min(1, ((mx - ax) * dx + (my - ay) * dy) / L)),
+          d = Math.hypot(ax + t * dx - mx, ay + t * dy - my);
+        d < 10 && c.push({
+          i,
+          d,
+          w: A.w.clone().lerp(B.w, .5)
+        })
+      }), c.sort((a, b) => a.d - b.d);
+      const f = c.find(o => visible(o.w));
+      f ? (add || (PXE.selV.clear(), PXE.selF.clear()), pxeSel("edge", f.i, add)) : clear()
+    }
+  }
+  pxeOverlay()
+}
+
+function pxeSelectAll(on) {
+  const D = PXE.D;
+  PXE.selV.clear(), PXE.selE.clear(), PXE.selF.clear(), on && ("vertex" === PXE.mode ? D.wp.length / 3 > 0 && Array.from({
+    length: D.wp.length / 3
+  }, (_, i) => i).forEach(i => PXE.selV.add(i)) : "edge" === PXE.mode ? D.vedges.forEach((_, i) => PXE.selE.add(i)) : D.regTris.forEach((_, r) => PXE.selF.add(r))), pxeOverlay()
+}
+
+function pxeInvert() {
+  const D = PXE.D,
+    set = "vertex" === PXE.mode ? PXE.selV : "edge" === PXE.mode ? PXE.selE : PXE.selF,
+    n = "vertex" === PXE.mode ? D.wp.length / 3 : "edge" === PXE.mode ? D.vedges.length : D.regTris.length,
+    keep = new Set;
+  for (let i = 0; i < n; i++) set.has(i) || keep.add(i);
+  set.clear(), keep.forEach(i => set.add(i)), pxeOverlay()
+}
+
+function pxeGrow() {
+  const D = PXE.D,
+    v = pxeSelVerts(),
+    nv = new Set(v);
+  D.edges.forEach(e => {
+    (v.has(e.a) || v.has(e.b)) && (nv.add(e.a), nv.add(e.b))
+  }), PXE.selV.clear(), PXE.selE.clear(), PXE.selF.clear(), "vertex" === PXE.mode ? nv.forEach(i => PXE.selV.add(i)) : "edge" === PXE.mode ? D.vedges.forEach((e, i) => nv.has(e.a) && nv.has(e.b) && PXE.selE.add(i)) : D.regTris.forEach((l, r) => l.some(t => {
+    for (let j = 0; j < 3; j++)
+      if (nv.has(D.tw[3 * t + j])) return !0;
+    return !1
+  }) && PXE.selF.add(r)), pxeOverlay()
+}
+
+function pxeSnap() {
+  const g = PXE.mesh.geometry,
+    a = {};
+  for (const k of Object.keys(g.attributes)) {
+    const at = g.attributes[k];
+    a[k] = {
+      arr: at.array.slice(),
+      size: at.itemSize
+    }
+  }
+  PXE.undo.push(a), PXE.undo.length > 30 && PXE.undo.shift(), pxePanel()
+}
+
+function pxeUndo() {
+  if (!PXE.on || PXE.ro || !PXE.undo.length) return void toast("Nothing to undo in edit mode.");
+  const s = PXE.undo.pop(),
+    g = PXE.mesh.geometry;
+  for (const k of Object.keys(g.attributes)) s[k] || g.deleteAttribute(k);
+  for (const k of Object.keys(s)) g.setAttribute(k, new THREE.BufferAttribute(s[k].arr, s[k].size));
+  g.computeBoundingSphere(), g.computeBoundingBox(), PXE.selV.clear(), PXE.selE.clear(), PXE.selF.clear(), pxeBuild(), pxeOverlay()
+}
+
+function pxeCommit(keepSel) {
+  const g = PXE.mesh.geometry;
+  for (const k in g.attributes) g.attributes[k].needsUpdate = !0;
+  g.computeBoundingSphere(), g.computeBoundingBox(), PXE.mesh.userData.modified = !0, keepSel || (PXE.selV.clear(), PXE.selE.clear(), PXE.selF.clear()), pxeBuild(), pxeOverlay()
+}
+
+function pxeFlatNormals(tris) {
+  const g = PXE.mesh.geometry,
+    pa = g.attributes.position,
+    na = g.attributes.normal;
+  if (na) tris.forEach(t => {
+    const a = 3 * t,
+      A = new THREE.Vector3().fromBufferAttribute(pa, a),
+      B = new THREE.Vector3().fromBufferAttribute(pa, a + 1),
+      C = new THREE.Vector3().fromBufferAttribute(pa, a + 2),
+      n = B.sub(A).cross(C.sub(A)).normalize();
+    for (let j = 0; j < 3; j++) na.setXYZ(a + j, n.x, n.y, n.z)
+  })
+}
+
+function pxeMoveBy(dx, dy, dz, snap) {
+  if (PXE.ro) return;
+  const D = PXE.D,
+    v = pxeSelVerts();
+  if (!v.size) return void toast("Select something first.");
+  snap && pxeSnap();
+  const pa = PXE.mesh.geometry.attributes.position,
+    tris = new Set;
+  v.forEach(w => D.wvs[w].forEach(i => pa.setXYZ(i, pa.getX(i) + dx, pa.getY(i) + dy, pa.getZ(i) + dz)));
+  for (let t = 0; t < D.nt; t++)
+    for (let j = 0; j < 3; j++)
+      if (v.has(D.tw[3 * t + j])) {
+        tris.add(t);
+        break
+      }
+  pxeFlatNormals(tris), pxeCommit(!0)
+}
+
+function pxeWorldToLocalDelta(d) {
+  const m = PXE.mesh,
+    inv = (new THREE.Matrix4).copy(m.matrixWorld).invert(),
+    o = new THREE.Vector3(0, 0, 0).applyMatrix4(inv);
+  return d.clone().applyMatrix4(inv).sub(o)
+}
+
+function pxeGrabStart() {
+  if (PXE.ro) return void toast("Editing is turned off for imported models.");
+  const v = pxeSelVerts();
+  if (!v.size) return void toast("Select something first, then press G to move it.");
+  pxeSnap();
+  const D = PXE.D,
+    pa = PXE.mesh.geometry.attributes.position,
+    orig = new Map;
+  v.forEach(w => D.wvs[w].forEach(i => orig.set(i, [pa.getX(i), pa.getY(i), pa.getZ(i)])));
+  const c = new THREE.Vector3;
+  v.forEach(w => c.add(new THREE.Vector3(D.wp[3 * w], D.wp[3 * w + 1], D.wp[3 * w + 2]))), c.divideScalar(v.size).applyMatrix4(PXE.mesh.matrixWorld), PXE.grab = {
+    orig,
+    c,
+    sx: null,
+    sy: null,
+    axis: null,
+    d: new THREE.Vector3
+  }, $("m3c").style.cursor = "move", toast("Moving: drag the mouse, click to confirm, Esc to cancel. Press X, Y or Z to lock an axis.")
+}
+
+function pxeGrabMove(ev) {
+  const G = PXE.grab;
+  if (!G) return;
+  null === G.sx && (G.sx = ev.clientX, G.sy = ev.clientY);
+  const rc = m3c.getBoundingClientRect(),
+    dist = C3.getWorldPosition(new THREE.Vector3).distanceTo(G.c),
+    k = 2 * Math.tan(C3.fov * Math.PI / 360) * dist / rc.height;
+  C3.updateMatrixWorld();
+  const right = (new THREE.Vector3).setFromMatrixColumn(C3.matrixWorld, 0),
+    up = (new THREE.Vector3).setFromMatrixColumn(C3.matrixWorld, 1);
+  let d = right.multiplyScalar((ev.clientX - G.sx) * k).add(up.multiplyScalar(-(ev.clientY - G.sy) * k));
+  if (G.axis) {
+    const ax = new THREE.Vector3("x" === G.axis ? 1 : 0, "y" === G.axis ? 1 : 0, "z" === G.axis ? 1 : 0);
+    d = ax.multiplyScalar(d.dot(ax))
+  }
+  G.d.copy(d);
+  const l = pxeWorldToLocalDelta(d),
+    pa = PXE.mesh.geometry.attributes.position;
+  G.orig.forEach((o, i) => pa.setXYZ(i, o[0] + l.x, o[1] + l.y, o[2] + l.z)), pa.needsUpdate = !0
+}
+
+function pxeGrabEnd(ok) {
+  const G = PXE.grab;
+  if (!G) return;
+  if (PXE.grab = null, $("m3c").style.cursor = "", !ok) {
+    const pa = PXE.mesh.geometry.attributes.position;
+    G.orig.forEach((o, i) => pa.setXYZ(i, o[0], o[1], o[2])), pa.needsUpdate = !0, PXE.undo.pop();
+    return void pxeCommit(!0)
+  }
+  const tris = pxeSelTris(),
+    set = new Set;
+  tris.forEach(t => set.add(t));
+  const D = PXE.D,
+    v = pxeSelVerts();
+  for (let t = 0; t < D.nt; t++)
+    for (let j = 0; j < 3; j++)
+      if (v.has(D.tw[3 * t + j])) {
+        set.add(t);
+        break
+      }
+  pxeFlatNormals(set), pxeCommit(!0)
+}
+
+function pxeTriData() {
+  const g = PXE.mesh.geometry,
+    a = {};
+  for (const k of Object.keys(g.attributes)) a[k] = {
+    arr: g.attributes[k].array,
+    size: g.attributes[k].itemSize
+  };
+  return a
+}
+
+function pxeRebuildFrom(keep, extra) {
+  const g = PXE.mesh.geometry,
+    src = pxeTriData(),
+    out = {};
+  for (const k of Object.keys(src)) out[k] = [];
+  const copyTri = (t) => {
+    for (const k of Object.keys(src)) {
+      const s = src[k].size;
+      for (let i = 0; i < 3 * s; i++) out[k].push(src[k].arr[3 * t * s + i])
+    }
+  };
+  keep.forEach(copyTri), extra && extra(out);
+  for (const k of Object.keys(src)) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(out[k]), src[k].size))
+}
+
+function pxeDelete() {
+  if (PXE.ro) return;
+  const tris = pxeSelTris();
+  if (!tris.size) return void toast("Select faces first. (In vertex or edge mode, deleting removes the faces that use the selection.)");
+  pxeSnap();
+  const D = PXE.D,
+    keep = [];
+  for (let t = 0; t < D.nt; t++) tris.has(t) || keep.push(t);
+  if (!keep.length) return PXE.undo.pop(), void toast("That would delete the whole mesh. Delete the object instead.");
+  pxeRebuildFrom(keep), pxeCommit()
+}
+
+function pxeFlip() {
+  if (PXE.ro) return;
+  const tris = pxeSelTris();
+  if (!tris.size) return void toast("Select faces first.");
+  pxeSnap();
+  const g = PXE.mesh.geometry;
+  tris.forEach(t => {
+    for (const k of Object.keys(g.attributes)) {
+      const a = g.attributes[k],
+        s = a.itemSize,
+        i1 = 3 * t + 1,
+        i2 = 3 * t + 2;
+      for (let c = 0; c < s; c++) {
+        const x = a.array[i1 * s + c];
+        a.array[i1 * s + c] = a.array[i2 * s + c], a.array[i2 * s + c] = x
+      }
+    }
+    const n = g.attributes.normal;
+    n && [0, 1, 2].forEach(j => n.setXYZ(3 * t + j, -n.getX(3 * t + j), -n.getY(3 * t + j), -n.getZ(3 * t + j)))
+  }), pxeCommit(!0)
+}
+
+function pxeExtrude(dist) {
+  if (PXE.ro) return;
+  const tris = pxeSelTris();
+  if (!tris.size) return void toast("Select faces first, then extrude.");
+  pxeSnap();
+  const D = PXE.D,
+    g = PXE.mesh.geometry,
+    pa = g.attributes.position,
+    n = new THREE.Vector3;
+  tris.forEach(t => n.add(new THREE.Vector3(D.tn[3 * t], D.tn[3 * t + 1], D.tn[3 * t + 2])));
+  if (n.lengthSq() < 1e-9) return PXE.undo.pop(), void toast("These faces point in opposite directions, so there is no single way to extrude them.");
+  n.normalize();
+  const off = n.clone().multiplyScalar(dist),
+    cnt = new Map;
+  tris.forEach(t => {
+    for (const [p, q] of [
+        [0, 1],
+        [1, 2],
+        [2, 0]
+      ]) {
+      const a = D.tw[3 * t + p],
+        b = D.tw[3 * t + q],
+        k = a + "_" + b,
+        rk = b + "_" + a;
+      cnt.has(rk) ? cnt.delete(rk) : cnt.set(k, [a, b, t, p, q])
+    }
+  });
+  const walls = [],
+    P = i => new THREE.Vector3(D.wp[3 * i], D.wp[3 * i + 1], D.wp[3 * i + 2]);
+  cnt.forEach(([a, b]) => {
+    const pa0 = P(a),
+      pb0 = P(b),
+      pa1 = pa0.clone().add(off),
+      pb1 = pb0.clone().add(off),
+      e = pb0.clone().sub(pa0),
+      wn = e.clone().cross(off).normalize(),
+      flip = dist < 0,
+      q = flip ? [pa0, pa1, pb1, pb0] : [pa0, pb0, pb1, pa1];
+    walls.push({
+      q,
+      wn: flip ? wn.clone().negate() : wn
+    })
+  });
+  const v = new Set;
+  tris.forEach(t => {
+    for (let j = 0; j < 3; j++) v.add(D.tw[3 * t + j])
+  });
+  const moved = new Set;
+  tris.forEach(t => {
+    for (let j = 0; j < 3; j++) {
+      const i = 3 * t + j;
+      moved.has(i) || (moved.add(i), pa.setXYZ(i, pa.getX(i) + off.x, pa.getY(i) + off.y, pa.getZ(i) + off.z))
+    }
+  });
+  const keepAll = Array.from({
+    length: D.nt
+  }, (_, i) => i);
+  pxeRebuildFrom(keepAll, out => {
+    walls.forEach(w => {
+      for (const idx of [
+          [0, 1, 2],
+          [0, 2, 3]
+        ])
+        for (const j of idx) {
+          const p = w.q[j];
+          out.position.push(p.x, p.y, p.z), out.normal && out.normal.push(w.wn.x, w.wn.y, w.wn.z), out.uv && out.uv.push(0, 0)
+        }
+      for (const k of Object.keys(out)) "position" !== k && "normal" !== k && "uv" !== k && out[k].push(...new Array(6 * (PXE.mesh.geometry.attributes[k] ? PXE.mesh.geometry.attributes[k].itemSize : 0)).fill(0))
+    })
+  }), PXE.mesh.userData.modified = !0, pxeCommit()
+}
+
+function pxeSeparate() {
+  if (PXE.ro) return;
+  const tris = pxeSelTris();
+  if (!tris.size) return void toast("Select faces first.");
+  const D = PXE.D,
+    m = PXE.mesh,
+    keep = [],
+    take = [];
+  for (let t = 0; t < D.nt; t++)(tris.has(t) ? take : keep).push(t);
+  if (!keep.length) return void toast("That is the whole mesh. Select only part of it to separate.");
+  pxeSnap();
+  const src = pxeTriData(),
+    ng = new THREE.BufferGeometry;
+  for (const k of Object.keys(src)) {
+    const s = src[k].size,
+      arr = [];
+    take.forEach(t => {
+      for (let i = 0; i < 3 * s; i++) arr.push(src[k].arr[3 * t * s + i])
+    }), ng.setAttribute(k, new THREE.BufferAttribute(new Float32Array(arr), s))
+  }
+  ng.computeBoundingSphere();
+  const nm = new THREE.Mesh(ng, m.material.clone());
+  nm.castShadow = nm.receiveShadow = !0, nm.position.copy(m.position), nm.rotation.copy(m.rotation), nm.scale.copy(m.scale), nm.userData.mp = JSON.parse(JSON.stringify(m.userData.mp || {
+    shader: "standard",
+    color: "#c8d0e0",
+    metal: .2,
+    rough: .5,
+    opacity: 1,
+    wire: 0,
+    flat: 0,
+    tex: "none",
+    emis: "#000000"
+  })), nm.userData.modified = !0, m.userData.game && (nm.userData.game = JSON.parse(JSON.stringify(m.userData.game)));
+  const wasOn = PXE.mesh;
+  pxeRebuildFrom(keep), pxeCommit();
+  const par = m.parent;
+  par && (nm.userData.type = "mesh", nm.userData.name = (m.userData.name || "part") + " part", S3.add(nm), objs.push(nm), olist()), toast("Separated into a new object: " + nm.userData.name + ".")
+}
+
+function pxeMenuState() {
+  const b = document.getElementById("pxeedit");
+  b && (b.textContent = (PXE.on ? "✓ " : "") + "Edit mesh (Tab)")
+}
+
+function pxePanel() {
+  let p = document.getElementById("m3edit");
+  if (!p) {
+    const host = document.getElementById("m3prop");
+    if (!host) return;
+    p = document.createElement("div"), p.id = "m3edit", p.style.cssText = "display:none;margin-top:8px;border-top:1px solid var(--ln);padding-top:6px", host.append(p), p.addEventListener("click", pxePanelClick), p.addEventListener("input", ev => {
+      ev.target.dataset.e && (PXE[ev.target.dataset.e] = +ev.target.value, ev.target.nextElementSibling && (ev.target.nextElementSibling.textContent = ev.target.value))
+    })
+  }
+  if (!PXE.on) return void(p.style.display = "none");
+  const D = PXE.D,
+    sv = pxeSelVerts(),
+    ns = "vertex" === PXE.mode ? PXE.selV.size : "edge" === PXE.mode ? PXE.selE.size : PXE.selF.size,
+    tot = "vertex" === PXE.mode ? D.wp.length / 3 : "edge" === PXE.mode ? D.vedges.length : D.regTris.length,
+    c = new THREE.Vector3;
+  sv.forEach(w => c.add(new THREE.Vector3(D.wp[3 * w], D.wp[3 * w + 1], D.wp[3 * w + 2]))), sv.size && c.divideScalar(sv.size);
+  const step = null == PXE.step ? .25 : PXE.step,
+    ex = null == PXE.ext ? .3 : PXE.ext;
+  p.innerHTML = `<b style="font-size:11px;color:#fff">Edit mesh</b><div class="row" style="gap:4px;margin:4px 0"><button data-m="vertex" class="${"vertex"===PXE.mode?"p":""}">Vertex (1)</button><button data-m="edge" class="${"edge"===PXE.mode?"p":""}">Edge (2)</button><button data-m="face" class="${"face"===PXE.mode?"p":""}">Face (3)</button></div><div style="color:var(--mut);font-size:11px;margin-bottom:4px">${ns} of ${tot} selected${sv.size?" · center "+c.x.toFixed(2)+", "+c.y.toFixed(2)+", "+c.z.toFixed(2):""}. Click to select, Shift-click to add.</div><div class="row" style="gap:4px;flex-wrap:wrap"><button data-a="all">All</button><button data-a="none">None</button><button data-a="inv">Invert</button><button data-a="grow">Grow</button></div><label class="s" style="grid-template-columns:auto auto;justify-content:start;gap:6px;margin-top:4px"><input type="checkbox" data-a="flat"${PXE.flat?" checked":""}> Treat flat areas as one face</label>${PXE.ro?'<div style="color:#f5a;font-size:11px">Imported model: selection only.</div>':`<div style="margin-top:6px"><b style="font-size:11px">Move</b> <button data-a="grab" title="Press G, then drag">Drag (G)</button></div><label class="s" style="grid-template-columns:50px 1fr 36px"><span>Step</span><input type="range" data-e="step" min="0.05" max="2" step="0.05" value="${step}"><o>${step}</o></label><div class="row" style="gap:3px;flex-wrap:wrap">${[["x","−X",-1,0,0],["x","+X",1,0,0],["y","−Y",0,-1,0],["y","+Y",0,1,0],["z","−Z",0,0,-1],["z","+Z",0,0,1]].map(([a,l,x,y,z])=>`<button data-mv="${x},${y},${z}">${l}</button>`).join("")}</div><div style="margin-top:6px"><b style="font-size:11px">Faces</b></div><label class="s" style="grid-template-columns:50px 1fr 36px"><span>Distance</span><input type="range" data-e="ext" min="-2" max="2" step="0.05" value="${ex}"><o>${ex}</o></label><div class="row" style="gap:3px;flex-wrap:wrap"><button data-a="ext" title="E">Extrude (E)</button><button data-a="del" title="X or Delete">Delete (X)</button><button data-a="sep" title="P">Separate (P)</button><button data-a="flip">Flip normals</button><button data-a="undo" ${PXE.undo.length?"":"disabled"}>Undo edit (${PXE.undo.length})</button></div>`}<div class="row" style="margin-top:6px"><button data-a="exit" class="p">Done (Tab)</button></div>`, p.style.display = ""
+}
+
+function pxePanelClick(ev) {
+  const b = ev.target.closest("button, input[data-a]");
+  if (!b || !PXE.on) return;
+  if (b.dataset.m) return void pxeSetMode(b.dataset.m);
+  if (b.dataset.mv) {
+    const [x, y, z] = b.dataset.mv.split(",").map(Number),
+      s = null == PXE.step ? .25 : PXE.step,
+      m = PXE.mesh,
+      l = pxeWorldToLocalDelta(new THREE.Vector3(x * s, y * s, z * s));
+    return void pxeMoveBy(l.x, l.y, l.z, !0)
+  }
+  const a = b.dataset.a;
+  "all" === a ? pxeSelectAll(!0) : "none" === a ? pxeSelectAll(!1) : "inv" === a ? pxeInvert() : "grow" === a ? pxeGrow() : "flat" === a ? (PXE.flat = b.checked, PXE.selV.clear(), PXE.selE.clear(), PXE.selF.clear(), pxeBuild(), pxeOverlay()) : "grab" === a ? pxeGrabStart() : "ext" === a ? pxeExtrude(null == PXE.ext ? .3 : PXE.ext) : "del" === a ? pxeDelete() : "sep" === a ? pxeSeparate() : "flip" === a ? pxeFlip() : "undo" === a ? pxeUndo() : "exit" === a && pxeExit()
+}
+document.getElementById("m3c").addEventListener("pointerdown", ev => {
+  PXE.on && 0 === ev.button && (PXE.grab ? (ev.stopImmediatePropagation(), pxeGrabEnd(!0)) : PXE.dn = {
+    x: ev.clientX,
+    y: ev.clientY
+  })
+}, !0), document.getElementById("m3c").addEventListener("pointermove", ev => {
+  PXE.grab && (ev.stopImmediatePropagation(), pxeGrabMove(ev))
+}, !0), document.getElementById("m3c").addEventListener("pointerup", ev => {
+  if (!PXE.on || 0 !== ev.button || !PXE.dn) return;
+  const moved = Math.hypot(ev.clientX - PXE.dn.x, ev.clientY - PXE.dn.y) > 4;
+  PXE.dn = null, moved || (ev.stopImmediatePropagation(), pd3 = null, pxePick(ev, ev.shiftKey))
+}, !0), addEventListener("keydown", ev => {
+  if (!document.getElementById("model").classList.contains("on") || ev.ctrlKey && "z" !== ev.key.toLowerCase() || ev.metaKey || ev.altKey || /INPUT|SELECT|TEXTAREA/.test(ev.target.tagName)) return;
+  const k = ev.key.toLowerCase();
+  if ("tab" === k) return ev.preventDefault(), ev.stopImmediatePropagation(), void(PXE.on ? pxeExit() : pxeEnter());
+  if (!PXE.on) return;
+  const eat = () => (ev.preventDefault(), ev.stopImmediatePropagation());
+  if (PXE.grab) {
+    if (eat(), "escape" === k) pxeGrabEnd(!1);
+    else if ("enter" === k) pxeGrabEnd(!0);
+    else if ("x" === k || "y" === k || "z" === k) {
+      PXE.grab.axis = PXE.grab.axis === k ? null : k, toast(PXE.grab.axis ? "Locked to the " + k.toUpperCase() + " axis." : "Axis lock off.")
+    }
+    return
+  }
+  "1" === k ? (eat(), pxeSetMode("vertex")) : "2" === k ? (eat(), pxeSetMode("edge")) : "3" === k ? (eat(), pxeSetMode("face")) : "a" === k && !ev.ctrlKey ? (eat(), pxeSelectAll(0 === (PXE.mode === "vertex" ? PXE.selV.size : PXE.mode === "edge" ? PXE.selE.size : PXE.selF.size))) : "g" === k ? (eat(), pxeGrabStart()) : "x" === k || "delete" === k ? (eat(), pxeDelete()) : "e" === k ? (eat(), pxeExtrude(null == PXE.ext ? .3 : PXE.ext)) : "p" === k ? (eat(), pxeSeparate()) : "z" === k && ev.ctrlKey ? (eat(), pxeUndo()) : "escape" === k && (eat(), pxeExit())
+}, !0);
+window.addEventListener("load", () => {
+  const sel = window.px3Sel;
+  window.px3Sel = e => {
+    sel && sel(e), PXE.on && PXE.mesh && pxeFindTarget() !== PXE.mesh && pxeExit()
+  };
+  const u = document.getElementById("pxeedit");
+  u && (u.onclick = () => PXE.on ? pxeExit() : pxeEnter()), [
+    ["pxev", "vertex"],
+    ["pxee", "edge"],
+    ["pxef", "face"]
+  ].forEach(([id, m]) => {
+    const b = document.getElementById(id);
+    b && (b.onclick = () => {
+      PXE.on || pxeEnter(), pxeSetMode(m)
+    })
+  })
+});
+
+
 const ANIMS = {
   none: "None",
   slideup: "Slide up",
@@ -13227,7 +16560,7 @@ function applyRes() {
     t = 0 | +$("xh").value;
   e >= 64 && t >= 64 && (e !== W || t !== H) && (PS.w = e, PS.h = t, PS.ar = "custom", applyPS())
 }
-$("pdev").onclick = openDevelop, $("ainst").onclick = $("ainst2").onclick = openInstruments, $("vmgsel").onchange = ev => {
+$("g3play").onclick = g3Play, $("g3set").onclick = g3Settings, $("g3start").onclick = g3Starter, $("g3exp").onclick = g3Export, $("pdev").onclick = openDevelop, $("ainst").onclick = $("ainst2").onclick = openInstruments, $("vmgsel").onchange = ev => {
   const k = ev.target.value;
   ev.target.value = "", k && GFX.templates[k] && addGfxClip(GFX.templates[k][1], GFX.templates[k][0])
 }, $("vmgf").onchange = ev => {
@@ -14895,7 +18228,7 @@ const grid = new THREE.GridHelper(40, 40, 6715272, 3817810),
     opacity: .3
   })),
   bh = new THREE.BoxHelper(new THREE.Object3D, 16763904);
-sun.position.set(6, 10, 5), sun.castShadow = !0, sun.shadow.mapSize.set(2048, 2048), Object.assign(sun.shadow.camera, {
+sun.position.set(6, 10, 5), sun.castShadow = !0, sun.shadow.mapSize.set(2048, 2048), sun.shadow.bias = -4e-4, sun.shadow.normalBias = .04, Object.assign(sun.shadow.camera, {
   left: -15,
   right: 15,
   top: 15,
@@ -15556,7 +18889,7 @@ function olist() {
   const e = $("ol");
   e.innerHTML = "", objs.forEach(t => {
     const a = document.createElement("div");
-    a.className = "lr" + (t === so ? " a" : ""), a.textContent = t.userData.name, a.onclick = () => select(t), e.append(a)
+    a.className = "lr" + (t === so ? " a" : ""), a.textContent = t.userData.name + (t.userData.game && t.userData.game.role && "none" !== t.userData.game.role ? "  ·  " + (G3ROLES[t.userData.game.role] || "").split(" (")[0] : ""), a.onclick = () => select(t), e.append(a)
   })
 }
 
@@ -16535,7 +19868,7 @@ async function saveModel(e) {
     "gltf" === n.type ? window.px3Save(s, n, px3add) : e.isLight ? (s.kind = "light", s.color = "#" + e.color.getHexString(), s.intensity = e.intensity) : "water" === n.type ? (s.kind = "water", s.amp = n.amp, s.mp = n.mp) : "gun" === n.type ? (s.kind = "gun", s.k = n.parts[0].userData.k, s.sc = n.parts[0].userData.sc, s.auto = !!n.auto) : "fire" === n.type || "smoke" === n.type ? (s.kind = "fx", s.k = n.k, s.sc = n.sc) : e.isMesh && (s.kind = "mesh", s.mp = JSON.parse(JSON.stringify(n.mp)), s.gp = n.gp || null, s.modified = !!n.modified, s.t3 = n.t3 ? { ...n.t3
         } : null, n.gp && !n.modified || (s.geo = o(e.geometry)), [s.mp.tex, ...Object.values(s.mp.maps || {})].forEach(e => {
       e && (e.startsWith("up:") || e.startsWith("gen:")) && t.add(e)
-    })), a.push(s)
+    })), n.game && (s.game = JSON.parse(JSON.stringify(n.game))), a.push(s)
   }
   const n = {};
   for (const a of t) {
@@ -16547,6 +19880,7 @@ async function saveModel(e) {
   }
   return {
     objs: a,
+    game: JSON.parse(JSON.stringify(GCFG)),
     tex: n,
     scene: Object.fromEntries(["s3i", "s3a", "s3m", "s3x", "s3bg", "s3sh", "s3gr"].map(e => {
       return [e, (t = e, "checkbox" === $(t).type ? $(t).checked : $(t).value)];
@@ -16562,6 +19896,7 @@ async function saveModel(e) {
 }
 async function loadModel(e, t) {
   const px3A = t;
+  Object.assign(GCFG, GCFG_DEF, e.game || {});
   objs.slice().forEach(e => S3.remove(e)), objs.length = 0, select(null), cnt = 0;
   for (const a of Object.keys(e.tex || {})) await new Promise(o => (new THREE.TextureLoader).load(URL.createObjectURL(t[e.tex[a]].blob), e => {
     e.wrapS = e.wrapT = THREE.RepeatWrapping, texC[a] = e, o()
@@ -16580,7 +19915,7 @@ async function loadModel(e, t) {
       let o;
       t.geo ? (o = new THREE.BufferGeometry, o.setAttribute("position", new THREE.BufferAttribute(await a(t.geo.position, Float32Array), 3)), t.geo.normal && o.setAttribute("normal", new THREE.BufferAttribute(await a(t.geo.normal, Float32Array), 3)), t.geo.uv && o.setAttribute("uv", new THREE.BufferAttribute(await a(t.geo.uv, Float32Array), 2)), t.geo.index && o.setIndex(new THREE.BufferAttribute(await a(t.geo.index, Uint32Array), 1)), t.geo.normal || o.computeVertexNormals()) : o = GEOP[t.type](t.gp), e = new THREE.Mesh(o, new THREE.MeshStandardMaterial), e.castShadow = e.receiveShadow = !0, e.userData.mp = t.mp, e.userData.gp = t.gp, e.userData.modified = t.modified ? 1 : 0, t.t3 && (e.userData.t3 = t.t3, t.t3.fallback && (e.userData.signKey = t.mp && t.mp.tex, e.userData.signTexture = texC[t.mp && t.mp.tex])), applyMat(e), reg3(e, t.type)
     }
-    e.position.fromArray(t.pos), e.rotation.set(...t.rot), e.scale.fromArray(t.scale), e.userData.name = t.name
+    e.position.fromArray(t.pos), e.rotation.set(...t.rot), e.scale.fromArray(t.scale), e.userData.name = t.name, t.game && (e.userData.game = t.game)
   }
   for (const [t, a] of Object.entries(e.scene || {})) {
     const e = $(t);
@@ -17416,7 +20751,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
   /* ------------------------------------------------------------------ *
    * 0. Version, state and small helpers
    * ------------------------------------------------------------------ */
-  const VERSION = "1.21.0";
+  const VERSION = "2.0.0";
   const BUILD = "2026-11-25";
   const APP_NAME = "Studio Editor PRO X";
   const qp = new URLSearchParams(location.search);
@@ -17595,7 +20930,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
    * 1. Branding, version, About and What's new
    * ------------------------------------------------------------------ */
   function buildBrandBar() {
-    document.title = "Studio Editor PRO X 1.21";
+    document.title = "Studio Editor PRO X 2.0";
     const top = qs(".top");
     if (!top) return;
     const old = top.querySelector(":scope > b");
@@ -17604,7 +20939,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
         <span class="px-brand-mark">◆</span>
         <span class="px-brand-name">Studio Editor</span>
         <em class="px-brand-pro">PRO X</em>
-        <span class="px-ver">1.21</span>
+        <span class="px-ver">2.0</span>
       </div>`;
     }
     const spacer = [...top.children].find((el) => el.tagName === "SPAN" && /flex:\s*1/.test(el.getAttribute("style") || ""));
@@ -17656,7 +20991,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
       <h3 style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
         <span class="px-brand-mark" style="width:24px;height:24px">◆</span>
         Studio Editor <span style="color:#34d3b1;font-size:12px;letter-spacing:.12em">PRO X</span>
-        <span class="px-badge px-info">1.21</span>
+        <span class="px-badge px-info">2.0</span>
       </h3>
       <div class="px-about-version">VERSION ${VERSION} · BUILD ${BUILD}</div>
       <p style="margin-bottom:6px">Created by ${created}</p>
@@ -17736,24 +21071,25 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
           "Note: Adobe Premiere <code>.mogrt</code> templates cannot be imported, because they need Adobe's own engine to render."
         ]]);
       }
-      if (typeof WN !== "undefined" && Array.isArray(WN) && !WN.some(([t]) => String(t).includes("Version 1.21"))) {
-        WN.unshift(["Version 1.21 — Develop panel, instruments, custom motion graphics and fonts", [
-          "Photo: new <b>Develop</b> menu with a Lightroom-style panel. Exposure, contrast, highlights, shadows, whites, blacks, temperature, tint, vibrance, saturation, clarity, dehaze, sharpening, vignette and grain, with a live histogram, a hold-to-compare button, Auto and eight presets.",
-          "Photo: <b>Color mixer</b> (hue, saturation and luminance for eight colors) and <b>color grading</b> for shadows and highlights, inside the Develop panel.",
-          "Photo: <b>local adjustments</b>. Limit any Develop settings to a linear gradient or a radial area, with feathering, invert and a Show mask preview.",
-          "Photo: new <b>Healing brush</b> (J). Click a blemish and it samples a nearby area and matches the color and brightness, or Alt-click to choose the source yourself. Also <b>Red-eye removal</b> in the Develop menu: select the eyes first.",
-          "Audio: <b>Instruments</b> (button next to Record). Play a piano and ten other instruments (electric piano, organ, synth, bass, pad, strings, guitar, marimba, bells, brass) and five drum kits on screen, with your computer keyboard, or with a MIDI device. Press Record to play along with your tracks and add what you play as a new track.",
-          "Audio: you can now open a <b>video file</b> directly in the Audio editor to edit its sound.",
-          "Video: <b>custom motion graphics</b>. The new + Motion graphic menu starts a graphic from shapes and text. Each shape has its own position, size, color, gradient, outline and animation (in, out and keep moving). Six starting templates, <b>Save template</b> and <b>Load graphic</b> let you reuse your work.",
-          "Fonts: <b>Manage fonts</b> in Photo and Video. Add several font files at once, or drop them on the editor. Fonts are now remembered in this browser, and Chrome or Edge can use fonts installed on your computer. Video titles can also use Google fonts.",
-          "Note: Photo layer masks, liquify and Premiere <code>.mogrt</code> templates are not included."
+      if (typeof WN !== "undefined" && Array.isArray(WN) && !WN.some(([t]) => String(t).includes("Version 2.0"))) {
+        WN.unshift(["Version 2.0 — the big update", [
+          "Photo: new <b>Develop</b> menu with a Lightroom-style panel (exposure, highlights, shadows, clarity, dehaze, color mixer, color grading, local adjustments), a live histogram, presets and Auto.",
+          "Photo: <b>Select by color</b> tool (K): click a color and every matching pixel is selected, with a Tolerance control and a connected-only option.",
+          "Photo: <b>Arrange</b> menu with align and center tools, <b>rulers and guides</b> (Ctrl+R) with snapping, <b>Symbols</b> and a <b>Clip art</b> library of 60 shapes. Arrow keys nudge the layer with the Move tool.",
+          "Photo: <b>Healing brush</b> (J) and <b>Red-eye removal</b>. Text fixes: runs of spaces are kept when text wraps, and text style changes can now be undone.",
+          "Video: <b>animated titles and lower thirds</b>, <b>custom motion graphics</b> built from shapes and text (save and load templates), custom fonts and a font manager with installed-font support.",
+          "Audio: <b>Instruments</b> with 11 sounds, 5 drum kits, MIDI input and recording. Send a clip's audio to the Audio editor and back. Video files can be opened directly in the Audio editor.",
+          "3D: <b>game development</b>. Give objects roles (player, enemy, coin, hazard, goal, moving platform), use Game > Play test, and export a game as one HTML file. Touch controls included.",
+          "3D: <b>mesh edit mode</b> (Tab). Select vertices, edges or faces, then move, extrude, delete or separate them.",
+          "3D: more import formats: OBJ, FBX (binary), Collada (.dae), 3MF, STL, PLY and OFF, in addition to GLB and glTF.",
+          "Seasonal greetings: a small animated card appears around a few holidays, including a holiday tree with \"Happy holidays\" from December 10 to January 1."
         ]]);
       }
       const box = byId("wnbox");
       if (box && typeof WN !== "undefined") {
         box.innerHTML = `<h2>What's new</h2>
           <p>Everything added in this version. The latest release is at the top.</p>
-          <div class="px-note px-good"><b>PRO X 1.21 is here.</b> The editor is still a single file. This release adds a Lightroom-style Develop panel and a healing brush in Photo, instruments with recording in Audio, custom motion graphics in Video, and a font manager with installed-font support.</div>` +
+          <div class="px-note px-good"><b>PRO X 2.0 is here.</b> The editor is still a single file. This release adds game development and mesh editing in 3D, a Develop panel and design tools in Photo, instruments in Audio, and a large set of video tools.</div>` +
           WN.map(([title, items]) => `<div class="wn"><h4>${esc(title)}</h4><ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul></div>`).join("");
       }
     } catch (e) { console.warn("PRO X: could not update What's new", e); }
@@ -20803,7 +24139,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
     return `
     <div class="px-hub">
       <div class="px-hub-head">
-        <div class="px-hub-title"><span class="px-brand-mark">P</span> Creator Hub <span class="px-badge px-info">1.21</span></div>
+        <div class="px-hub-title"><span class="px-brand-mark">P</span> Creator Hub <span class="px-badge px-info">2.0</span></div>
         <div class="px-hub-sub" id="pxHubSub">Publishing, captions, thumbnails and audio</div>
         <div class="px-row">
           <button class="px-btn px-sm" id="pxHubHelpBtn">Help</button>
@@ -21213,7 +24549,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
             <h4>This build</h4>
             <div class="px-row">
               <button class="px-btn" id="pxHelpAbout">About Studio Editor PRO X</button>
-              <button class="px-btn px-ghost" id="pxHelpNew">What's new in 1.21</button>
+              <button class="px-btn px-ghost" id="pxHelpNew">What's new in 2.0</button>
             </div>
             <p class="px-hint" style="margin-top:8px">Version ${VERSION} · build ${BUILD}. Everything runs locally in this tab.</p>
           </section>
@@ -22279,7 +25615,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
     setTimeout(() => {
       if (!localStorage.getItem("prox.greeted")) {
         LS.set("greeted", true);
-        say("PRO X 1.21 is ready. Try the new Develop panel in Photo, instruments in Audio, custom motion graphics in Video, and the font manager.");
+        say("PRO X 2.0 is ready. New: video scopes, effects and masks, mesh editing and games in 3D, Develop in Photo, and instruments in Audio.");
       }
     }, 900);
   }
@@ -22293,7 +25629,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
 </script>
 <script id="pxV115Script">
 /* ==========================================================================
-   Studio Editor PRO X 1.21 — upgrade layer
+   Studio Editor PRO X 2.0 — upgrade layer
    Adds: EBU R128 loudness metering (live meter + "Measure mix" + normalised
    exports), and 3D asset import (GLB / glTF, Draco) with rig, skeleton and
    animation controls. The waveform pyramid cache and OPFS snapshot storage
@@ -22796,10 +26132,11 @@ registerProcessor("px-r128", PxR128);`;
   };
 
   async function importFiles(fileList) {
-    const files = [...fileList].map((f) => ({ name: f.name, blob: f }));
+    let files = [...fileList].map((f) => ({ name: f.name, blob: f }));
     if (!files.length) return;
     say("Importing 3D model…");
     try {
+      if (window.pxConvert3D) files = (await window.pxConvert3D(files.map((f) => f.blob))).map((f) => ({ name: f.name, blob: f }));
       const gltf = await parseFiles(files);
       const main = files.find((f) => /\.(glb|gltf)$/i.test(f.name));
       const name = main.name.replace(/\.(glb|gltf)$/i, "");
@@ -24718,7 +28055,7 @@ fn fs(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
 
   function send(type, extra) {
     if (!ANALYTICS_URL || !stat.on) return;
-    const body = JSON.stringify(Object.assign({ v: 1, type, uid: statStore(UID_KEY), sid: stat.sid, app: "1.21", embed: embedded(), t: Date.now() }, extra));
+    const body = JSON.stringify(Object.assign({ v: 1, type, uid: statStore(UID_KEY), sid: stat.sid, app: "2.0", embed: embedded(), t: Date.now() }, extra));
     try { if (navigator.sendBeacon && navigator.sendBeacon(ANALYTICS_URL, new Blob([body], { type: "text/plain" }))) return; } catch {}
     try { fetch(ANALYTICS_URL, { method: "POST", body, keepalive: true, mode: "no-cors", headers: { "Content-Type": "text/plain" } }).catch(() => {}); } catch {}
   }
@@ -24798,7 +28135,7 @@ fn fs(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
   hookMixdown();
   wire3D();
   window.px115 = Object.assign(window.px115 || {}, { measureBuffer, KMeter, buildRoot, setClip, applyPose, setSkeleton, rigOf, install3D });
-  console.info("Studio Editor PRO X 1.21 layer ready.");
+  console.info("Studio Editor PRO X 2.0 layer ready.");
 })();
 </script>
 </body>
