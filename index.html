@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111418">
-<meta name="description" content="Studio Editor PRO X 2.0 - local-first photo, video, audio and 3D studio with perspective warping, RAW previews, video effects, 3D text, demos, captions, thumbnails, platform presets, watermarks and recovery snapshots.">
-<title>Studio Editor PRO X 2.0</title>
+<meta name="description" content="Studio Editor PRO X 2.1 - local-first photo, video, audio and 3D studio with perspective warping, RAW previews, video effects, 3D text, demos, captions, thumbnails, platform presets, watermarks and recovery snapshots.">
+<title>Studio Editor PRO X 2.1</title>
 <script>/* Usage statistics (optional, asks visitors first). Put your collector address here, for example "https://stats.example.com/collect". Leave it empty to keep the feature off. */window.PX_ANALYTICS_URL = "";</script>
 <style>
 :root{--bg:#1c1c1c;--p:#282828;--p2:#333;--ln:#0d0d0d;--tx:#d6d6d6;--mut:#8c8c8c;--ac:#378ef0;--ac2:#e8505b;color-scheme:dark}
@@ -797,7 +797,7 @@ body.px-compat .px-hub-panel.px-on{animation:none}
 <div class="m"><button>File</button><div class="dd"><button id="vnew">New project…</button><button id="vyad" title="When importing interlaced camcorder video, convert it to progressive with the yadif filter">Import: deinterlace with yadif (slower): off</button><label class="bt" for="vf">Import media…</label><input id="vlutf" type="file" accept=".cube,.CUBE" multiple><input id="vf" type="file" accept="video/*,image/*,audio/*,.mov,.mp4,.m4v,.mkv,.mxf,.hevc,.h264,.mts,.m2ts,.m2t,.ts,.mpg,.mpeg,.vob,.mod,.tod,.avi,.wmv,.flv,.3gp" multiple><button id="vproj">Project settings…</button><button id="vexp">Export sequence</button><button id="vcap">Codec support</button><button id="vtophoto">Send current frame to Photo</button></div></div><div class="m"><button>Timeline</button><div class="dd"><button id="vtall">Add a transition at every cut…</button><button id="vclose">Close gaps between clips</button></div></div>
 </div>
 <div class="vtop">
-<div class="pn" style="width:200px;flex:none"><h4>Project</h4><div class="pb" id="tbtn" style="flex-direction:row;flex-wrap:wrap;padding:6px"><button id="vtit">+ Title</button><button id="vlow">+ Lower third</button><button id="vtita" title="Title that pops in">+ Animated title</button><button id="vlowa" title="Lower third with an accent bar that wipes in and out">+ Animated lower third</button><select id="vmgsel" title="Build your own motion graphic from shapes and text, with animation. Every shape stays editable."><option value="">+ Motion graphic…</option><option value="blank">Blank (one shape)</option><option value="callout">Callout box</option><option value="cta">Subscribe bar</option><option value="progress">Progress bar</option><option value="burst">Spinning burst</option><option value="lower">Lower third from shapes</option></select><label class="bt" for="vmgf" title="Load a saved motion graphic template (.json)">Load graphic…</label><input id="vmgf" type="file" accept=".json,application/json" style="display:none"><button id="vsub">+ Subtitle</button><button id="vmat">+ Matte</button></div><div style="overflow:auto" id="bin"><div class="pb" style="color:var(--mut)">Import video or images from File, then click an item to add it at the playhead.</div></div></div>
+<div class="pn" style="width:200px;flex:none"><h4>Project</h4><div class="pb" id="tbtn" style="flex-direction:row;flex-wrap:wrap;padding:6px"><button id="vtit">+ Title</button><button id="vlow">+ Lower third</button><button id="vscopes" title="Histogram, waveform, RGB parade and vectorscope of the program monitor">📊 Scopes</button><button id="vtita" title="Title that pops in">+ Animated title</button><button id="vlowa" title="Lower third with an accent bar that wipes in and out">+ Animated lower third</button><select id="vmgsel" title="Build your own motion graphic from shapes and text, with animation. Every shape stays editable."><option value="">+ Motion graphic…</option><option value="blank">Blank (one shape)</option><option value="callout">Callout box</option><option value="cta">Subscribe bar</option><option value="progress">Progress bar</option><option value="burst">Spinning burst</option><option value="lower">Lower third from shapes</option></select><label class="bt" for="vmgf" title="Load a saved motion graphic template (.json)">Load graphic…</label><input id="vmgf" type="file" accept=".json,application/json" style="display:none"><button id="vsub">+ Subtitle</button><button id="vmat">+ Matte</button></div><div style="overflow:auto" id="bin"><div class="pb" style="color:var(--mut)">Import video or images from File, then click an item to add it at the playhead.</div></div></div>
 <div class="pn" style="flex:1"><h4>Program monitor</h4><div class="mon"><canvas id="pm" width="854" height="480"></canvas></div>
 <div class="mc"><button id="vb" title="Back one frame">◀|</button><button id="vpl" class="p">Play / pause</button><button id="vf1" title="Forward one frame">|▶</button><span id="tc">0:00.00 / 0:00.00</span><button id="vfsb" title="Full screen preview">⛶</button></div></div>
 <div class="pn" style="width:290px;flex:none"><h4>Effect controls</h4><div class="pb" id="fxp" style="color:var(--mut)"></div></div>
@@ -10219,8 +10219,9 @@ const pm = $("pm"),
 hold.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1", document.body.append(hold);
 const oc = document.createElement("canvas");
 oc.width = W, oc.height = H;
-const ox = oc.getContext("2d", {
-    willReadFrequently: !0
+const PX_GL2 = (() => { try { const c = document.createElement("canvas"), g = c.getContext("webgl2"); if (!g) return !1; const x = g.getExtension("WEBGL_lose_context"); x && x.loseContext(); return !0 } catch (e) { return !1 } })(),
+  ox = oc.getContext("2d", {
+    willReadFrequently: !PX_GL2
   }),
   sc = document.createElement("canvas"),
   sx2 = sc.getContext("2d"),
@@ -10239,6 +10240,7 @@ let items = [],
   rec = null;
 const clamp = (e, t = 0, a = 1) => Math.min(a, Math.max(t, e)),
   DEF = {
+    px21: "",
     scale: 100,
     px: 0,
     py: 0,
@@ -11140,7 +11142,7 @@ function draw(e, t) {
       o = Math.ceil(H / e);
     sc.width = t, sc.height = o, sx2.drawImage(oc, 0, 0, t, o), ox.clearRect(0, 0, W, H), ox.imageSmoothingEnabled = !1, ox.drawImage(sc, 0, 0, t, o, 0, 0, W, H), ox.imageSmoothingEnabled = !0
   }
-  postFx(e, a, t), px2.save(), px2.globalAlpha = a.op / 100;
+  postFx(e, a, t), window.pxStage && window.pxStage(e, a, t), px2.save(), px2.globalAlpha = a.op / 100;
   let m = 0,
     g = 0;
   [
@@ -11218,7 +11220,7 @@ function tick() {
         const e = onend;
         onend = null, e()
       }
-    } else render(T), ui(), requestAnimationFrame(tick)
+    } else(!window.pxFrameGate || window.pxFrameGate(T)) && (render(T), ui()), requestAnimationFrame(tick)
 }
 
 function tl() {
@@ -16336,6 +16338,212 @@ window.addEventListener("load", () => {
 });
 
 
+
+/* 2.0 video scopes: histogram, waveform, RGB parade and vectorscope, read from the program monitor */
+const PXSC = {
+  mode: "hist",
+  log: !0,
+  on: !1,
+  last: 0,
+  cv: null,
+  tmp: null
+};
+
+function pxScopeCompute(d, w, h) {
+  const hist = new Uint32Array(1024),
+    cols = w,
+    wave = new Uint16Array(cols * 256),
+    par = new Uint16Array(3 * cols * 256),
+    vec = new Uint16Array(65536);
+  let sum = 0,
+    mn = 255,
+    mx = 0,
+    clipHi = 0,
+    clipLo = 0;
+  const n = w * h;
+  for (let y = 0, i = 0; y < h; y++)
+    for (let x = 0; x < w; x++, i += 4) {
+      const r = d[i],
+        g = d[i + 1],
+        b = d[i + 2],
+        l = Math.round(.2126 * r + .7152 * g + .0722 * b);
+      hist[r]++, hist[256 + g]++, hist[512 + b]++, hist[768 + l]++, sum += l, l < mn && (mn = l), l > mx && (mx = l), l >= 250 && clipHi++, l <= 5 && clipLo++, wave[x * 256 + l]++, par[x * 256 + r]++, par[cols * 256 + x * 256 + g]++, par[2 * cols * 256 + x * 256 + b]++;
+      const cb = Math.max(0, Math.min(255, Math.round(128 + (-.1687 * r - .3313 * g + .5 * b)))),
+        cr = Math.max(0, Math.min(255, Math.round(128 + (.5 * r - .4187 * g - .0813 * b))));
+      vec[cr * 256 + cb]++
+    }
+  return {
+    hist,
+    wave,
+    par,
+    vec,
+    cols,
+    stats: {
+      avg: sum / n,
+      min: mn,
+      max: mx,
+      clipHi: 100 * clipHi / n,
+      clipLo: 100 * clipLo / n
+    }
+  }
+}
+
+function pxScopeDraw(ctx, W, H, R, mode, log) {
+  ctx.fillStyle = "#0d0f13", ctx.fillRect(0, 0, W, H), ctx.font = "10px system-ui", ctx.lineWidth = 1;
+  const grid = (lines, col) => {
+    ctx.strokeStyle = col || "#ffffff22", ctx.fillStyle = "#8b93a3";
+    lines.forEach(([f, lab]) => {
+      const y = Math.round((1 - f) * (H - 1)) + .5;
+      ctx.beginPath(), ctx.moveTo(0, y), ctx.lineTo(W, y), ctx.stroke(), ctx.fillText(lab, 3, y - 2)
+    })
+  };
+  if ("hist" === mode) {
+    let mx = 1;
+    const c = [
+        ["#ff4d4d", 0],
+        ["#4dff6a", 256],
+        ["#4d8dff", 512]
+      ],
+      f = v => log ? Math.log(1 + v) : v;
+    for (const [, o] of c)
+      for (let i = 1; i < 255; i++) mx = Math.max(mx, f(R.hist[o + i]));
+    ctx.globalCompositeOperation = "lighter";
+    for (const [col, o] of c) {
+      ctx.fillStyle = col + "99";
+      for (let i = 0; i < 256; i++) {
+        const hh = Math.min(H, f(R.hist[o + i]) / mx * (H - 4));
+        ctx.fillRect(i / 256 * W, H - hh, W / 256 + 1, hh)
+      }
+    }
+    ctx.globalCompositeOperation = "source-over", ctx.strokeStyle = "#ffffffcc", ctx.beginPath();
+    for (let i = 0; i < 256; i++) {
+      const hh = Math.min(H, f(R.hist[768 + i]) / mx * (H - 4)),
+        x = i / 256 * W;
+      0 === i ? ctx.moveTo(x, H - hh) : ctx.lineTo(x, H - hh)
+    }
+    ctx.stroke()
+  } else if ("wave" === mode || "parade" === mode) {
+    grid([
+      [1, "100"],
+      [.75, "75"],
+      [.5, "50"],
+      [.25, "25"],
+      [0, "0"]
+    ]);
+    const img = ctx.getImageData(0, 0, W, H),
+      D = img.data,
+      cols = R.cols,
+      draw = (arr, off, x0, wd, rgb) => {
+        let mx = 1;
+        for (let i = 0; i < cols * 256; i++) arr[off + i] > mx && (mx = arr[off + i]);
+        for (let c = 0; c < cols; c++)
+          for (let v = 0; v < 256; v++) {
+            const k = arr[off + c * 256 + v];
+            if (!k) continue;
+            const a = Math.min(1, Math.pow(k / mx * 6, .6)),
+              xa = x0 + Math.floor(c / cols * wd),
+              xb = Math.max(xa + 1, x0 + Math.floor((c + 1) / cols * wd)),
+              py = Math.floor((1 - v / 255) * (H - 1));
+            for (let px = xa; px < xb && px < W; px++) {
+              const o = 4 * (py * W + px);
+              for (let ch = 0; ch < 3; ch++) D[o + ch] = Math.min(255, D[o + ch] + 255 * a * rgb[ch]);
+              D[o + 3] = 255
+            }
+          }
+      };
+    "wave" === mode ? draw(R.wave, 0, 0, W, [.3, 1, .45]) : (draw(R.par, 0, 0, Math.floor(W / 3), [1, .25, .25]), draw(R.par, cols * 256, Math.floor(W / 3), Math.floor(W / 3), [.25, 1, .35]), draw(R.par, 2 * cols * 256, 2 * Math.floor(W / 3), Math.floor(W / 3), [.3, .5, 1])), ctx.putImageData(img, 0, 0)
+  } else {
+    const S = Math.min(W, H),
+      ox = (W - S) / 2,
+      c = S / 2,
+      rad = c - 4,
+      img = ctx.getImageData(0, 0, W, H),
+      D = img.data;
+    let mx = 1;
+    for (let i = 0; i < 65536; i++) R.vec[i] > mx && (mx = R.vec[i]);
+    for (let cr = 0; cr < 256; cr++)
+      for (let cb = 0; cb < 256; cb++) {
+        const k = R.vec[cr * 256 + cb];
+        if (!k) continue;
+        const a = Math.min(1, Math.pow(k / mx * 8, .5)),
+          px = Math.round(ox + c + (cb - 128) / 140 * rad),
+          py = Math.round(c - (cr - 128) / 140 * rad);
+        if (px < 0 || py < 0 || px >= W || py >= H) continue;
+        for (let dy = 0; dy < 2; dy++)
+          for (let dx = 0; dx < 2; dx++) {
+            const qx = px + dx,
+              qy = py + dy;
+            if (qx >= W || qy >= H) continue;
+            const o = 4 * (qy * W + qx);
+            D[o] = Math.min(255, D[o] + 120 * a), D[o + 1] = Math.min(255, D[o + 1] + 255 * a), D[o + 2] = Math.min(255, D[o + 2] + 160 * a), D[o + 3] = 255
+          }
+      }
+    ctx.putImageData(img, 0, 0), ctx.strokeStyle = "#ffffff33", ctx.beginPath(), ctx.arc(ox + c, c, rad, 0, 7), ctx.moveTo(ox + c - rad, c), ctx.lineTo(ox + c + rad, c), ctx.moveTo(ox + c, c - rad), ctx.lineTo(ox + c, c + rad), ctx.stroke(), ctx.strokeStyle = "#ffb47a99", ctx.beginPath(), ctx.moveTo(ox + c, c), ctx.lineTo(ox + c + rad * Math.cos(123 * Math.PI / 180), c - rad * Math.sin(123 * Math.PI / 180)), ctx.stroke();
+    const tg = [
+      ["R", 255, 0, 0],
+      ["Mg", 255, 0, 255],
+      ["B", 0, 0, 255],
+      ["Cy", 0, 255, 255],
+      ["G", 0, 255, 0],
+      ["Yl", 255, 255, 0]
+    ];
+    ctx.fillStyle = "#cfd6e4", tg.forEach(([n, r, g, b]) => {
+      const cb = -.1687 * r - .3313 * g + .5 * b,
+        cr = .5 * r - .4187 * g - .0813 * b,
+        x = ox + c + cb / 140 * rad,
+        y = c - cr / 140 * rad;
+      ctx.strokeRect(x - 5, y - 5, 10, 10), ctx.fillText(n, x + 7, y - 6)
+    })
+  }
+  const s = R.stats;
+  ctx.fillStyle = "#cfd6e4", ctx.fillText(`avg ${s.avg.toFixed(0)}  min ${s.min}  max ${s.max}  clip ${s.clipHi.toFixed(1)}% / ${s.clipLo.toFixed(1)}%`, 6, 12)
+}
+
+function pxScopeUpdate() {
+  if (!PXSC.cv || !PXSC.on) return;
+  const src = window.pm || document.getElementById("pm");
+  if (!src || !src.width) return;
+  const w = 192,
+    h = Math.max(1, Math.round(w * src.height / src.width));
+  PXSC.tmp || (PXSC.tmp = document.createElement("canvas")), PXSC.tmp.width = w, PXSC.tmp.height = h;
+  const t = PXSC.tmp.getContext("2d", {
+    willReadFrequently: !0
+  });
+  t.drawImage(src, 0, 0, w, h);
+  const R = pxScopeCompute(t.getImageData(0, 0, w, h).data, w, h),
+    c = PXSC.cv.getContext("2d", {
+      willReadFrequently: !0
+    });
+  pxScopeDraw(c, PXSC.cv.width, PXSC.cv.height, R, PXSC.mode, PXSC.log), PXSC.R = R
+}
+
+function pxScopeLoop(now) {
+  PXSC.on && requestAnimationFrame(pxScopeLoop), now - PXSC.last > 90 && (PXSC.last = now, pxScopeUpdate())
+}
+
+function pxScopes() {
+  let p = document.getElementById("pxscopes");
+  if (p) return PXSC.on = "none" === p.style.display, p.style.display = PXSC.on ? "" : "none", void(PXSC.on && requestAnimationFrame(pxScopeLoop));
+  p = document.createElement("div"), p.id = "pxscopes", p.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:58;width:min(94vw,392px);background:var(--p);color:var(--tx);border:1px solid var(--ln);border-radius:8px;box-shadow:0 8px 30px #000a;padding:8px;font-size:12px", p.innerHTML = '<div class="row" style="justify-content:space-between;margin-bottom:6px;gap:4px;flex-wrap:wrap"><b>Scopes</b><span id="pxscm" style="display:flex;gap:3px;flex-wrap:wrap"></span><button id="pxscx">✕</button></div><canvas id="pxscc" width="368" height="210" style="width:100%;height:auto;border-radius:4px;display:block"></canvas><label class="s" style="grid-template-columns:auto auto;justify-content:start;gap:6px;margin-top:4px"><input type="checkbox" id="pxscl" checked> Log scale (histogram)</label>', document.body.append(p), PXSC.cv = p.querySelector("#pxscc");
+  const ms = p.querySelector("#pxscm");
+  [
+    ["hist", "Histogram"],
+    ["wave", "Waveform"],
+    ["parade", "RGB parade"],
+    ["vec", "Vectorscope"]
+  ].forEach(([k, n]) => {
+    const b = document.createElement("button");
+    b.textContent = n, b.dataset.k = k, b.className = k === PXSC.mode ? "p" : "", b.onclick = () => {
+      PXSC.mode = k, ms.querySelectorAll("button").forEach(x => x.className = x.dataset.k === k ? "p" : ""), pxScopeUpdate()
+    }, ms.append(b)
+  }), p.querySelector("#pxscx").onclick = () => {
+    p.style.display = "none", PXSC.on = !1
+  }, p.querySelector("#pxscl").onchange = ev => {
+    PXSC.log = ev.target.checked, pxScopeUpdate()
+  }, PXSC.on = !0, requestAnimationFrame(pxScopeLoop)
+}
+
+
 const ANIMS = {
   none: "None",
   slideup: "Slide up",
@@ -16560,7 +16768,7 @@ function applyRes() {
     t = 0 | +$("xh").value;
   e >= 64 && t >= 64 && (e !== W || t !== H) && (PS.w = e, PS.h = t, PS.ar = "custom", applyPS())
 }
-$("g3play").onclick = g3Play, $("g3set").onclick = g3Settings, $("g3start").onclick = g3Starter, $("g3exp").onclick = g3Export, $("pdev").onclick = openDevelop, $("ainst").onclick = $("ainst2").onclick = openInstruments, $("vmgsel").onchange = ev => {
+$("g3play").onclick = g3Play, $("g3set").onclick = g3Settings, $("g3start").onclick = g3Starter, $("g3exp").onclick = g3Export, $("pdev").onclick = openDevelop, $("vscopes").onclick = pxScopes, $("ainst").onclick = $("ainst2").onclick = openInstruments, $("vmgsel").onchange = ev => {
   const k = ev.target.value;
   ev.target.value = "", k && GFX.templates[k] && addGfxClip(GFX.templates[k][1], GFX.templates[k][0])
 }, $("vmgf").onchange = ev => {
@@ -16748,180 +16956,6 @@ function h264List(e, t, a) {
     extra: r
   }))]
 }
-async function probeSeek(e) {
-  const t = endT();
-  if (!clips.some(e => e.g)) return 0;
-  const a = Math.max(0, Math.min(.3 * t, t - 9 / e));
-  let o = 0;
-  for (let t = 0; t < 8; t++) {
-    const n = performance.now();
-    T = a + t / e, render(T), await settle(), render(T), t > 0 && (o += performance.now() - n)
-  }
-  return o / 7
-}
-async function wcExport(...args) {
-  window.__pxEnc = { safe: !1, n: 0, last: -Infinity, reorder: !1, fps: args[1], retry: !1 };
-  let r = await wcExport0(...args);
-  if (window.__pxEnc.retry) {
-    window.__pxEnc = { safe: !0, n: 0, last: -Infinity, reorder: !1, fps: args[1], retry: !1 };
-    r = await wcExport0(...args)
-  }
-  return r
-}
-
-async function wcExport0(e, t, a, o, n, s) {
-  if ("h264" !== e && "h265" !== e && !window.__wcTest || "420" !== n || 8 !== s || !window.VideoEncoder || !window.VideoFrame || !window.Mp4Muxer) return !1;
-  const r = W - W % 2,
-    i = H - H % 2,
-    l = window.__wcTest;
-  let c = null;
-  for (const o of l ? l.video : "h264" === e ? h264List(r, i, t) : WCC[e]) try {
-    const e = {
-      codec: o.codec,
-      width: r,
-      height: i,
-      bitrate: 1e6 * a,
-      framerate: t,
-      latencyMode: (window.__pxEnc || {}).safe ? "realtime" : "quality",
-      bitrateMode: (window.__pxEnc || {}).safe || (document.getElementById("xbm") || {}).value === "variable" ? "variable" : "constant",
-      ...o.extra
-    };
-    let sup = (await VideoEncoder.isConfigSupported(e)).supported;
-    if (sup || (delete e.bitrateMode, sup = (await VideoEncoder.isConfigSupported(e)).supported), sup) {
-      c = {
-        ...o,
-        cfg: e
-      };
-      break
-    }
-  } catch (e) {}
-  if (!c) return !1;
-  const p = 48e3;
-  let d = null;
-  if (window.AudioEncoder && window.AudioData)
-    for (const e of l ? l.audio : WCA) try {
-      const t = {
-        codec: e.codec,
-        sampleRate: p,
-        numberOfChannels: 2,
-        bitrate: 1e3 * o
-      };
-      if ((await AudioEncoder.isConfigSupported(t)).supported) {
-        d = {
-          ...e,
-          cfg: t
-        };
-        break
-      }
-    } catch (e) {}
-  const u = endT(),
-    f = Math.max(1, Math.ceil(u * t));
-  progOpen("Encoding " + ("avc" === c.mux ? "H.264" : "hevc" === c.mux ? "H.265" : c.mux.toUpperCase()) + " on your " + ("vp9" === c.mux ? "" : "hardware/") + "encoder…", "wc");
-  let h = null, dk = null;
-  try { dk = await window.pxDiskTarget(); } catch (e) { dk = null; }
-  const m = new Mp4Muxer.Muxer({
-      target: dk ? dk.target : new Mp4Muxer.ArrayBufferTarget,
-      video: {
-        codec: c.mux,
-        width: r,
-        height: i,
-        frameRate: t
-      },
-      audio: d ? {
-        codec: d.mux,
-        sampleRate: p,
-        numberOfChannels: 2
-      } : void 0,
-      fastStart: dk ? !1 : "in-memory",
-      firstTimestampBehavior: "offset"
-    }),
-    g = new VideoEncoder({
-      output: (e, t) => m.addVideoChunk(window.__pxEncOut ? window.__pxEncOut(e) : e, t),
-      error: e => h = e
-    });
-  g.configure(c.cfg);
-  const b = T,
-    v = SEEKTOL;
-  pause(), SEEKTOL = Math.min(.04, .5 / t), window.__seqN = await window.__seqStart();
-  const w = performance.now();
-  let x = null;
-  r === W && i === H || (x = document.createElement("canvas"), x.width = r, x.height = i);
-  try {
-    let e = 0,
-      a = -1;
-    const o = async (o, n) => {
-      let s = pm;
-      x && (x.getContext("2d").drawImage(pm, 0, 0), s = x);
-      let r = void 0 === n ? Math.round(1e6 * o / t) : n;
-      r <= a && (r = a + 1e3), a = r;
-      const i = new VideoFrame(s, {
-        timestamp: r,
-        duration: Math.round(1e6 / t)
-      });
-      for (; g.encodeQueueSize > 8;) await nap(2);
-      g.encode(i, {
-        keyFrame: e % (2 * t) == 0
-      }), e++, i.close()
-    }, r = !1;
-    if (progSet(0, r ? "Your footage seeks slowly, so it is encoded while playing. Keep this tab visible." : window.__seqN ? "Rendering frame by frame with sequential decoding…" : "Rendering frame by frame…"), r) {
-      SEEKTOL = .04, await AC.resume().catch(() => {}), T = 0, render(0), play2();
-      let e = -1,
-        a = !1;
-      for (; !xCancel && !h && !a;) {
-        await new Promise(e => requestAnimationFrame(e)), a = !playing;
-        const n = a ? u : T;
-        (a || n - e >= .9 / t) && (await o(0, Math.round(1e6 * Math.min(n, u))), e = n), progSet(Math.round(Math.min(n, u) / u * 92), `Encoding while playing: ${n.toFixed(1)} of ${u.toFixed(1)} s`)
-      }
-      pause()
-    } else
-      for (let e = 0; e < f && !xCancel && !h; e++) {
-        const a = Math.min(e / t, Math.max(0, u - 1e-6));
-        if (T = a, await window.__seqPrepare(a), render(a), await settle() && render(a), await o(e), e % 3 == 0) {
-          const t = (performance.now() - w) / 1e3,
-            a = (e + 1) / Math.max(.1, t);
-          progSet(Math.round((e + 1) / f * 92), `Frame ${e+1} of ${f} · ${a.toFixed(1)} fps · about ${Math.max(0,Math.round((f-e)/a))} s left`), await nap(0)
-        }
-      }
-    if (!xCancel && !h && (await g.flush(), h = window.__pxEncCheck ? window.__pxEncCheck(f) || h : h, !h && d)) {
-      progSet(93, "Mixing audio…");
-      const e = await mixAudio(u, p);
-      if (e) {
-        const t = new AudioEncoder({
-          output: (e, t) => m.addAudioChunk(e, t),
-          error: e => h = e
-        });
-        t.configure(d.cfg);
-        const a = e.getChannelData(0),
-          o = e.getChannelData(1),
-          n = 4800;
-        for (let e = 0; e < a.length && !h; e += n) {
-          const s = Math.min(n, a.length - e),
-            r = new Float32Array(2 * s);
-          r.set(a.subarray(e, e + s), 0), r.set(o.subarray(e, e + s), s);
-          const i = new AudioData({
-            format: "f32-planar",
-            sampleRate: p,
-            numberOfFrames: s,
-            numberOfChannels: 2,
-            timestamp: Math.round(e / p * 1e6),
-            data: r
-          });
-          for (t.encode(i), i.close(); t.encodeQueueSize > 16;) await nap(2)
-        }
-        await t.flush(), t.close()
-      }
-    }
-  } catch (e) {
-    h = e
-  }
-  if (window.__seqStop(), SEEKTOL = v, T = b, "closed" !== g.state && g.close(), xCancel) return dk && await dk.abort(), progClose(), toast("Export cancelled."), vui(), !0;
-  if (h) return dk && await dk.abort(), progClose(), toast(h && h.__retry ? "This encoder skipped or reordered frames at a constant bit rate. Exporting again with safer settings…" : "Hardware encoding failed: " + (h.message || h) + " Trying another method…"), vui(), !1;
-  progSet(98, "Finishing the file…"), m.finalize();
-  const y = dk ? await dk.finish() : new Blob([m.target.buffer], {
-    type: "video/mp4"
-  });
-  return progClose(), vui(), $("vst").textContent = `Export finished in ${Math.round((performance.now()-w)/1e3)} s.`, await dl(y, "sequence.mp4"), !0
-}
 async function vexport() {
   if (!clips.length) return void toast("Add clips to the timeline first.");
   if (rec) return void toast("An export is already running.");
@@ -16933,7 +16967,7 @@ async function vexport() {
     o = +$("xab").value || 192,
     n = $("xch").value,
     s = +$("xbd").value;
-  if (await wcExport(e, t, a, o, n, s)) return;
+  if (await pxExportAny(e, t, a, o, n, s)) return;
   T = 0;
   let r = pm.captureStream(0);
   if (!r.getVideoTracks()[0] || !r.getVideoTracks()[0].requestFrame) r = pm.captureStream(t);
@@ -18110,6 +18144,7 @@ async function afxRender(e, t, a, o, n) {
     r = a.sampleRate,
     i = clone(a),
     l = i.numberOfChannels;
+  if (s.w) return s.w(i, t, o, n);
   if (s.f) {
     for (let e = 0; e < l; e++) s.f(i.getChannelData(e), t, r, o, n, e);
     return i
@@ -19938,7 +19973,7 @@ async function buildProject(e, t) {
   const s = enc8.encode(JSON.stringify({
       app: "Studio Editor",
       version: 1,
-      appVersion: "1.1",
+      appVersion: "2.1",
       engine: "PRO X",
       name: t,
       saved: (new Date).toISOString(),
@@ -20751,8 +20786,8 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
   /* ------------------------------------------------------------------ *
    * 0. Version, state and small helpers
    * ------------------------------------------------------------------ */
-  const VERSION = "2.0.0";
-  const BUILD = "2026-11-25";
+  const VERSION = "2.1.0";
+  const BUILD = "2026-12-20";
   const APP_NAME = "Studio Editor PRO X";
   const qp = new URLSearchParams(location.search);
   const isHttp = /^https?:$/.test(location.protocol);
@@ -20930,7 +20965,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
    * 1. Branding, version, About and What's new
    * ------------------------------------------------------------------ */
   function buildBrandBar() {
-    document.title = "Studio Editor PRO X 2.0";
+    document.title = "Studio Editor PRO X 2.1";
     const top = qs(".top");
     if (!top) return;
     const old = top.querySelector(":scope > b");
@@ -22275,6 +22310,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
 
   async function bestFormat() {
     if (await canEncode(WCC?.h264 || [])) return "h264";
+    if (await canEncode(window.pxWebmCandidates ? window.pxWebmCandidates(W - W % 2, H - H % 2, PS.fps || 30) : [])) return "webm";
     if (window.MediaRecorder) {
       if (typeof mrs === "function" && mrs("video/mp4;codecs=avc1.640028,mp4a.40.2")) return "h264";
       if (typeof mrs === "function" && mrs("video/webm;codecs=vp9,opus")) return "vp9";
@@ -28136,6 +28172,1847 @@ fn fs(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
   wire3D();
   window.px115 = Object.assign(window.px115 || {}, { measureBuffer, KMeter, buildRoot, setClip, applyPose, setSkeleton, rigOf, install3D });
   console.info("Studio Editor PRO X 2.0 layer ready.");
+})();
+</script>
+<script id="pxV21Script">
+/* ==========================================================================
+   Studio Editor 2.1 layer: frame-accurate WebM export, node grading, masks and
+   windows, tracker, background removal, beat cuts, extra effects, noise reduction.
+   ========================================================================== */
+(() => {
+"use strict";
+/* ------------------------------------------------------------------ *
+ * A. WebM muxer (Matroska/EBML) for WebCodecs output.
+ *    MediaRecorder captures in real time, so a busy page drops frames. This writes
+ *    the chunks WebCodecs returns, with exact timestamps, so a frame-by-frame render
+ *    can never skip a frame. Video: VP9, VP8 or AV1. Audio: Opus.
+ *    Memory: the finished clusters are folded into Blobs (the browser keeps large
+ *    Blobs on disk), so a long export does not sit in RAM.
+ * ------------------------------------------------------------------ */
+class PxWebmMuxer {
+  constructor(o) {
+    this.v = o.video;                       // { codec: "vp9"|"vp8"|"av1", width, height, frameRate }
+    this.a = o.audio || null;               // { sampleRate, numberOfChannels }
+    this.parts = [];                        // finished cluster bytes (Uint8Array | Blob)
+    this.partBytes = 0;
+    this.bytes = 0;                         // total cluster bytes written (segment-relative offsets)
+    this.cues = [];                         // [timeMs, clusterOffset]
+    this.audioQ = [];                       // audio blocks waiting to be interleaved
+    this.cluster = null;                    // { t0, blocks: [Uint8Array], size }
+    this.lastMs = 0;
+    this.aPrivate = null;
+    this.vPrivate = null;
+    this.preSkip = 312;
+    this.target = { buffer: null };
+  }
+  static u(n, len) {                        // unsigned big-endian integer, minimal or fixed length
+    const b = [];
+    if (len) { for (let i = len - 1; i >= 0; i--) b.push(Math.floor(n / 2 ** (8 * i)) & 255); return b; }
+    let k = 1; while (n >= 2 ** (8 * k)) k++;
+    return PxWebmMuxer.u(n, k);
+  }
+  static size(n) {                          // EBML data-size vint, always 8 bytes so sizes never need re-measuring
+    const hi = Math.floor(n / 2 ** 32), lo = n >>> 0;
+    return [1, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255, (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255];
+  }
+  static el(id, ...kids) {                  // element: id + size + payload
+    let len = 0;
+    const flat = kids.map((k) => (k instanceof Uint8Array ? k : Uint8Array.from(k)));
+    for (const k of flat) len += k.length;
+    const idb = PxWebmMuxer.u(id);
+    const out = new Uint8Array(idb.length + 8 + len);
+    out.set(idb, 0); out.set(PxWebmMuxer.size(len), idb.length);
+    let p = idb.length + 8;
+    for (const k of flat) { out.set(k, p); p += k.length; }
+    return out;
+  }
+  static uint(id, n) { return PxWebmMuxer.el(id, PxWebmMuxer.u(n)); }
+  static str(id, s) { return PxWebmMuxer.el(id, Array.from(s, (c) => c.charCodeAt(0))); }
+  static f64(id, x) { const b = new Uint8Array(8); new DataView(b.buffer).setFloat64(0, x); return PxWebmMuxer.el(id, b); }
+
+  addVideoChunk(chunk, meta) {
+    const d = new Uint8Array(chunk.byteLength); chunk.copyTo(d);
+    if (meta && meta.decoderConfig && meta.decoderConfig.description && !this.vPrivate) {
+      const x = meta.decoderConfig.description;
+      this.vPrivate = x instanceof ArrayBuffer ? new Uint8Array(x) : new Uint8Array(x.buffer, x.byteOffset, x.byteLength);
+    }
+    const ms = Math.round(chunk.timestamp / 1000), key = chunk.type === "key";
+    // Start a new cluster on every key frame, or before the 16-bit offset runs out.
+    const fresh = !this.cluster || (key && ms > this.cluster.t0) || ms - this.cluster.t0 > 20000;
+    if (fresh) {
+      if (this.cluster) this._drainAudio(ms - 1);          // audio before this frame belongs to the old cluster
+      this._flush();
+      this.cluster = { t0: ms, blocks: [], size: 0 };
+      if (key) this.cues.push([ms, this.bytes]);
+    }
+    this._drainAudio(ms);
+    this._block(1, ms, key, d);
+    this.lastMs = Math.max(this.lastMs, ms + Math.round(1000 / (this.v.frameRate || 30)));
+  }
+  addAudioChunk(chunk, meta) {
+    const d = new Uint8Array(chunk.byteLength); chunk.copyTo(d);
+    if (meta && meta.decoderConfig && meta.decoderConfig.description && !this.aPrivate) {
+      const x = meta.decoderConfig.description;
+      this.aPrivate = x instanceof ArrayBuffer ? new Uint8Array(x) : new Uint8Array(x.buffer, x.byteOffset, x.byteLength);
+    }
+    this.audioQ.push({ ms: Math.round(chunk.timestamp / 1000), d });
+  }
+  _block(track, ms, key, data) {
+    const c = this.cluster, rel = ms - c.t0;
+    const h = new Uint8Array(4 + data.length);
+    h[0] = 0x80 | track; h[1] = (rel >> 8) & 255; h[2] = rel & 255; h[3] = key ? 0x80 : 0;
+    h.set(data, 4);
+    const el = PxWebmMuxer.el(0xA3, h);
+    c.blocks.push(el); c.size += el.length;
+  }
+  _drainAudio(upToMs) {
+    while (this.audioQ.length && this.audioQ[0].ms <= upToMs) {
+      const a = this.audioQ.shift();
+      this._block(2, Math.max(a.ms, this.cluster.t0), true, a.d);
+    }
+  }
+  _flush() {                                              // write the open cluster, if it holds anything
+    const c = this.cluster;
+    if (!c || !c.blocks.length) { this.cluster = null; return; }
+    const tc = PxWebmMuxer.uint(0xE7, c.t0), total = tc.length + c.size;
+    const hdr = new Uint8Array(12);
+    hdr.set([0x1F, 0x43, 0xB6, 0x75], 0); hdr.set(PxWebmMuxer.size(total), 4);
+    this._push(hdr); this._push(tc);
+    for (const b of c.blocks) this._push(b);
+    this.cluster = null;
+  }
+  _push(u8) {
+    this.parts.push(u8); this.partBytes += u8.length; this.bytes += u8.length;
+    if (this.partBytes > 48 * 1048576) {                     // fold into a Blob so RAM stays flat
+      this.parts = [new Blob(this.parts)]; this.partBytes = 0;
+    }
+  }
+  finalize() {
+    if (!this.cluster) this.cluster = { t0: 0, blocks: [], size: 0 };
+    this._drainAudio(Infinity);
+    this._flush();
+    const U = PxWebmMuxer, v = this.v, a = this.a;
+    const ebml = U.el(0x1A45DFA3, U.uint(0x4286, 1), U.uint(0x42F7, 1), U.uint(0x42F2, 4), U.uint(0x42F3, 8),
+      U.str(0x4282, "webm"), U.uint(0x4287, 4), U.uint(0x4285, 2));
+    const info = U.el(0x1549A966, U.uint(0x2AD7B1, 1000000), U.f64(0x4489, this.lastMs),
+      U.str(0x4D80, "Studio Editor"), U.str(0x5741, "Studio Editor"));
+    const codecId = { vp9: "V_VP9", vp8: "V_VP8", av1: "V_AV1" }[v.codec] || "V_VP9";
+    const vEntry = U.el(0xAE, U.uint(0xD7, 1), U.uint(0x73C5, 1), U.uint(0x83, 1), U.uint(0x9C, 0),
+      U.str(0x86, codecId), U.uint(0x23E383, Math.round(1e9 / (v.frameRate || 30))),
+      ...(this.vPrivate && v.codec === "av1" ? [U.el(0x63A2, this.vPrivate)] : []),
+      U.el(0xE0, U.uint(0xB0, v.width), U.uint(0xBA, v.height)));
+    let aEntry = new Uint8Array(0);
+    if (a) {
+      let head = this.aPrivate;
+      if (!head) {                                           // OpusHead, mapping family 0
+        head = new Uint8Array(19);
+        head.set([79, 112, 117, 115, 72, 101, 97, 100, 1, a.numberOfChannels, this.preSkip & 255, this.preSkip >> 8]);
+        new DataView(head.buffer).setUint32(12, a.sampleRate, true);
+      }
+      const pre = head.length >= 12 ? head[10] | (head[11] << 8) : this.preSkip;
+      const sr = new Uint8Array(4); new DataView(sr.buffer).setFloat32(0, a.sampleRate);
+      aEntry = U.el(0xAE, U.uint(0xD7, 2), U.uint(0x73C5, 2), U.uint(0x83, 2), U.uint(0x9C, 0),
+        U.str(0x86, "A_OPUS"), U.el(0x63A2, head),
+        U.uint(0x56AA, Math.round(pre / 48000 * 1e9)), U.uint(0x56BB, 80000000),
+        U.el(0xE1, U.el(0xB5, sr), U.uint(0x9F, a.numberOfChannels)));
+    }
+    const tracks = U.el(0x1654AE6B, vEntry, aEntry);
+    // SeekHead entries use fixed 4-byte positions, so its size is known before the positions are.
+    const fixed = (id, pos) => U.el(0x4DBB, U.el(0x53AB, U.u(id)), U.el(0x53AC, U.u(pos, 4)));
+    const seekLen = U.el(0x114D9B74, fixed(0x1549A966, 0), fixed(0x1654AE6B, 0), fixed(0x1C53BB6B, 0)).length;
+    const infoPos = seekLen, tracksPos = infoPos + info.length, clusterPos = tracksPos + tracks.length;
+    const cuesPos = clusterPos + this.bytes;
+    const seek = U.el(0x114D9B74, fixed(0x1549A966, infoPos), fixed(0x1654AE6B, tracksPos), fixed(0x1C53BB6B, cuesPos));
+    // Cue positions count from the start of the Segment payload.
+    const cuesF = U.el(0x1C53BB6B, ...this.cues.map(([t, pos]) => U.el(0xBB, U.uint(0xB3, t), U.el(0xB7, U.uint(0xF7, 1), U.uint(0xF1, clusterPos + pos)))));
+    const segLen = seek.length + info.length + tracks.length + this.bytes + cuesF.length;
+    const segHead = new Uint8Array(12);
+    segHead.set([0x18, 0x53, 0x80, 0x67], 0); segHead.set(U.size(segLen), 4);
+    this.target.buffer = null;
+    this.blob = new Blob([ebml, segHead, seek, info, tracks, ...this.parts, cuesF], { type: "video/webm" });
+    this.parts = []; this.audioQ = [];
+    return this.blob;
+  }
+}
+window.PxWebmMuxer = PxWebmMuxer;
+
+/* ------------------------------------------------------------------ *
+ * B. One export path for every WebCodecs format.
+ *    Replaces the old wcExport0 and the real-time MediaRecorder + ffmpeg fallback that
+ *    held two or three copies of the whole video in memory (the Chrome crash).
+ * ------------------------------------------------------------------ */
+const PX_VP9_LEVELS = [["10", 829440], ["11", 2764800], ["20", 4608000], ["21", 9216000], ["30", 20736000],
+  ["31", 36864000], ["40", 83558400], ["41", 160432128], ["50", 311951360], ["51", 588251136], ["52", 1176502272]];
+
+function pxWebmCandidates(w, h, fps) {
+  const rate = w * h * fps;
+  const lv = PX_VP9_LEVELS.filter(([, r]) => r >= rate).map(([l]) => l);
+  return [
+    ...lv.map((l) => ({ codec: "vp09.00." + l + ".08", mux: "vp9" })),
+    { codec: "vp09.00.51.08", mux: "vp9" },
+    { codec: "vp8", mux: "vp8" },
+    { codec: "av01.0.08M.08", mux: "av1" }
+  ];
+}
+
+/** Returns { blob, name } on success, null when this browser cannot encode it. */
+async function pxEncodeSequence(o) {
+  // o: { container: "mp4"|"webm", codec: "h264"|"h265"|"webm"|"vp9"|"av1", fps, mbps, kbps, intermediate }
+  const fps = o.fps, W2 = W - W % 2, H2 = H - H % 2, cfgBase = { width: W2, height: H2, framerate: fps };
+  if (!window.VideoEncoder || !window.VideoFrame) return null;
+  const webm = o.container === "webm";
+  if (!webm && !window.Mp4Muxer) return null;
+  const list = webm ? pxWebmCandidates(W2, H2, fps)
+    : o.codec === "h264" ? h264List(W2, H2, fps)
+    : (o.list || WCC[o.codec] || []);
+  const mode = (window.__pxEnc || {}).safe ? "variable" : (($("xbm") || {}).value === "variable" || webm ? "variable" : "constant");
+  const bitrate = Math.round(1e6 * o.mbps);
+  let pick = null;
+  for (const c of list) {
+    const cfg = { codec: c.codec, ...cfgBase, bitrate, latencyMode: (window.__pxEnc || {}).safe ? "realtime" : "quality", bitrateMode: mode, ...c.extra };
+    try {
+      let ok = (await VideoEncoder.isConfigSupported(cfg)).supported;
+      if (!ok) { delete cfg.bitrateMode; ok = (await VideoEncoder.isConfigSupported(cfg)).supported; }
+      if (ok) { pick = { ...c, cfg }; break; }
+    } catch { /* try the next one */ }
+  }
+  if (!pick) return null;
+  // Audio
+  const sr = 48000;
+  let aud = null;
+  if (window.AudioEncoder && window.AudioData) {
+    const alist = webm ? [{ codec: "opus", mux: "opus" }] : (o.alist || WCA);
+    for (const c of alist) {
+      try {
+        const cfg = { codec: c.codec, sampleRate: sr, numberOfChannels: 2, bitrate: 1000 * o.kbps };
+        if ((await AudioEncoder.isConfigSupported(cfg)).supported) { aud = { ...c, cfg }; break; }
+      } catch { /* next */ }
+    }
+  }
+  if (!aud && clips.some((c) => c.g || c.audio)) toast("This browser cannot encode audio in this format, so the export will have no sound. Try Chrome or Edge for sound.");
+  const total = endT(), frames = Math.max(1, Math.ceil(total * fps));
+  progOpen("Encoding " + (webm ? pick.mux.toUpperCase() + " (WebM)" : pick.mux === "avc" ? "H.264" : pick.mux === "hevc" ? "H.265" : pick.mux.toUpperCase()) + "…", "wc");
+  let err = null, dk = null, muxer;
+  if (webm) {
+    muxer = new PxWebmMuxer({ video: { codec: pick.mux, width: W2, height: H2, frameRate: fps }, audio: aud ? { sampleRate: sr, numberOfChannels: 2 } : null });
+  } else {
+    try { dk = await window.pxDiskTarget(); } catch { dk = null; }
+    muxer = new Mp4Muxer.Muxer({
+      target: dk ? dk.target : new Mp4Muxer.ArrayBufferTarget,
+      video: { codec: pick.mux, width: W2, height: H2, frameRate: fps },
+      audio: aud ? { codec: aud.mux, sampleRate: sr, numberOfChannels: 2 } : undefined,
+      fastStart: dk ? false : "in-memory", firstTimestampBehavior: "offset"
+    });
+  }
+  // Mix and encode the audio first: it is small, and the WebM writer interleaves it with the video as that arrives.
+  if (aud) {
+    progSet(1, "Mixing audio…");
+    try {
+      const mix = await mixAudio(total, sr);
+      if (mix) {
+        const ae = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: (e) => { err = e; } });
+        ae.configure(aud.cfg);
+        const L = mix.getChannelData(0), R = mix.numberOfChannels > 1 ? mix.getChannelData(1) : L, step = 4800;
+        for (let i = 0; i < L.length && !err && !xCancel; i += step) {
+          const n = Math.min(step, L.length - i), d = new Float32Array(2 * n);
+          d.set(L.subarray(i, i + n), 0); d.set(R.subarray(i, i + n), n);
+          const ad = new AudioData({ format: "f32-planar", sampleRate: sr, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(i / sr * 1e6), data: d });
+          ae.encode(ad); ad.close();
+          while (ae.encodeQueueSize > 16) await nap(2);
+        }
+        await ae.flush(); ae.close();
+      }
+    } catch (e) { err = e; }
+  }
+  const enc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(window.__pxEncOut ? window.__pxEncOut(c) : c, m), error: (e) => { err = e; } });
+  enc.configure(pick.cfg);
+  const keepT = T, keepSeek = SEEKTOL;
+  PXS.exporting = true;
+  pause(); SEEKTOL = Math.min(.04, .5 / fps);
+  window.__seqN = await window.__seqStart();
+  const t0 = performance.now();
+  let scratch = null;
+  if (W2 !== W || H2 !== H) { scratch = document.createElement("canvas"); scratch.width = W2; scratch.height = H2; }
+  let sent = 0, lastTs = -1;
+  const putFrame = async (i) => {
+    let src = pm;
+    if (scratch) { scratch.getContext("2d").drawImage(pm, 0, 0); src = scratch; }
+    let ts = Math.round(1e6 * i / fps);
+    if (ts <= lastTs) ts = lastTs + 1000;
+    lastTs = ts;
+    const vf = new VideoFrame(src, { timestamp: ts, duration: Math.round(1e6 / fps) });
+    while (enc.encodeQueueSize > 6) await nap(2);                 // back-pressure: never let frames pile up
+    enc.encode(vf, { keyFrame: sent % (2 * fps) === 0 });
+    sent++; vf.close();
+  };
+  try {
+    progSet(2, window.__seqN ? "Rendering frame by frame (sequential decoding)…" : "Rendering frame by frame…");
+    for (let i = 0; i < frames && !xCancel && !err; i++) {
+      const t = Math.min(i / fps, Math.max(0, total - 1e-6));
+      T = t;
+      await window.__seqPrepare(t);
+      if (window.pxPrepareFrame) await window.pxPrepareFrame(t);
+      render(t);
+      if (await settle()) render(t);
+      await putFrame(i);
+      if (i % 3 === 0) {
+        const sec = (performance.now() - t0) / 1e3, rate = (i + 1) / Math.max(.1, sec);
+        progSet(Math.round(4 + (i + 1) / frames * 90), `Frame ${i + 1} of ${frames} · ${rate.toFixed(1)} fps · about ${Math.max(0, Math.round((frames - i) / rate))} s left`);
+        await nap(0);                                              // let the page breathe
+      }
+    }
+    if (!xCancel && !err) { await enc.flush(); err = window.__pxEncCheck ? (window.__pxEncCheck(frames) || err) : err; }
+  } catch (e) { err = e; }
+  window.__seqStop(); SEEKTOL = keepSeek; T = keepT; PXS.exporting = false;
+  try { enc.state !== "closed" && enc.close(); } catch { /* already closed */ }
+  if (xCancel) { if (dk) await dk.abort(); progClose(); return { cancelled: true }; }
+  if (err) { if (dk) await dk.abort(); progClose(); return { error: err }; }
+  progSet(97, "Finishing the file…");
+  let blob;
+  if (webm) blob = muxer.finalize();
+  else { muxer.finalize(); blob = dk ? await dk.finish() : new Blob([muxer.target.buffer], { type: "video/mp4" }); }
+  progClose();
+  return { blob, name: "sequence." + (webm ? "webm" : "mp4"), seconds: Math.round((performance.now() - t0) / 1e3), frames: sent };
+}
+
+/** Called by vexport(). Returns true when the export was fully handled here. */
+async function pxExportAny(fmt, fps, mbps, kbps, chroma, depth) {
+  const std = chroma === "420" && depth === 8;
+  const finish = async (r, label) => {
+    vui();
+    if (r.cancelled) { toast("Export cancelled."); return true; }
+    if (r.error) { toast((r.error.__retry ? "This encoder skipped frames. " : "Encoding failed: " + (r.error.message || r.error) + ". ") + "Trying another method…"); return false; }
+    $("vst").textContent = `Export finished in ${r.seconds} s (${r.frames} frames).`;
+    await dl(r.blob, r.name, null);
+    return true;
+  };
+  window.__pxEnc = { safe: false, n: 0, last: -Infinity, reorder: false, fps, retry: false };
+  const run = async (opt) => {
+    let r = await pxEncodeSequence(opt);
+    if (r && r.error && r.error.__retry) {                             // encoder skipped or reordered frames: retry once, safe mode
+      window.__pxEnc = { safe: true, n: 0, last: -Infinity, reorder: false, fps, retry: false };
+      r = await pxEncodeSequence(opt);
+    }
+    return r;
+  };
+  // WebM: always WebCodecs when present
+  if (fmt === "webm") {
+    const r = await run({ container: "webm", fps, mbps, kbps });
+    return r ? finish(r) : false;
+  }
+  // MP4 H.264 / H.265, plus the VP9/AV1-in-MP4 choices that the format menu adds
+  const tst = window.__wcTest;
+  if (tst || ((fmt === "h264" || fmt === "h265") && std)) {
+    const r = await run({ container: "mp4", codec: fmt, fps, mbps, kbps, list: tst && tst.video, alist: tst && tst.audio });
+    if (r && !r.error) return finish(r);
+    if (r && r.cancelled) return finish(r);
+    return false;
+  }
+  // ProRes, 10-bit, 4:2:2 and 4:4:4 need ffmpeg. Feed it a frame-accurate WebM, not a real-time recording.
+  if (fmt === "prores" || !std) return pxFfmpegExport(fmt, fps, mbps, kbps, chroma, depth);
+  return false;
+}
+
+/** ffmpeg.wasm route, with a size check: it holds the input and output in 32-bit WebAssembly memory. */
+async function pxFfmpegExport(fmt, fps, mbps, kbps, chroma, depth) {
+  const dur = endT();
+  const heavy = W * H * fps * dur;                                     // pixels to move through ffmpeg
+  if (heavy > 4.2e9) toast("This export is large for the built-in engine (2 GB browser limit). If it fails, export H.264 or WebM instead.");
+  const capMbps = Math.min(mbps, 60);                                  // the intermediate only needs to be clean
+  const r = await pxEncodeSequence({ container: "webm", fps, mbps: capMbps, kbps });
+  if (!r || r.cancelled) { if (r && r.cancelled) toast("Export cancelled."); return !!r; }
+  if (r.error) { toast("Could not render the intermediate: " + (r.error.message || r.error)); return true; }
+  const p = { rec709: ["bt709", "bt709", "bt709"], rec601: ["smpte170m", "smpte170m", "smpte170m"], srgb: ["bt709", "bt709", "iec61966-2-1"] }[$("xcs").value];
+  const full = $("xrg").value === "pc";
+  const pf = fmt === "prores" ? (+$("xpp").value === 4 ? "yuv444p10le" : "yuv422p10le") : `yuv${chroma}p` + (depth === 10 && fmt === "h265" ? "10le" : "");
+  const vf = "scale=trunc(iw/2)*2:trunc(ih/2)*2:out_range=" + (full ? "pc" : "tv");
+  const tags = ["-colorspace", p[0], "-color_primaries", p[1], "-color_trc", p[2], "-color_range", full ? "pc" : "tv"];
+  const enc = {
+    h264: [["-c:v", "libx264", "-preset", "veryfast", "-b:v", mbps + "M", "-pix_fmt", pf, "-c:a", "aac", "-b:a", kbps + "k"], "mp4", "video/mp4"],
+    h265: [["-c:v", "libx265", "-preset", "veryfast", "-b:v", mbps + "M", "-tag:v", "hvc1", "-pix_fmt", pf, "-c:a", "aac", "-b:a", kbps + "k"], "mp4", "video/mp4"],
+    prores: [["-c:v", "prores_ks", "-profile:v", $("xpp").value, "-pix_fmt", pf, "-c:a", "pcm_s16le"], "mov", "video/quicktime"]
+  }[fmt];
+  if (!enc) return false;
+  ffTot = dur; progOpen("Encoding with the built-in engine…", "ff");
+  try {
+    const out = await ffrun(r.blob, "in.webm", ["-r", String(fps), "-vsync", "cfr", "-vf", vf, ...tags, ...enc[0]], "out." + enc[1], enc[2], "Encoding " + fmt + "…");
+    progClose(); ffTot = 0;
+    await dl(out, "sequence." + enc[1], null);
+    $("vst").textContent = "Export finished.";
+  } catch (e) {
+    progClose(); ffTot = 0;
+    const msg = /memory|alloc|abort|OOM/i.test(String(e && e.message || e)) ? "The built-in engine ran out of memory. Export H.264 or WebM instead, or shorten the sequence." : (e && e.message || e);
+    $("vst").textContent = "Encoding failed: " + msg; toast("Encoding failed: " + msg);
+  }
+  vui();
+  return true;
+}
+window.pxExportAny = pxExportAny;
+window.pxWebmCandidates = pxWebmCandidates;
+
+/* ------------------------------------------------------------------ *
+ * C. Per-clip data (stored as one JSON string in clip.fx.px21)
+ *    A string copies correctly through undo, split, copy and project save.
+ * ------------------------------------------------------------------ */
+const PXD = {
+  node: () => ({
+    name: "", on: true, mode: "serial", blend: "normal", mix: 100,
+    lift: [0, 0, 0, 0], gamma: [0, 0, 0, 0], gain: [0, 0, 0, 0], off: [0, 0, 0, 0],   // rgb offsets from the wheel, w = master slider
+    wp: { lift: [0, 0], gamma: [0, 0], gain: [0, 0], off: [0, 0] },                  // puck positions, for drawing the wheels
+    con: 0, piv: 43, sat: 100, hue: 0, temp: 0, tint: 0, sh: 0, hl: 0,
+    q: { on: false, h: 0.08, hw: 0.08, hs: 0.06, sl: 0, sh: 100, ss: 10, ll: 0, lh: 100, ls: 10, inv: false },
+    win: { shapes: [], inv: false }
+  }),
+  mask: () => ({ shapes: [], inv: false }),
+  shape: (t) => ({ t, x: .5, y: .5, w: t === "grad" ? .5 : .4, h: .3, rot: 0, feather: t === "grad" ? 20 : 4, grow: 0, op: "add", inv: false, pts: t === "poly" ? [[.35, .3], [.65, .3], [.7, .65], [.3, .65]] : null, follow: false }),
+  fx: () => ({
+    leak: { on: false, style: 0, amt: 60, speed: 50, scale: 60, seed: 3, add: false },
+    bloom: { on: false, amt: 40, thr: 70, rad: 50 },
+    hala: { on: false, amt: 40, thr: 65, rad: 60 },
+    flare: { on: false, amt: 60, x: 70, y: 30, size: 50 },
+    sharp: { on: false, amt: 50, rad: 30 },
+    dn: { on: false, spatial: 40, temporal: 60 },
+    duo: { on: false, amt: 100, a: "#1b1464", b: "#ffd29a" },
+    tilt: { on: false, amt: 70, y: 50, width: 25, rot: 0 },
+    mir: { on: false, mode: 1, seg: 6 }
+  }),
+  bg: () => ({ on: false, mode: "palette", thr: 22, soft: 12, grow: 0, feather: 2, despill: 40, show: false, plate: "", pal: null, ai: false }),
+  track: () => ({ pts: [], x: .5, y: .5, size: 8, search: 14 }),
+  make: () => ({ v: 1, showNode: -1, nodes: [], mask: PXD.mask(), fx: PXD.fx(), bg: PXD.bg(), track: PXD.track() })
+};
+
+function pxFill(dst, def) {                  // fill missing fields from defaults, keep what exists
+  for (const k of Object.keys(def)) {
+    if (dst[k] === undefined || dst[k] === null) dst[k] = def[k];
+    else if (def[k] && typeof def[k] === "object" && !Array.isArray(def[k]) && typeof dst[k] === "object") pxFill(dst[k], def[k]);
+  }
+  return dst;
+}
+/** Parse (cached) the JSON a clip carries. Returns null when the clip uses none of the 2.1 tools. */
+const pxCache = { s: "", o: null };
+function pxParse(str) {
+  if (!str) return null;
+  if (pxCache.s === str) return pxCache.o;
+  let o = null;
+  try {
+    o = pxFill(JSON.parse(str), PXD.make());
+    o.nodes = o.nodes.map((n) => pxFill(n, PXD.node()));
+    o.mask.shapes = o.mask.shapes.map((s) => pxFill(s, PXD.shape(s.t)));
+    o.nodes.forEach((n) => { n.win.shapes = n.win.shapes.map((s) => pxFill(s, PXD.shape(s.t))); });
+    const f = o.fx, anyFx = Object.keys(f).some((k) => f[k].on);
+    o.active = o.nodes.some((n) => n.on) || anyFx || o.mask.shapes.length > 0 || o.bg.on;
+  } catch (e) { o = null; }
+  pxCache.s = str; pxCache.o = o;
+  return o;
+}
+const pxGet = (c) => (c && pxParse(c.fx.px21)) || null;
+/** Read a clip's data for editing (always returns a full object) and write it back. */
+const pxEdit = (c) => { const o = pxGet(c); return o ? JSON.parse(JSON.stringify(o)) : PXD.make(); };
+function pxSave(c, o, quiet) {
+  delete o.active;
+  c.fx.px21 = JSON.stringify(o);
+  if (!quiet) { try { vui(); } catch { /* ignore */ } }
+}
+
+/* ------------------------------------------------------------------ *
+ * D. Shaders
+ * ------------------------------------------------------------------ */
+const GLSL_HEAD = `#version 300 es
+precision highp float; precision highp int;
+uniform vec2 uRes;
+out vec4 o;
+const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+vec3 rgb2hsv(vec3 c){ vec4 K=vec4(0.,-1./3.,2./3.,-1.); vec4 p=mix(vec4(c.bg,K.wz),vec4(c.gb,K.xy),step(c.b,c.g)); vec4 q=mix(vec4(p.xyw,c.r),vec4(c.r,p.yzx),step(p.x,c.r)); float d=q.x-min(q.w,q.y); float e=1.0e-10; return vec3(abs(q.z+(q.w-q.y)/(6.*d+e)), d/(q.x+e), q.x); }
+float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
+`;
+const GLSL = {
+  copy: GLSL_HEAD + `uniform sampler2D uSrc; void main(){ o = texture(uSrc, gl_FragCoord.xy / uRes); }`,
+
+  /* Spatial bilateral filter plus a recursive temporal filter that backs off where things move. */
+  denoise: GLSL_HEAD + `
+uniform sampler2D uSrc, uHist; uniform vec4 uD;   // spatial, temporal, history valid, unused
+void main(){
+  vec2 uv = gl_FragCoord.xy / uRes, px = 1.0 / uRes;
+  vec4 s = texture(uSrc, uv); vec3 c = s.rgb, acc = c; float ws = 1.0;
+  float sr = mix(0.015, 0.22, uD.x), inv = 1.0 / (2.0 * sr * sr);
+  if (uD.x > 0.0) {
+    for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) {
+      if (i == 0 && j == 0) continue;
+      vec3 q = texture(uSrc, uv + vec2(float(i), float(j)) * px * (1.0 + uD.x)).rgb;
+      vec3 d = q - c; float w = exp(-dot(d, d) * inv - float(i*i + j*j) * 0.18);
+      acc += q * w; ws += w;
+    }
+    c = acc / ws;
+  }
+  if (uD.z > 0.5 && uD.y > 0.0) {
+    vec3 h = texture(uHist, uv).rgb;
+    float diff = dot(abs(c - h), vec3(0.3333));
+    float w = uD.y * (1.0 - smoothstep(0.015, 0.09, diff)) * 0.92;
+    c = mix(c, h, w);
+  }
+  o = vec4(c, s.a);
+}`,
+
+  /* Background matte: distance to a colour palette, to a clean plate, or an external (AI) matte. */
+  bg: GLSL_HEAD + `
+uniform sampler2D uSrc, uPlate, uMatte;
+uniform vec4 uP[6]; uniform vec4 uB;     // uB: mode(0 palette,1 plate,2 matte), thr, soft, count
+uniform vec4 uC;                          // grow px, feather px, despill, show
+float alphaAt(vec2 uv, vec3 c){
+  float d;
+  if (uB.x < 0.5) { d = 9.0; for (int i = 0; i < 6; i++) { if (float(i) >= uB.w) break; d = min(d, distance(c, uP[i].rgb)); } d /= 1.732; }
+  else if (uB.x < 1.5) { d = distance(c, texture(uPlate, uv).rgb) / 1.732; }
+  else { return texture(uMatte, uv).r; }
+  return smoothstep(uB.y, uB.y + max(uB.z, 0.001), d);
+}
+void main(){
+  vec2 uv = gl_FragCoord.xy / uRes, px = 1.0 / uRes;
+  vec4 s = texture(uSrc, uv);
+  float a0 = alphaAt(uv, s.rgb);
+  float r = max(abs(uC.x), uC.y);
+  float a = a0;
+  if (r > 0.01) {
+    float mn = a0, mx = a0, sum = a0;
+    for (int i = 0; i < 12; i++) {
+      float ang = float(i) * 0.5236;
+      vec2 off = vec2(cos(ang), sin(ang)) * px * r * (i < 6 ? 1.0 : 0.5);
+      float v = alphaAt(uv + off, texture(uSrc, uv + off).rgb);
+      mn = min(mn, v); mx = max(mx, v); sum += v;
+    }
+    a = uC.x > 0.0 ? mx : (uC.x < 0.0 ? mn : a0);
+    float avg = sum / 13.0;
+    a = mix(a, avg, clamp(uC.y / max(r, 0.01), 0.0, 1.0));
+  }
+  vec3 c = s.rgb;
+  if (uC.z > 0.0 && a < 0.98) {                           // pull the background colour out of the edge pixels
+    vec3 bgc = uP[0].rgb; float k = (1.0 - a) * uC.z;
+    c = clamp((c - bgc * k) / max(1.0 - k, 0.05), 0.0, 1.0);
+  }
+  if (uC.w > 0.5) { o = vec4(vec3(a), 1.0); return; }
+  o = vec4(c, s.a * a);
+}`,
+
+  /* One colour-correction node: primaries (lift/gamma/gain/offset), contrast, saturation, hue, temperature, tint,
+     shadows and highlights, with an optional HSL qualifier and window (mask). */
+  node: GLSL_HEAD + `
+uniform sampler2D uSrc, uMask;
+uniform vec4 uLift, uGamma, uGain, uOff, uA, uB, uQ0, uQ1, uQ2, uM;
+float soft(float x, float lo, float hi, float s){ return smoothstep(lo - s, lo, x) * (1.0 - smoothstep(hi, hi + s, x)); }
+void main(){
+  vec2 uv = gl_FragCoord.xy / uRes;
+  vec4 s = texture(uSrc, uv); vec3 c = s.rgb;
+  c += uOff.rgb + uOff.w;
+  c += uLift.rgb * (1.0 - c) + uLift.w * (1.0 - c);
+  c *= (1.0 + uGain.rgb + uGain.w);
+  vec3 ge = clamp(1.0 / (1.0 + uGamma.rgb + uGamma.w), 0.2, 5.0);
+  c = pow(max(c, 0.0), ge);
+  c = (c - uA.y) * (1.0 + uA.x) + uA.y;
+  float l = dot(c, LUMA);
+  c += uB.z * (1.0 - smoothstep(0.0, 0.55, l)) + uB.w * smoothstep(0.45, 1.0, l);
+  c += vec3(uB.x, 0.0, -uB.x) * 0.12 + vec3(uB.y, -uB.y * 2.0, uB.y) * 0.06;
+  l = dot(c, LUMA);
+  c = mix(vec3(l), c, uA.z);
+  if (abs(uA.w) > 0.0001) {
+    float cs = cos(uA.w), sn = sin(uA.w);
+    vec3 yiq = vec3(dot(c, vec3(.299,.587,.114)), dot(c, vec3(.596,-.274,-.322)), dot(c, vec3(.211,-.523,.312)));
+    yiq.yz = vec2(yiq.y * cs - yiq.z * sn, yiq.y * sn + yiq.z * cs);
+    c = vec3(yiq.x + .956 * yiq.y + .621 * yiq.z, yiq.x - .272 * yiq.y - .647 * yiq.z, yiq.x - 1.106 * yiq.y + 1.703 * yiq.z);
+  }
+  float w = uM.x;
+  if (uQ0.x > 0.5) {
+    vec3 hsv = rgb2hsv(clamp(s.rgb, 0.0, 1.0));
+    float dh = abs(hsv.x - uQ0.y); dh = min(dh, 1.0 - dh);
+    float qh = 1.0 - smoothstep(uQ0.z, uQ0.z + max(uQ0.w, 0.002), dh);
+    float qs = soft(hsv.y, uQ1.x, uQ1.y, uQ1.z), ql = soft(hsv.z, uQ2.x, uQ2.y, uQ2.z);
+    float q = qh * qs * ql; if (uQ1.w > 0.5) q = 1.0 - q;
+    w *= q;
+  }
+  if (uM.y > 0.5) { float m = texture(uMask, uv).a; w *= uM.z > 0.5 ? 1.0 - m : m; }
+  if (uM.w > 0.5) { o = vec4(vec3(w), 1.0); return; }          // matte view
+  o = vec4(mix(s.rgb, c, clamp(w, 0.0, 1.0)), s.a);
+}`,
+
+  /* Parallel node mixer: combine two branches. */
+  blend: GLSL_HEAD + `
+uniform sampler2D uSrc, uB; uniform vec4 uM;      // mode(0 normal,1 add,2 screen,3 multiply), mix
+void main(){
+  vec2 uv = gl_FragCoord.xy / uRes;
+  vec4 a = texture(uSrc, uv), b = texture(uB, uv); vec3 r;
+  if (uM.x < 0.5) r = mix(a.rgb, b.rgb, uM.y);
+  else if (uM.x < 1.5) r = a.rgb + b.rgb * uM.y;
+  else if (uM.x < 2.5) r = 1.0 - (1.0 - a.rgb) * (1.0 - b.rgb * uM.y);
+  else r = mix(a.rgb, a.rgb * b.rgb, uM.y);
+  o = vec4(r, a.a);
+}`,
+
+  /* Final pass: mirror, tilt-shift, sharpen, bloom, halation, flare, light leaks, duotone, clip mask, premultiply. */
+  fin: GLSL_HEAD + `
+uniform sampler2D uSrc, uMask;
+uniform float uTime;
+uniform vec4 uF0, uF1, uF2, uF3, uF4, uF5, uF6, uDuoA, uDuoB, uK;   // uK: clip mask on, invert, opacity, 0
+vec3 pal(float st, float i, float t){
+  float k = fract(i * 0.37 + t * 0.03);
+  if (st < 0.5) return mix(vec3(1.0, 0.45, 0.08), vec3(1.0, 0.85, 0.3), k);
+  if (st < 1.5) return mix(vec3(1.0, 0.2, 0.45), vec3(1.0, 0.55, 0.15), k);
+  if (st < 2.5) return mix(vec3(0.1, 0.6, 1.0), vec3(0.35, 0.95, 0.85), k);
+  if (st < 3.5) return 0.5 + 0.5 * cos(6.2832 * (k + vec3(0., .33, .67)));
+  return mix(vec3(1.0, 0.25, 0.02), vec3(1.0, 0.95, 0.7), k * k);
+}
+vec3 leak(vec2 uv, float t){
+  float asp = uRes.x / uRes.y; vec3 acc = vec3(0.0);
+  for (int i = 0; i < 4; i++) {
+    float fi = float(i), ph = uF4.w * 7.31 + fi * 1.7;
+    vec2 c = vec2(0.5 + 0.7 * sin(t * uF4.y * 0.35 + ph), 0.5 + 0.6 * cos(t * uF4.y * 0.27 + ph * 1.3));
+    float r = uF4.z * (0.45 + 0.25 * sin(t * uF4.y * 0.5 + ph * 2.1));
+    float d = length((uv - c) * vec2(asp, 1.0)) / max(r, 0.02);
+    acc += pal(uF5.x, fi, t * uF4.y * 0.2 + uF4.w) * exp(-d * d * 1.6);
+  }
+  float band = exp(-pow((uv.x + 0.25 * sin(t * uF4.y * 0.3 + uF4.w)) * 1.6 - 0.2, 2.0) * 3.0) * 0.35;
+  acc += pal(uF5.x, 1.0, t * uF4.y * 0.2 + uF4.w) * band;
+  return acc * (0.85 + 0.15 * sin(t * uF4.y * 9.0 + uF4.w) * sin(t * uF4.y * 3.7));
+}
+vec3 flare(vec2 uv){
+  vec2 L = vec2(uF5.w, uF6.x), C = vec2(0.5); vec3 acc = vec3(0.0); float asp = uRes.x / uRes.y;
+  vec2 dv = (C - L);
+  float sz = max(uF6.y, 0.02);
+  float dl = length((uv - L) * vec2(asp, 1.0));
+  acc += vec3(1.0, 0.85, 0.6) * exp(-dl * dl / (sz * sz * 0.05)) * 0.8 + vec3(1.0, 0.7, 0.4) * exp(-dl * 7.0 / sz) * 0.25;
+  for (int i = 1; i < 6; i++) {
+    float fi = float(i); vec2 p = L + dv * (0.35 * fi + 0.1 * fi * fi * 0.2);
+    float d = length((uv - p) * vec2(asp, 1.0)); float r = sz * (0.05 + 0.03 * fi);
+    float ring = exp(-pow((d - r) / (r * 0.25), 2.0)) * 0.35;
+    float disc = smoothstep(r, r * 0.6, d) * 0.12;
+    acc += (0.5 + 0.5 * cos(6.2832 * (fi * 0.17 + vec3(0., .33, .67)))) * (ring + disc);
+  }
+  return acc;
+}
+void main(){
+  vec2 uv = gl_FragCoord.xy / uRes;
+  if (uF0.x > 0.5) {                                    // mirror and kaleidoscope
+    if (uF0.y < 1.5) uv.x = uv.x > 0.5 ? 1.0 - uv.x : uv.x;
+    else if (uF0.y < 2.5) uv.y = uv.y > 0.5 ? 1.0 - uv.y : uv.y;
+    else if (uF0.y < 3.5) { uv = vec2(uv.x > 0.5 ? 1.0 - uv.x : uv.x, uv.y > 0.5 ? 1.0 - uv.y : uv.y); }
+    else {
+      vec2 p = (uv - 0.5) * vec2(uRes.x / uRes.y, 1.0); float a = atan(p.y, p.x), r = length(p), seg = 6.2832 / uF0.z;
+      a = abs(mod(a, seg) - seg * 0.5); p = vec2(cos(a), sin(a)) * r; uv = p / vec2(uRes.x / uRes.y, 1.0) + 0.5;
+    }
+  }
+  vec4 s = texture(uSrc, uv); vec3 c = s.rgb;
+  if (uF1.z > 0.0) {                                    // tilt-shift
+    float ang = uF2.y; vec2 n = vec2(-sin(ang), cos(ang));
+    float d = abs(dot(uv - vec2(0.5, uF1.w), n));
+    float f = smoothstep(uF2.x, uF2.x + 0.25, d) * uF1.z;
+    c = mix(c, textureLod(uSrc, uv, f * 5.0).rgb, clamp(f * 1.4, 0.0, 1.0));
+  }
+  if (uF1.x > 0.0) {                                    // sharpen
+    vec3 b = textureLod(uSrc, uv, 0.8 + uF1.y * 2.5).rgb; c += (c - b) * uF1.x * 2.0;
+  }
+  if (uF2.z > 0.0) {                                    // bloom
+    vec3 b = vec3(0.0); float ws = 0.0;
+    for (int i = 0; i < 5; i++) { float lod = 2.0 + float(i) * (0.6 + uF3.x * 1.2); vec3 q = textureLod(uSrc, uv, lod).rgb; b += max(q - uF2.w, 0.0) * (1.0 + float(i) * 0.5); ws += 1.0 + float(i) * 0.5; }
+    c += b / ws * uF2.z * 4.0;
+  }
+  if (uF3.y > 0.0) {                                    // halation: warm glow around bright areas
+    vec3 b = vec3(0.0);
+    for (int i = 0; i < 4; i++) { vec3 q = textureLod(uSrc, uv, 3.0 + float(i) * (0.7 + uF3.w * 1.0)).rgb; b += max(q - uF3.z, 0.0); }
+    float l = dot(b, vec3(0.3333)); c += vec3(1.0, 0.32, 0.12) * l * uF3.y * 1.1;
+  }
+  if (uF6.z > 0.0) { float l = dot(c, LUMA); c = mix(c, mix(uDuoA.rgb, uDuoB.rgb, clamp(l, 0.0, 1.0)), uF6.z); }
+  if (uF4.x > 0.0) { vec3 lk = leak(uv, uTime) * uF4.x; c = uF5.y > 0.5 ? c + lk * 0.6 : 1.0 - (1.0 - clamp(c, 0.0, 1.0)) * (1.0 - clamp(lk, 0.0, 1.0)); }
+  if (uF5.z > 0.0) c += flare(uv) * uF5.z;
+  float a = s.a * uK.z;
+  if (uK.x > 0.5) { float m = texture(uMask, gl_FragCoord.xy / uRes).a; a *= uK.y > 0.5 ? 1.0 - m : m; }
+  o = vec4(clamp(c, 0.0, 1.0) * a, a);
+}`
+};
+
+/* ------------------------------------------------------------------ *
+ * E. Masks and windows: shapes are drawn into a small canvas (cached), then used as a texture.
+ * ------------------------------------------------------------------ */
+const pxTmpCv = [null, null];
+function pxTrackAt(d, mt) {                  // tracked point at media time mt: {x,y,s,r} or null
+  const p = d && d.track && d.track.pts;
+  if (!p || !p.length) return null;
+  if (mt <= p[0][0]) return { x: p[0][1], y: p[0][2], s: p[0][3] || 1, r: p[0][4] || 0 };
+  const L = p[p.length - 1];
+  if (mt >= L[0]) return { x: L[1], y: L[2], s: L[3] || 1, r: L[4] || 0 };
+  let lo = 0, hi = p.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (p[m][0] <= mt) lo = m; else hi = m; }
+  const A = p[lo], B = p[hi], k = (mt - A[0]) / (B[0] - A[0] || 1);
+  return { x: A[1] + (B[1] - A[1]) * k, y: A[2] + (B[2] - A[2]) * k, s: (A[3] || 1) + ((B[3] || 1) - (A[3] || 1)) * k, r: (A[4] || 0) + ((B[4] || 0) - (A[4] || 0)) * k };
+}
+function pxRasterMask(set, Wm, Hm, off, cv) {
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "source-over"; ctx.clearRect(0, 0, Wm, Hm);
+  let tmp = pxTmpCv[0];
+  if (!tmp) tmp = pxTmpCv[0] = document.createElement("canvas");
+  if (tmp.width !== Wm || tmp.height !== Hm) { tmp.width = Wm; tmp.height = Hm; }
+  const tx = tmp.getContext("2d");
+  for (const sh of set.shapes) {
+    tx.setTransform(1, 0, 0, 1, 0, 0); tx.globalCompositeOperation = "source-over"; tx.clearRect(0, 0, Wm, Hm);
+    tx.shadowColor = "transparent"; tx.shadowBlur = 0; tx.shadowOffsetX = 0;
+    const dx = sh.follow ? off[0] : 0, dy = sh.follow ? off[1] : 0;
+    const blur = sh.feather / 100 * Wm, grow = sh.grow / 100 * Wm;
+    tx.save();
+    tx.fillStyle = "#fff"; tx.strokeStyle = "#fff";
+    if (sh.t === "grad") {
+      const ang = sh.rot * Math.PI / 180, nx = Math.cos(ang), ny = Math.sin(ang), fw = Math.max(2, blur * 2);
+      const cx = (sh.x + dx) * Wm, cy = (sh.y + dy) * Hm, g = tx.createLinearGradient(cx - nx * fw / 2, cy - ny * fw / 2, cx + nx * fw / 2, cy + ny * fw / 2);
+      g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(1, "rgba(255,255,255,0)");
+      tx.fillStyle = g; tx.fillRect(0, 0, Wm, Hm);
+    } else {
+      let shift = 0;
+      if (blur > 0.5) { tx.shadowColor = "#fff"; tx.shadowBlur = blur; tx.shadowOffsetX = Wm * 4; shift = -Wm * 4; }
+      tx.translate(shift, 0);
+      if (sh.t === "poly") {
+        tx.beginPath();
+        sh.pts.forEach(([x, y], i) => { const px = (x + dx) * Wm, py = (y + dy) * Hm; i ? tx.lineTo(px, py) : tx.moveTo(px, py); });
+        tx.closePath(); tx.fill();
+        if (grow > 0) { tx.lineWidth = grow * 2; tx.lineJoin = "round"; tx.stroke(); }
+      } else {
+        const cx = (sh.x + dx) * Wm, cy = (sh.y + dy) * Hm, w = Math.max(1, sh.w * Wm + grow * 2), h = Math.max(1, sh.h * Hm + grow * 2);
+        tx.translate(cx, cy); tx.rotate(sh.rot * Math.PI / 180); tx.beginPath();
+        if (sh.t === "ellipse") tx.ellipse(0, 0, w / 2, h / 2, 0, 0, 7); else tx.rect(-w / 2, -h / 2, w, h);
+        tx.fill();
+      }
+    }
+    tx.restore();
+    if (sh.inv) { tx.setTransform(1, 0, 0, 1, 0, 0); tx.shadowColor = "transparent"; tx.globalCompositeOperation = "xor"; tx.fillStyle = "#fff"; tx.fillRect(0, 0, Wm, Hm); }
+    ctx.globalCompositeOperation = sh.op === "sub" ? "destination-out" : sh.op === "int" ? "destination-in" : "source-over";
+    ctx.drawImage(tmp, 0, 0);
+  }
+  ctx.globalCompositeOperation = "source-over";
+}
+/** Colour palette of the frame border (up to 4 clusters), used by the background remover. */
+function pxPaletteFromCanvas(src, k = 3) {
+  const c = document.createElement("canvas"); c.width = 64; c.height = 36;
+  const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(src, 0, 0, 64, 36);
+  const D = x.getImageData(0, 0, 64, 36).data, pts = [];
+  for (let y = 0; y < 36; y++) for (let px = 0; px < 64; px++) {
+    if (y > 3 && y < 32 && px > 3 && px < 60) continue;
+    const i = (y * 64 + px) * 4; if (D[i + 3] < 128) continue;
+    pts.push([D[i] / 255, D[i + 1] / 255, D[i + 2] / 255]);
+  }
+  if (!pts.length) return [[0, 1, 0]];
+  const lum = (p) => p[0] * .3 + p[1] * .59 + p[2] * .11, sorted = pts.slice().sort((a, b) => lum(a) - lum(b));
+  let cen = Array.from({ length: k }, (_, i) => sorted[Math.floor((i + .5) / k * sorted.length)].slice()), cnt = [];
+  for (let it = 0; it < 8; it++) {
+    const sum = cen.map(() => [0, 0, 0, 0]);
+    for (const p of pts) {
+      let b = 0, bd = 9; cen.forEach((c2, i) => { const d = (p[0] - c2[0]) ** 2 + (p[1] - c2[1]) ** 2 + (p[2] - c2[2]) ** 2; if (d < bd) { bd = d; b = i; } });
+      sum[b][0] += p[0]; sum[b][1] += p[1]; sum[b][2] += p[2]; sum[b][3]++;
+    }
+    cen = cen.map((c2, i) => sum[i][3] ? [sum[i][0] / sum[i][3], sum[i][1] / sum[i][3], sum[i][2] / sum[i][3]] : c2);
+    cnt = sum.map((s2) => s2[3]);
+  }
+  return cen.map((c2, i) => ({ c: c2, n: cnt[i] })).filter((o) => o.n >= pts.length * .04).sort((a, b) => b.n - a.n).map((o) => o.c.map((v) => +v.toFixed(3)));
+}
+
+/* ------------------------------------------------------------------ *
+ * F. The WebGL 2 pass chain
+ * ------------------------------------------------------------------ */
+const PXS = { exporting: false };                      // set while a sequence is being exported
+const PXAI = { canvas: null, ver: 0, key: "" };          // externally supplied matte (AI person segmentation)
+const GLX = {
+  ok: false, dead: false, fails: 0, cv: null, gl: null, P: {}, T: {}, W: 0, H: 0, masks: new Map(), plates: new Map(),
+  autoPal: new Map(), hist: { key: null, t: -9, ok: false }, matteVer: -1, mk: null,
+  init() {
+    const cv = this.cv = document.createElement("canvas"); cv.width = cv.height = 2;
+    const gl = this.gl = cv.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: "high-performance" });
+    if (!gl) throw new Error("WebGL 2 is not available.");
+    this.half = !!(gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float"));
+    gl.getExtension("OES_texture_float_linear");
+    cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); this.dead = true; this.ok = false; });
+    cv.addEventListener("webglcontextrestored", () => { this.P = {}; this.T = {}; this.W = 0; this.masks.clear(); this.plates.clear(); this.dead = false; this.ok = true; });
+    this.vs = gl.createShader(gl.VERTEX_SHADER);
+    gl.shaderSource(this.vs, "#version 300 es\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.0-1.0,0.0,1.0);}");
+    gl.compileShader(this.vs);
+    this.src = this.tex(2, 2, "u8", false);
+    this.blank = this.tex(1, 1, "u8", false);
+    gl.bindTexture(gl.TEXTURE_2D, this.blank); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
+    this.ok = true;
+  },
+  prog(n) {
+    if (this.P[n]) return this.P[n];
+    const gl = this.gl, fs = gl.createShader(gl.FRAGMENT_SHADER);
+    gl.shaderSource(fs, GLSL[n]); gl.compileShader(fs);
+    if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)) throw new Error("Shader " + n + ": " + gl.getShaderInfoLog(fs));
+    const p = gl.createProgram(); gl.attachShader(p, this.vs); gl.attachShader(p, fs); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("Program " + n + ": " + gl.getProgramInfoLog(p));
+    return this.P[n] = { p, l: {} };
+  },
+  tex(w, h, kind, mip) {
+    const gl = this.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    const f = kind === "f" && this.half ? gl.RGBA16F : gl.RGBA8;
+    if (mip) gl.texStorage2D(gl.TEXTURE_2D, Math.floor(Math.log2(Math.max(w, h))) + 1, f, w, h);
+    else if (kind === "u8") gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    else gl.texStorage2D(gl.TEXTURE_2D, 1, f, w, h);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return t;
+  },
+  target(w, h, mip) {
+    const gl = this.gl, tex = this.tex(w, h, "f", mip), fbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    return { tex, fbo };
+  },
+  size(w, h) {
+    if (this.W === w && this.H === h) return;
+    const gl = this.gl;
+    for (const k of Object.keys(this.T)) { gl.deleteTexture(this.T[k].tex); gl.deleteFramebuffer(this.T[k].fbo); }
+    this.T = { A: this.target(w, h), B: this.target(w, h), C: this.target(w, h), D: this.target(w, h), M: this.target(w, h, true), H: this.target(w, h) };
+    this.cv.width = w; this.cv.height = h; this.W = w; this.H = h; this.hist.ok = false;
+    for (const m of this.masks.values()) gl.deleteTexture(m.tex);
+    this.masks.clear();
+  },
+  U(p, n, v) {
+    const gl = this.gl; let l = p.l[n];
+    if (l === undefined) l = p.l[n] = gl.getUniformLocation(p.p, n);
+    if (l === null) return;
+    if (typeof v === "number") gl.uniform1f(l, v);
+    else if (v instanceof Float32Array) gl.uniform4fv(l, v);
+    else if (v.length === 2) gl.uniform2f(l, v[0], v[1]);
+    else if (v.length === 3) gl.uniform3f(l, v[0], v[1], v[2]);
+    else gl.uniform4f(l, v[0], v[1], v[2], v[3]);
+  },
+  S(p, n, unit, tex) {
+    const gl = this.gl; let l = p.l[n];
+    if (l === undefined) l = p.l[n] = gl.getUniformLocation(p.p, n);
+    gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex);
+    if (l !== null) gl.uniform1i(l, unit);
+  },
+  pass(name, target, fn) {
+    const gl = this.gl, p = this.prog(name);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target ? target.fbo : null);
+    gl.viewport(0, 0, this.W, this.H); gl.useProgram(p.p);
+    this.U(p, "uRes", [this.W, this.H]);
+    fn(p);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  },
+  /** Mask texture for a mask set (null when it has no shapes). Cached until the shapes, size or tracked offset change. */
+  maskTex(key, set, off) {
+    if (!set || !set.shapes.length) return null;
+    const gl = this.gl, Wm = Math.min(960, this.W), Hm = Math.max(1, Math.round(Wm * this.H / this.W));
+    const sig = JSON.stringify(set.shapes) + Wm + "x" + Hm + (set.shapes.some((s) => s.follow) ? "|" + off[0].toFixed(4) + "," + off[1].toFixed(4) : "");
+    let m = this.masks.get(key);
+    if (m && m.sig === sig) return m.tex;
+    if (!this.mk) this.mk = document.createElement("canvas");
+    if (this.mk.width !== Wm || this.mk.height !== Hm) { this.mk.width = Wm; this.mk.height = Hm; }
+    pxRasterMask(set, Wm, Hm, off, this.mk);
+    if (!m) { if (this.masks.size > 12) { const k0 = this.masks.keys().next().value; gl.deleteTexture(this.masks.get(k0).tex); this.masks.delete(k0); } m = { tex: this.tex(2, 2, "u8", false), sig: "" }; this.masks.set(key, m); }
+    gl.bindTexture(gl.TEXTURE_2D, m.tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.mk);
+    m.sig = sig;
+    return m.tex;
+  },
+  plateTex(str) {
+    if (!str) return null;
+    let e = this.plates.get(str);
+    if (e) return e.ready ? e.tex : null;
+    e = { ready: false, tex: this.tex(2, 2, "u8", false) }; this.plates.set(str, e);
+    if (this.plates.size > 4) { const k0 = this.plates.keys().next().value; this.gl.deleteTexture(this.plates.get(k0).tex); this.plates.delete(k0); }
+    const img = new Image();
+    img.onload = () => {
+      const gl = this.gl; gl.bindTexture(gl.TEXTURE_2D, e.tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); e.ready = true;
+      try { vui(); } catch { /* ignore */ }
+    };
+    img.src = str;
+    return null;
+  },
+  nodeNeutral(n) {
+    const z = (a) => !a[0] && !a[1] && !a[2] && !a[3];
+    return z(n.lift) && z(n.gamma) && z(n.gain) && z(n.off) && !n.con && n.sat === 100 && !n.hue && !n.temp && !n.tint && !n.sh && !n.hl && !n.q.on && !n.win.shapes.length;
+  },
+  setNode(p, n, tex, showMatte) {
+    const v4 = (a, k) => [a[0] * k, a[1] * k, a[2] * k, a[3] * k];
+    this.U(p, "uOff", v4(n.off, .12)); this.U(p, "uLift", v4(n.lift, .35)); this.U(p, "uGain", v4(n.gain, .6)); this.U(p, "uGamma", v4(n.gamma, .6));
+    this.U(p, "uA", [n.con / 100, n.piv / 100, n.sat / 100, n.hue * Math.PI / 180]);
+    this.U(p, "uB", [n.temp / 100, n.tint / 100, n.sh / 400, n.hl / 400]);
+    const q = n.q;
+    this.U(p, "uQ0", [q.on ? 1 : 0, q.h, q.hw, q.hs]); this.U(p, "uQ1", [q.sl / 100, q.sh / 100, q.ss / 100, q.inv ? 1 : 0]); this.U(p, "uQ2", [q.ll / 100, q.lh / 100, q.ls / 100, 0]);
+    this.U(p, "uM", [n.mix / 100, tex ? 1 : 0, n.win.inv ? 1 : 0, showMatte ? 1 : 0]);
+    this.S(p, "uMask", 1, tex || this.blank);
+  },
+  stage(clip, a, t, d) {
+    const gl = this.gl, w = W, h = H;
+    if (w > gl.getParameter(gl.MAX_TEXTURE_SIZE) || h > gl.getParameter(gl.MAX_TEXTURE_SIZE)) return;
+    this.size(w, h);
+    const sp = (a.speed || 100) / 100, mt = clip.in + t * sp, tr = pxTrackAt(d, mt), x0 = d.track.pts.length ? d.track.pts[0] : null;
+    let off = [0, 0];
+    if (tr && x0) {                                        // source-frame movement -> program-monitor units
+      const e = clip._sf || clip.el, n = e && (e.videoWidth || e.naturalWidth || e.width), sh = e && (e.videoHeight || e.naturalHeight || e.height);
+      if (n) {
+        const r = n * (1 - (a.cl + a.cr) / 100), i = sh * (1 - (a.ct + a.cb) / 100), l = (a.fill ? Math.max : Math.min)(w / r, h / i) * a.scale / 100;
+        off = [(tr.x - x0[1]) * n * l / w * (a.mir ? -1 : 1), (tr.y - x0[2]) * sh * l / h];
+      }
+    }
+    gl.disable(gl.BLEND);
+    // upload the clip as drawn so far
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.src);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, ox.canvas);
+    const T = this.T; let cur = this.src, curT = null;
+    const free = (...ex) => ["A", "B", "C", "D"].map((k) => T[k]).find((x) => x !== curT && !ex.includes(x));
+    const clipKey = clip.name + "|" + clip.start;
+    // 1. noise reduction
+    const f = d.fx;
+    if (f.dn.on) {
+      const tgt = free(), seq = this.hist.ok && this.hist.key === clipKey && t > this.hist.t && t - this.hist.t < 2.5 / (PS.fps || 30);
+      this.pass("denoise", tgt, (p) => { this.S(p, "uSrc", 0, cur); this.S(p, "uHist", 1, T.H.tex); this.U(p, "uD", [f.dn.spatial / 100, f.dn.temporal / 100, seq ? 1 : 0, 0]); });
+      gl.bindFramebuffer(gl.FRAMEBUFFER, tgt.fbo); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, T.H.tex);
+      gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 0, 0, w, h);
+      this.hist = { key: clipKey, t, ok: true };
+      cur = tgt.tex; curT = tgt;
+    }
+    // 2. background matte
+    const bg = d.bg;
+    if (bg.on) {
+      let mode = bg.mode === "plate" ? 1 : bg.mode === "ai" ? 2 : 0, plate = null, ok = true;
+      if (mode === 1) { plate = this.plateTex(bg.plate); if (!plate) ok = false; }
+      if (mode === 2) {
+        if (PXAI.capture) PXAI.capture(ox.canvas);
+        if (!PXAI.canvas) ok = false;
+        else if (this.matteVer !== PXAI.ver) {
+          if (!this.matteTex) this.matteTex = this.tex(2, 2, "u8", false);
+          gl.bindTexture(gl.TEXTURE_2D, this.matteTex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, PXAI.canvas); this.matteVer = PXAI.ver;
+        }
+      }
+      let pal = bg.pal;
+      if (mode === 0 && (!pal || !pal.length)) {
+        let ap = this.autoPal.get(clipKey);
+        if (!ap) { ap = pxPaletteFromCanvas(ox.canvas); this.autoPal.set(clipKey, ap); if (this.autoPal.size > 8) this.autoPal.delete(this.autoPal.keys().next().value); }
+        pal = ap;
+      }
+      if (ok) {
+        const P = new Float32Array(24); (pal || []).slice(0, 6).forEach((c, i) => P.set([c[0], c[1], c[2], 0], i * 4));
+        const tgt = free();
+        this.pass("bg", tgt, (p) => {
+          this.S(p, "uSrc", 0, cur); this.S(p, "uPlate", 1, plate || this.blank); this.S(p, "uMatte", 2, this.matteTex || this.blank);
+          this.U(p, "uP", P); this.U(p, "uB", [mode, bg.thr / 100, bg.soft / 100, Math.min(6, (pal || []).length)]);
+          this.U(p, "uC", [bg.grow, bg.feather, bg.despill / 100, bg.show && !PXS.exporting ? 1 : 0]);
+        });
+        cur = tgt.tex; curT = tgt;
+      }
+    }
+    // 3. colour nodes: serial nodes replace the picture, parallel nodes branch from the same input and are mixed back
+    let prevIn = cur, prevInT = curT;
+    d.nodes.forEach((n, i) => {
+      if (!n.on || this.nodeNeutral(n)) return;
+      const mtex = this.maskTex(clipKey + "#" + i, n.win, off);
+      const par = n.mode === "parallel";
+      const input = par ? prevIn : cur, inputT = par ? prevInT : curT;
+      if (!par) { prevIn = cur; prevInT = curT; }
+      const tgt = free(inputT);
+      this.pass("node", tgt, (p) => { this.S(p, "uSrc", 0, input); this.setNode(p, n, mtex, d.showNode === i && !PXS.exporting); });
+      if (par) {
+        const out = free(tgt);
+        this.pass("blend", out, (p) => { this.S(p, "uSrc", 0, cur); this.S(p, "uB", 1, tgt.tex); this.U(p, "uM", [{ normal: 0, add: 1, screen: 2, multiply: 3 }[n.blend] || 0, n.mix / 100, 0, 0]); });
+        cur = out.tex; curT = out;
+      } else { cur = tgt.tex; curT = tgt; }
+    });
+    // 4. effects, clip mask, output
+    const needMip = f.bloom.on || f.hala.on || f.tilt.on || f.sharp.on;
+    let fin = cur;
+    if (needMip) {
+      this.pass("copy", T.M, (p) => this.S(p, "uSrc", 0, cur));
+      gl.bindTexture(gl.TEXTURE_2D, T.M.tex); gl.generateMipmap(gl.TEXTURE_2D);
+      fin = T.M.tex;
+    }
+    const mset = d.mask, mtexC = this.maskTex(clipKey + "#clip", mset, off);
+    const hex = (s) => { const v = parseInt(String(s).slice(1), 16) || 0; return [(v >> 16 & 255) / 255, (v >> 8 & 255) / 255, (v & 255) / 255, 1]; };
+    const k = (o, x) => (o.on ? x : 0);
+    this.pass("fin", null, (p) => {
+      this.S(p, "uSrc", 0, fin); this.S(p, "uMask", 1, mtexC || this.blank);
+      this.U(p, "uTime", t + (clip.in || 0));
+      this.U(p, "uF0", [f.mir.on ? 1 : 0, f.mir.mode, Math.max(2, f.mir.seg), 0]);
+      this.U(p, "uF1", [k(f.sharp, f.sharp.amt / 100), f.sharp.rad / 100, k(f.tilt, f.tilt.amt / 100), 1 - f.tilt.y / 100]);
+      this.U(p, "uF2", [f.tilt.width / 100, f.tilt.rot * Math.PI / 180, k(f.bloom, f.bloom.amt / 100), f.bloom.thr / 100]);
+      this.U(p, "uF3", [f.bloom.rad / 100, k(f.hala, f.hala.amt / 100), f.hala.thr / 100, f.hala.rad / 100]);
+      this.U(p, "uF4", [k(f.leak, f.leak.amt / 100), f.leak.speed / 50, f.leak.scale / 100, f.leak.seed]);
+      this.U(p, "uF5", [f.leak.style, f.leak.add ? 1 : 0, k(f.flare, f.flare.amt / 100), f.flare.x / 100]);
+      this.U(p, "uF6", [1 - f.flare.y / 100, f.flare.size / 100, k(f.duo, f.duo.amt / 100), 0]);
+      this.U(p, "uDuoA", hex(f.duo.a)); this.U(p, "uDuoB", hex(f.duo.b));
+      this.U(p, "uK", [mtexC ? 1 : 0, mset.inv ? 1 : 0, 1, 0]);
+    });
+    ox.save(); ox.setTransform(1, 0, 0, 1, 0, 0); ox.globalAlpha = 1; ox.filter = "none"; ox.globalCompositeOperation = "copy";
+    ox.drawImage(this.cv, 0, 0); ox.restore();
+  }
+};
+
+window.pxStage = function (clip, a, t) {
+  if (GLX.fails > 3) return;
+  const d = pxParse(a.px21);
+  if (!d || !d.active) return;
+  try {
+    if (!GLX.ok && !GLX.dead) GLX.init();
+    if (!GLX.ok) return;
+    GLX.stage(clip, a, t, d);
+    GLX.fails = 0;
+  } catch (e) {
+    GLX.fails++; console.warn("Studio Editor 2.1 stage:", e && e.message || e);
+    if (GLX.fails > 3) { try { toast("The extra video tools could not start in this browser: " + (e && e.message || e)); } catch { /* ignore */ } }
+  }
+};
+/* Preview at the project frame rate instead of every screen refresh (Firefox in particular). */
+let pxGate = -1;
+window.pxFrameGate = function (t) {
+  const f = (PS && PS.fps) || 30;
+  if (t < pxGate || t - pxGate >= .9 / f) { pxGate = t; return true; }
+  return false;
+};
+window.PXS = PXS; window.PXD = PXD; window.pxEdit = pxEdit; window.pxSave = pxSave; window.pxGet = pxGet; window.GLX = GLX; window.PXAI = PXAI;
+window.pxPaletteFromCanvas = pxPaletteFromCanvas; window.pxTrackAt = pxTrackAt; window.pxParse = pxParse;
+
+/* ------------------------------------------------------------------ *
+ * G. Interface: a "Studio tools" block under the effect controls of the selected clip.
+ * ------------------------------------------------------------------ */
+const UI = { node: 0, shape: 0, open: { nodes: true }, ov: null, trackBusy: false };
+const h = (tag, attrs, ...kids) => {
+  const e = document.createElement(tag);
+  for (const k in (attrs || {})) {
+    if (k === "class") e.className = attrs[k];
+    else if (k.startsWith("on")) e[k] = attrs[k];
+    else if (attrs[k] !== undefined && attrs[k] !== null) e.setAttribute(k, attrs[k]);
+  }
+  for (const c of kids.flat()) if (c !== null && c !== undefined && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+};
+let pxRaf = 0;
+const pxRedraw = () => { if (playing || pxRaf) return; pxRaf = requestAnimationFrame(() => { pxRaf = 0; try { render(T); } catch { /* ignore */ } UI.ovDraw && UI.ovDraw(); }); };
+/** Change the selected clip's data. */
+const mut = (fn, quiet = true) => {
+  const c = cs; if (!c) return;
+  const o = pxEdit(c); fn(o); pxSave(c, o, quiet); pxRedraw();
+};
+const undoMark = () => { try { vpush(); } catch { /* ignore */ } };
+let undoGuard = 0;
+const markOnce = () => { const n = performance.now(); if (n - undoGuard > 600) undoMark(); undoGuard = n; };
+
+function slider(label, val, min, max, step, on, def) {
+  const out = h("output", {}, String(val)), inp = h("input", { type: "range", min, max, step, value: val });
+  inp.oninput = () => { out.textContent = inp.value; on(+inp.value); };
+  inp.onpointerdown = inp.onkeydown = markOnce;
+  const row = h("label", { class: "sl", title: def !== undefined ? "Double-click to reset" : "" }, h("span", {}, label), inp, out);
+  if (def !== undefined) row.ondblclick = () => { inp.value = def; out.textContent = def; on(def); };
+  return row;
+}
+const check = (label, val, on) => { const i = h("input", { type: "checkbox" }); i.checked = !!val; i.onchange = () => { markOnce(); on(i.checked); }; return h("label", { class: "ck" }, i, " " + label); };
+const choose = (val, opts, on) => { const s = h("select"); opts.forEach(([v, n]) => s.append(h("option", { value: v }, n))); s.value = val; s.onchange = () => { markOnce(); on(s.value); }; return s; };
+const btn = (label, on, title, cls) => h("button", { class: cls || "", title: title || "", onclick: on }, label);
+const section = (key, title, ...kids) => {
+  const d = h("details", { class: "pxs" }, h("summary", {}, title), ...kids);
+  d.open = !!UI.open[key]; d.ontoggle = () => { UI.open[key] = d.open; if (d.open && key === "masks") setOverlay("mask", "masks", { tg: { t: "clip" } }); if (!d.open && UI.ov && (UI.ov.owner === key || (key === "nodes" && UI.ov.owner === "nodes"))) setOverlay(null); };
+  return d;
+};
+
+/* ---------- colour wheel ---------- */
+function wheel(label, node, key, scaleHint) {
+  const S = 92, cv = h("canvas", { width: S * 2, height: S * 2, class: "pxwheel", title: label + ": drag to tint. Double-click to reset." });
+  cv.style.width = S + "px"; cv.style.height = S + "px";
+  const draw = () => {
+    const c = cv.getContext("2d"), R = S - 4; c.clearRect(0, 0, S * 2, S * 2); c.save(); c.scale(2, 2);
+    for (let a = 0; a < 360; a += 3) { c.beginPath(); c.moveTo(S / 2, S / 2); c.arc(S / 2, S / 2, R / 2, (a - 1.6) * Math.PI / 180, (a + 1.6) * Math.PI / 180); c.fillStyle = `hsl(${a},70%,50%)`; c.fill(); }
+    const g = c.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, R / 2); g.addColorStop(0, "rgba(40,40,40,1)"); g.addColorStop(1, "rgba(40,40,40,0)");
+    c.fillStyle = g; c.beginPath(); c.arc(S / 2, S / 2, R / 2, 0, 7); c.fill();
+    c.strokeStyle = "#fff6"; c.beginPath(); c.arc(S / 2, S / 2, R / 2, 0, 7); c.stroke();
+    const [x, y] = node.wp[key]; c.fillStyle = "#fff"; c.strokeStyle = "#000"; c.beginPath(); c.arc(S / 2 + x * R / 2, S / 2 + y * R / 2, 5, 0, 7); c.fill(); c.stroke(); c.restore();
+  };
+  const hueRGB = (a) => { const f = (n) => { const k = (n + a / 60) % 6; return 1 - Math.max(0, Math.min(k, 4 - k, 1)); }; return [f(5), f(3), f(1)]; };
+  const set = (x, y) => {
+    const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; }
+    const ang = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360, k = hueRGB(ang), mean = (k[0] + k[1] + k[2]) / 3, r = Math.min(1, m);
+    mut((o) => { const n = o.nodes[UI.node]; n.wp[key] = [x, y]; n[key] = [(k[0] - mean) * r * 1.6, (k[1] - mean) * r * 1.6, (k[2] - mean) * r * 1.6, n[key][3]]; });
+    node.wp[key] = [x, y]; node[key] = [...node[key]]; draw();
+  };
+  const pos = (e) => { const r = cv.getBoundingClientRect(), R = (S - 4) / 2; return [((e.clientX - r.left) - S / 2) / R, ((e.clientY - r.top) - S / 2) / R]; };
+  cv.onpointerdown = (e) => { markOnce(); cv.setPointerCapture(e.pointerId); set(...pos(e)); cv.onpointermove = (ev) => set(...pos(ev)); cv.onpointerup = () => { cv.onpointermove = cv.onpointerup = null; }; };
+  cv.ondblclick = () => { markOnce(); mut((o) => { const n = o.nodes[UI.node]; n.wp[key] = [0, 0]; n[key] = [0, 0, 0, n[key][3]]; }); node.wp[key] = [0, 0]; draw(); };
+  draw();
+  const ms = slider("", node[key][3], -1, 1, .01, (v) => { mut((o) => { o.nodes[UI.node][key][3] = v; }); }, 0);
+  ms.classList.add("wm");
+  return h("div", { class: "wh" }, h("b", {}, label), cv, ms);
+}
+
+/* ---------- node strip ---------- */
+function nodeGraph(o) {
+  const n = o.nodes, W2 = 22 + Math.max(1, n.length) * 54 + 36, svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", `0 0 ${W2} 92`); svg.setAttribute("width", Math.min(W2, 270)); svg.setAttribute("class", "pxgraph");
+  const S = (tag, a, txt) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in a) e.setAttribute(k, a[k]); if (txt !== undefined) e.textContent = txt; svg.append(e); return e; };
+  S("circle", { cx: 8, cy: 22, r: 5, fill: "#6ea8ff" }); let col = -1, lastX = 8, lastY = 22, serialX = 8;
+  const pos = [];
+  n.forEach((nd, i) => {
+    let x, y;
+    if (nd.mode === "parallel" && col >= 0) { x = 22 + col * 54; y = 58; } else { col++; x = 22 + col * 54; y = 14; }
+    pos.push([x, y]);
+  });
+  n.forEach((nd, i) => {
+    const [x, y] = pos[i];
+    if (nd.mode === "parallel") { S("path", { d: `M${x - 6} 22 V${y + 10} H${x}`, stroke: "#999", fill: "none", "stroke-dasharray": "3 2" }); S("path", { d: `M${x + 40} ${y + 10} H${x + 48} V22`, stroke: "#999", fill: "none", "stroke-dasharray": "3 2" }); }
+    else { S("line", { x1: serialX, y1: 22, x2: x, y2: 22, stroke: "#999" }); serialX = x + 40; }
+    const sel = i === UI.node;
+    const g = S("rect", { x, y, width: 40, height: 22, rx: 5, fill: sel ? "#2c5cc5" : "#262b35", stroke: nd.on ? (sel ? "#9cc0ff" : "#667") : "#a55", "stroke-width": sel ? 2 : 1, style: "cursor:pointer" });
+    const t = S("text", { x: x + 20, y: y + 15, "text-anchor": "middle", fill: nd.on ? "#fff" : "#888", "font-size": 11, style: "pointer-events:none" }, String(i + 1) + (nd.mode === "parallel" ? "∥" : ""));
+    g.onclick = () => { UI.node = i; build(); };
+  });
+  const lastSerial = Math.max(...pos.filter((_, i) => n[i].mode !== "parallel").map((p) => p[0]), -1);
+  S("line", { x1: lastSerial >= 0 ? lastSerial + 40 : 8, y1: 22, x2: W2 - 12, y2: 22, stroke: "#999" }); S("circle", { cx: W2 - 8, cy: 22, r: 5, fill: "#6ea8ff" });
+  return svg;
+}
+
+/* ---------- mask / window editor ---------- */
+const maskSet = (o, tg) => (tg.t === "clip" ? o.mask : o.nodes[tg.i] && o.nodes[tg.i].win);
+function maskEditor(owner, o, hasTrack, tg) {
+  const ms = (q) => maskSet(q, tg), set = ms(o); if (!set) return h("div");
+  const box = h("div", { class: "pxbox" });
+  const add = (t) => { markOnce(); mut((q) => { const s = ms(q); s.shapes.push(PXD.shape(t)); UI.shape = s.shapes.length - 1; }); build(); setOverlay("mask", owner, { tg }); };
+  box.append(h("div", { class: "pxrow" }, btn("+ Rectangle", () => add("rect")), btn("+ Ellipse", () => add("ellipse")), btn("+ Polygon", () => add("poly")), btn("+ Gradient", () => add("grad"))));
+  if (!set.shapes.length) box.append(h("div", { class: "pxhint" }, owner === "masks" ? "Cuts the clip to the shapes. Drag handles on the monitor." : "The colour change applies only inside the shapes."));
+  set.shapes.forEach((s, i) => {
+    const row = h("div", { class: "pxshape" + (i === UI.shape ? " sel" : "") },
+      h("span", { class: "nm", onclick: () => { UI.shape = i; build(); setOverlay("mask", owner, { tg }); } }, { rect: "Rectangle", ellipse: "Ellipse", poly: "Polygon", grad: "Gradient" }[s.t] + " " + (i + 1)),
+      choose(s.op, [["add", "Add"], ["sub", "Subtract"], ["int", "Intersect"]], (v) => { mut((q) => { ms(q).shapes[i].op = v; }); }),
+      check("Invert", s.inv, (v) => { mut((q) => { ms(q).shapes[i].inv = v; }); }),
+      hasTrack ? check("Follow track", s.follow, (v) => { mut((q) => { ms(q).shapes[i].follow = v; }); }) : null,
+      btn("✕", () => { markOnce(); mut((q) => { ms(q).shapes.splice(i, 1); }); UI.shape = 0; build(); }, "Remove this shape"));
+    box.append(row);
+    if (i === UI.shape) {
+      const f = (k, label, mn, mx, st, def) => slider(label, s[k], mn, mx, st, (v) => { mut((q) => { ms(q).shapes[i][k] = v; }); UI.ovDraw && UI.ovDraw(); }, def);
+      box.append(f("feather", "Feather %", 0, 40, .5, 4), f("grow", "Grow %", -20, 30, .5, 0));
+      if (s.t !== "poly") box.append(f("rot", "Rotate °", -180, 180, 1, 0));
+      if (s.t === "grad") box.append(f("x", "Position X", 0, 1, .005, .5), f("y", "Position Y", 0, 1, .005, .5));
+      if (s.t === "poly") box.append(h("div", { class: "pxrow" }, btn("+ Point", () => { markOnce(); mut((q) => { const sh = ms(q).shapes[i], a = sh.pts[sh.pts.length - 1], b = sh.pts[0]; sh.pts.push([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + .05]); }); setOverlay("mask", owner, { tg }); UI.ovDraw && UI.ovDraw(); }), h("span", { class: "pxhint" }, "Drag points on the monitor. Alt-click a point to delete it.")));
+    }
+  });
+  box.append(check("Invert everything", set.inv, (v) => { mut((q) => { ms(q).inv = v; }); }));
+  return box;
+}
+
+/* ---------- overlay on the program monitor ---------- */
+function setOverlay(mode, owner, extra) {
+  const mon = pm.parentElement;
+  let cv = document.getElementById("px21ov");
+  if (!mode) {
+    UI.ov = null; if (cv) cv.style.pointerEvents = "none"; if (cv) cv.getContext("2d").clearRect(0, 0, cv.width, cv.height); return;
+  }
+  if (!cv) {
+    cv = h("canvas", { id: "px21ov" }); cv.style.cssText = "position:absolute;pointer-events:none;z-index:3;touch-action:none";
+    if (getComputedStyle(mon).position === "static") mon.style.position = "relative";
+    mon.append(cv);
+  }
+  UI.ov = { mode, owner, ...extra }; cv.style.pointerEvents = "auto";
+  UI.ovDraw = () => ovDraw(cv);
+  cv.onpointerdown = (e) => ovDown(cv, e);
+  ovDraw(cv);
+}
+function ovBox(cv) {
+  const mb = pm.parentElement.getBoundingClientRect(), pb = pm.getBoundingClientRect();
+  cv.style.left = pb.left - mb.left + "px"; cv.style.top = pb.top - mb.top + "px"; cv.style.width = pb.width + "px"; cv.style.height = pb.height + "px";
+  if (cv.width !== Math.round(pb.width) || cv.height !== Math.round(pb.height)) { cv.width = Math.round(pb.width); cv.height = Math.round(pb.height); }
+  return pb;
+}
+/** Source-frame <-> program-monitor mapping for the selected clip (position, scale, crop, rotation, mirror). */
+function pxMap(c) {
+  const a = fxAt(c, Math.max(0, T - c.start)), e = c._sf || c.el, n = e.videoWidth || e.naturalWidth || e.width, s = e.videoHeight || e.naturalHeight || e.height;
+  if (!n) return null;
+  const r = n * (1 - (a.cl + a.cr) / 100), i = s * (1 - (a.ct + a.cb) / 100), l = (a.fill ? Math.max : Math.min)(W / r, H / i) * a.scale / 100, cw = r * l, ch = i * l;
+  const rot = a.rot * Math.PI / 180, cx = W / 2 + a.px * W / 100, cy = H / 2 + a.py * H / 100, mir = a.mir ? -1 : 1;
+  return {
+    n, s, l, a,
+    toPm(u, v) { let x = ((u * n - n * a.cl / 100) / r - .5) * cw * mir, y = ((v * s - s * a.ct / 100) / i - .5) * ch; const X = x * Math.cos(rot) - y * Math.sin(rot) + cx, Y = x * Math.sin(rot) + y * Math.cos(rot) + cy; return [X / W, Y / H]; },
+    toSrc(X, Y) { X = X * W - cx; Y = Y * H - cy; let x = X * Math.cos(-rot) - Y * Math.sin(-rot), y = X * Math.sin(-rot) + Y * Math.cos(-rot); x = x / mir; return [((x / cw + .5) * r + n * a.cl / 100) / n, ((y / ch + .5) * i + s * a.ct / 100) / s]; }
+  };
+}
+function ovDraw(cv) {
+  const o = UI.ov; if (!o || !cs) return;
+  const pb = ovBox(cv), c = cv.getContext("2d"), w = cv.width, hh = cv.height; c.clearRect(0, 0, w, hh);
+  const d = pxEdit(cs);
+  c.lineWidth = 1.5; c.strokeStyle = "#ffd24a"; c.fillStyle = "#ffd24a";
+  const dot = (x, y, r = 5) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.strokeStyle = "#000"; c.stroke(); c.strokeStyle = "#ffd24a"; };
+  if (o.mode === "mask") {
+    const set = maskSet(d, o.tg), s = set && set.shapes[UI.shape]; if (!s) return;
+    if (s.t === "poly") { c.beginPath(); s.pts.forEach(([x, y], i) => (i ? c.lineTo(x * w, y * hh) : c.moveTo(x * w, y * hh))); c.closePath(); c.stroke(); s.pts.forEach(([x, y]) => dot(x * w, y * hh)); }
+    else {
+      const cx = s.x * w, cy = s.y * hh, rw = s.w * w / 2, rh = s.h * hh / 2, ang = s.rot * Math.PI / 180;
+      c.save(); c.translate(cx, cy); c.rotate(ang);
+      if (s.t === "grad") { const fw = s.feather / 100 * w * 2; c.beginPath(); c.moveTo(-fw / 2, -hh); c.lineTo(-fw / 2, hh); c.moveTo(fw / 2, -hh); c.lineTo(fw / 2, hh); c.stroke(); c.setLineDash([5, 4]); c.beginPath(); c.moveTo(0, -hh); c.lineTo(0, hh); c.stroke(); c.setLineDash([]); dot(0, 0); }
+      else { c.beginPath(); if (s.t === "ellipse") c.ellipse(0, 0, rw, rh, 0, 0, 7); else c.rect(-rw, -rh, rw * 2, rh * 2); c.stroke(); dot(0, 0); dot(rw, 0); dot(0, rh); dot(0, -rh - 22, 4); c.beginPath(); c.moveTo(0, -rh); c.lineTo(0, -rh - 22); c.stroke(); }
+      c.restore();
+    }
+  } else if (o.mode === "track") {
+    const m = pxMap(cs); if (!m) return;
+    const t = d.track, p = m.toPm(t.x, t.y), px = p[0] * w, py = p[1] * hh, hs = t.size / 100 * m.n * m.l / W * w / 2, ss = t.search / 100 * m.n * m.l / W * w;
+    c.strokeRect(px - hs, py - hs * (w / hh) * (hh / w), hs * 2, hs * 2); c.setLineDash([4, 3]); c.strokeStyle = "#66d9ff"; c.strokeRect(px - ss, py - ss, ss * 2, ss * 2); c.setLineDash([]); c.strokeStyle = "#ffd24a";
+    dot(px, py, 3);
+    if (t.pts.length) { c.strokeStyle = "#ff6b6b"; c.beginPath(); t.pts.forEach(([, x, y], i) => { const q = m.toPm(x, y); i ? c.lineTo(q[0] * w, q[1] * hh) : c.moveTo(q[0] * w, q[1] * hh); }); c.stroke(); }
+  }
+}
+function ovDown(cv, e) {
+  const o = UI.ov; if (!o || !cs) return;
+  e.preventDefault();
+  const r = cv.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height, w = r.width, hh = r.height;
+  const d = pxEdit(cs);
+  if (o.mode === "track") {
+    const m = pxMap(cs); if (!m) return;
+    markOnce(); const [sx, sy] = m.toSrc(u, v);
+    mut((q) => { q.track.x = Math.max(0, Math.min(1, sx)); q.track.y = Math.max(0, Math.min(1, sy)); q.track.pts = []; });
+    ovDraw(cv); trackerRefresh && trackerRefresh(); return;
+  }
+  const set = maskSet(d, o.tg), s = set && set.shapes[UI.shape]; if (!s) return;
+  let drag = null;
+  const near = (x, y, rr = 11) => Math.hypot(x * w - u * w, y * hh - v * hh) < rr;
+  if (s.t === "poly") {
+    const i = s.pts.findIndex(([x, y]) => near(x, y));
+    if (i >= 0 && e.altKey) { if (s.pts.length > 3) { markOnce(); mut((q) => { maskSet(q, o.tg).shapes[UI.shape].pts.splice(i, 1); }); ovDraw(cv); } return; }
+    if (i >= 0) drag = { k: "pt", i };
+    else { const si = s.pts.findIndex((_, j) => { const a = s.pts[j], b = s.pts[(j + 1) % s.pts.length]; const px = b[0] - a[0], py = b[1] - a[1], t = Math.max(0, Math.min(1, ((u - a[0]) * px + (v - a[1]) * py) / (px * px + py * py || 1))); return Math.hypot((a[0] + px * t - u) * w, (a[1] + py * t - v) * hh) < 9; }); if (si >= 0) { markOnce(); mut((q) => { maskSet(q, o.tg).shapes[UI.shape].pts.splice(si + 1, 0, [u, v]); }); drag = { k: "pt", i: si + 1 }; } else drag = { k: "all", u, v, pts: s.pts.map((p) => p.slice()) }; }
+  } else {
+    const ang = s.rot * Math.PI / 180, ca = Math.cos(ang), sa = Math.sin(ang), hp = (lx, ly) => [s.x + (lx * ca - ly * sa) / w, s.y + (lx * sa + ly * ca) / hh];
+    const rw = s.w * w / 2, rh = s.h * hh / 2;
+    if (s.t !== "grad" && near(...hp(rw, 0))) drag = { k: "w" }; else if (s.t !== "grad" && near(...hp(0, rh))) drag = { k: "h" }; else if (s.t !== "grad" && near(...hp(0, -rh - 22), 9)) drag = { k: "rot" };
+    else drag = { k: "move", du: s.x - u, dv: s.y - v };
+  }
+  markOnce();
+  cv.setPointerCapture(e.pointerId);
+  cv.onpointermove = (ev) => {
+    const u2 = (ev.clientX - r.left) / r.width, v2 = (ev.clientY - r.top) / r.height;
+    mut((q) => {
+      const sh = maskSet(q, o.tg).shapes[UI.shape];
+      if (drag.k === "pt") sh.pts[drag.i] = [u2, v2];
+      else if (drag.k === "all") sh.pts = drag.pts.map(([x, y]) => [x + u2 - drag.u, y + v2 - drag.v]);
+      else if (drag.k === "move") { sh.x = u2 + drag.du; sh.y = v2 + drag.dv; }
+      else {
+        const ang = sh.rot * Math.PI / 180, dx = (u2 - sh.x) * w, dy = (v2 - sh.y) * hh, lx = dx * Math.cos(-ang) - dy * Math.sin(-ang), ly = dx * Math.sin(-ang) + dy * Math.cos(-ang);
+        if (drag.k === "w") sh.w = Math.max(.01, Math.abs(lx) * 2 / w); else if (drag.k === "h") sh.h = Math.max(.01, Math.abs(ly) * 2 / hh);
+        else sh.rot = Math.round(Math.atan2(dy, dx) * 180 / Math.PI + 90);
+      }
+    });
+    ovDraw(cv);
+  };
+  cv.onpointerup = () => { cv.onpointermove = cv.onpointerup = null; build(); };
+}
+
+/* ---------- sections ---------- */
+let trackerRefresh = null;
+function build() {
+  const host = document.getElementById("px21ui"); if (!host) return;
+  const scrollTop = host.parentElement ? host.parentElement.scrollTop : 0;
+  host.innerHTML = "";
+  if (!cs || cs.title && !cs.el) { host.append(h("div", { class: "pxhint" }, "Select a video or image clip for the extra tools.")); return; }
+  if (cs.audio) { host.append(btnDenoiseClip()); return; }
+  const o = pxEdit(cs), N = o.nodes;
+  if (UI.node >= N.length) UI.node = Math.max(0, N.length - 1);
+  host.append(h("div", { class: "pxtitle" }, "Studio tools"));
+
+  /* nodes and wheels */
+  const nd = N[UI.node];
+  const nodeBody = [h("div", { class: "pxrow" },
+    btn("+ Serial node", () => { const at = N.length ? UI.node + 1 : 0; markOnce(); mut((q) => { q.nodes.splice(at, 0, PXD.node()); }); UI.node = at; build(); }, "Adds a correction after the selected node"),
+    btn("+ Parallel node", () => { if (!N.length) return; markOnce(); mut((q) => { const n = PXD.node(); n.mode = "parallel"; n.blend = "add"; n.mix = 50; q.nodes.splice(UI.node + 1, 0, n); }); UI.node++; build(); }, "A second correction on the same picture, mixed back with the selected node"))];
+  if (N.length) nodeBody.push(nodeGraph(o));
+  if (nd) {
+    nodeBody.push(h("div", { class: "pxrow" },
+      check("On", nd.on, (v) => { mut((q) => { q.nodes[UI.node].on = v; }); build(); }),
+      btn("Reset", () => { markOnce(); mut((q) => { const m = q.nodes[UI.node].mode; q.nodes[UI.node] = PXD.node(); q.nodes[UI.node].mode = m; }); build(); }),
+      btn("Delete", () => { markOnce(); mut((q) => { q.nodes.splice(UI.node, 1); }); UI.node = Math.max(0, UI.node - 1); build(); })));
+    if (nd.mode === "parallel") nodeBody.push(h("label", { class: "sl" }, h("span", {}, "Mix mode"), choose(nd.blend, [["normal", "Normal"], ["add", "Add"], ["screen", "Screen"], ["multiply", "Multiply"]], (v) => { mut((q) => { q.nodes[UI.node].blend = v; }); }), h("span")));
+    nodeBody.push(h("div", { class: "wheels" }, wheel("Lift", nd, "lift"), wheel("Gamma", nd, "gamma"), wheel("Gain", nd, "gain"), wheel("Offset", nd, "off")));
+    const f = (k, label, mn, mx, st, def) => slider(label, nd[k], mn, mx, st, (v) => { mut((q) => { q.nodes[UI.node][k] = v; }); }, def);
+    nodeBody.push(f("con", "Contrast", -100, 100, 1, 0), f("piv", "Pivot", 10, 90, 1, 43), f("sat", "Saturation", 0, 200, 1, 100), f("hue", "Hue °", -180, 180, 1, 0), f("temp", "Temperature", -100, 100, 1, 0), f("tint", "Tint", -100, 100, 1, 0), f("sh", "Shadows", -100, 100, 1, 0), f("hl", "Highlights", -100, 100, 1, 0), f("mix", "Node strength", 0, 100, 1, 100));
+    const q = nd.q, fq = (k, label, mn, mx, st, scale) => slider(label, Math.round(q[k] * (scale || 1) * 1000) / 1000, mn, mx, st, (v) => { mut((z) => { z.nodes[UI.node].q[k] = v / (scale || 1); }); }, undefined);
+    nodeBody.push(h("details", { class: "pxs sub" }, h("summary", {}, "Qualifier (pick a colour range)"),
+      check("Use qualifier", q.on, (v) => { mut((z) => { z.nodes[UI.node].q.on = v; }); build(); }),
+      fq("h", "Hue °", 0, 360, 1, 360), fq("hw", "Hue width °", 0, 180, 1, 360), fq("hs", "Hue softness", 0, 90, 1, 360),
+      fq("sl", "Sat low %", 0, 100, 1, 100), fq("sh", "Sat high %", 0, 100, 1, 100), fq("ll", "Lum low %", 0, 100, 1, 100), fq("lh", "Lum high %", 0, 100, 1, 100),
+      check("Invert selection", q.inv, (v) => { mut((z) => { z.nodes[UI.node].q.inv = v; }); }),
+      check("Show selection (matte)", o.showNode === UI.node, (v) => { mut((z) => { z.showNode = v ? UI.node : -1; }); })));
+    const wtg = { t: "node", i: UI.node };
+    nodeBody.push(h("details", { class: "pxs sub", open: UI.open.win ? "" : null, ontoggle: (e) => { UI.open.win = e.target.open; if (e.target.open) setOverlay("mask", "nodes", { tg: wtg }); else if (UI.ov && UI.ov.owner === "nodes") setOverlay(null); } }, h("summary", {}, "Window (limit this node to a shape)"), maskEditor("nodes", o, !!o.track.pts.length, wtg)));
+  }
+  host.append(section("nodes", "Colour nodes and wheels" + (N.length ? ` (${N.length})` : ""), ...nodeBody));
+
+  /* clip masks */
+  host.append(section("masks", "Masks (cut the clip to a shape)" + (o.mask.shapes.length ? ` (${o.mask.shapes.length})` : ""), maskEditor("masks", o, !!o.track.pts.length, { t: "clip" })));
+
+  /* tracker, background, effects */
+  host.append(trackerSection(o), backgroundSection(o), effectsSection(o), audioSection());
+  if (host.parentElement) host.parentElement.scrollTop = scrollTop;
+}
+
+function backgroundSection(o) {
+  const bg = o.bg, set = (k) => (v) => { mut((q) => { q.bg[k] = v; }); };
+  const status = h("div", { class: "pxhint", id: "pxBgStatus" }, "");
+  const kids = [
+    check("Remove background", bg.on, (v) => { mut((q) => { q.bg.on = v; }); build(); }),
+    h("label", { class: "sl" }, h("span", {}, "Method"), choose(bg.mode, [["palette", "Border colours (plain backgrounds)"], ["plate", "Clean plate (empty background frame)"], ["ai", "AI person cut-out (needs internet)"]], (v) => { mut((q) => { q.bg.mode = v; }); build(); }), h("span"))
+  ];
+  if (bg.mode === "palette") kids.push(h("div", { class: "pxrow" }, btn("Learn colours from this frame", () => { const cv = frameCanvas(cs, true); mut((q) => { q.bg.pal = pxPaletteFromCanvas(cv); }); status.textContent = "Learned " + pxEdit(cs).bg.pal.length + " background colour(s)."; }, "Reads the colours along the frame edges")));
+  if (bg.mode === "plate") kids.push(h("div", { class: "pxrow" }, btn("Use this frame as the plate", async () => { await capturePlate(1); build(); }, "Pause on a frame without the subject"), btn("Build plate from clip (still camera)", async () => { await capturePlate(9, status); build(); }, "Takes the median of 9 frames spread over the clip")), h("div", { class: "pxhint" }, bg.plate ? "Plate stored." : "No plate yet."));
+  if (bg.mode === "ai") kids.push(h("div", { class: "pxhint" }, "Downloads a small segmentation model the first time. Works best on people."));
+  kids.push(slider("Threshold", bg.thr, 0, 80, 1, set("thr"), 22), slider("Softness", bg.soft, 0, 60, 1, set("soft"), 12), slider("Shrink / grow", bg.grow, -8, 8, 1, set("grow"), 0), slider("Feather px", bg.feather, 0, 8, .5, set("feather"), 2), slider("Remove edge colour", bg.despill, 0, 100, 1, set("despill"), 40),
+    check("Show matte (white = kept)", bg.show, (v) => { mut((q) => { q.bg.show = v; }); }), status);
+  return section("bg", "Background remover" + (bg.on ? " ✓" : ""), ...kids);
+}
+
+const FX_DEFS = [
+  ["leak", "Light leaks", [["style", "Style", "sel", [[0, "Warm amber"], [1, "Sunset pink"], [2, "Cool teal"], [3, "Prism"], [4, "Film burn"]]], ["amt", "Amount", 0, 100, 1], ["speed", "Speed", 0, 200, 1], ["scale", "Size", 20, 150, 1], ["seed", "Variation", 0, 40, 1], ["add", "Add instead of screen", "ck"]]],
+  ["bloom", "Bloom", [["amt", "Amount", 0, 100, 1], ["thr", "Threshold", 0, 100, 1], ["rad", "Radius", 0, 100, 1]]],
+  ["hala", "Halation (film glow)", [["amt", "Amount", 0, 100, 1], ["thr", "Threshold", 0, 100, 1], ["rad", "Radius", 0, 100, 1]]],
+  ["flare", "Lens flare", [["amt", "Amount", 0, 100, 1], ["x", "Light X", 0, 100, 1], ["y", "Light Y", 0, 100, 1], ["size", "Size", 10, 100, 1]]],
+  ["sharp", "Sharpen", [["amt", "Amount", 0, 100, 1], ["rad", "Radius", 0, 100, 1]]],
+  ["dn", "Noise reduction (video)", [["spatial", "Spatial", 0, 100, 1], ["temporal", "Temporal", 0, 100, 1]]],
+  ["duo", "Duotone", [["amt", "Amount", 0, 100, 1], ["a", "Shadows", "color"], ["b", "Highlights", "color"]]],
+  ["tilt", "Tilt-shift blur", [["amt", "Amount", 0, 100, 1], ["y", "Focus line", 0, 100, 1], ["width", "Sharp band", 0, 60, 1], ["rot", "Angle °", -90, 90, 1]]],
+  ["mir", "Mirror / kaleidoscope", [["mode", "Mode", "sel", [[1, "Mirror left"], [2, "Mirror top"], [3, "Four-way"], [4, "Kaleidoscope"]]], ["seg", "Segments", 2, 16, 1]]]
+];
+function effectsSection(o) {
+  const kids = [];
+  FX_DEFS.forEach(([key, title, params]) => {
+    const fx = o.fx[key], body = [];
+    params.forEach(([k, label, a, b, st]) => {
+      if (a === "ck") body.push(check(label, fx[k], (v) => { mut((q) => { q.fx[key][k] = v; }); }));
+      else if (a === "sel") body.push(h("label", { class: "sl" }, h("span", {}, label), choose(fx[k], b.map(([v, n]) => [v, n]), (v) => { mut((q) => { q.fx[key][k] = +v; }); }), h("span")));
+      else if (a === "color") body.push(h("label", { class: "sl" }, h("span", {}, label), h("input", { type: "color", value: fx[k], oninput: (e) => { mut((q) => { q.fx[key][k] = e.target.value; }); }, onpointerdown: markOnce }), h("span")));
+      else body.push(slider(label, fx[k], a, b, st, (v) => { mut((q) => { q.fx[key][k] = v; }); }));
+    });
+    kids.push(h("details", { class: "pxs sub" + (fx.on ? " on" : "") }, h("summary", {}, title + (fx.on ? " ●" : "")), check("On", fx.on, (v) => { mut((q) => { q.fx[key].on = v; }); build(); }), ...body));
+  });
+  return section("fx", "More effects", ...kids);
+}
+
+/** Current frame of a clip drawn on its own (no 2.1 tools), as a canvas the size of the project. */
+function frameCanvas(c, raw) {
+  const keep = c.fx.px21, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  c.fx.px21 = ""; try { draw(c, Math.max(0, T - c.start)); } catch { /* ignore */ }
+  c.fx.px21 = keep;
+  cv.getContext("2d").drawImage(oc, 0, 0); render(T);
+  return cv;
+}
+async function capturePlate(n, status) {
+  const c = cs; if (!c) return;
+  const keepT = T, W2 = 160, H2 = Math.round(160 * H / W);
+  const shots = [];
+  const grab = () => { const f = frameCanvas(c), x = document.createElement("canvas"); x.width = W2; x.height = H2; const g = x.getContext("2d", { willReadFrequently: true }); g.drawImage(f, 0, 0, W2, H2); return g.getImageData(0, 0, W2, H2); };
+  if (n === 1) shots.push(grab());
+  else {
+    pause();
+    for (let i = 0; i < n; i++) {
+      T = c.start + c.dur * (i + .5) / n; render(T); await settle(); render(T);
+      shots.push(grab()); if (status) status.textContent = `Sampling frame ${i + 1} of ${n}…`;
+    }
+    T = keepT; render(T); ui();
+  }
+  const out = new ImageData(W2, H2), len = W2 * H2 * 4, arr = new Uint8Array(shots.length);
+  for (let i = 0; i < len; i++) {
+    if (i % 4 === 3) { out.data[i] = 255; continue; }
+    for (let k = 0; k < shots.length; k++) arr[k] = shots[k].data[i];
+    const s = Array.from(arr).sort((a, b) => a - b); out.data[i] = s[s.length >> 1];
+  }
+  const cv = document.createElement("canvas"); cv.width = W2; cv.height = H2; cv.getContext("2d").putImageData(out, 0, 0);
+  markOnce(); mut((q) => { q.bg.plate = cv.toDataURL("image/png"); });
+  if (status) status.textContent = "Plate built.";
+}
+window.pxFrameCanvas = frameCanvas;
+
+/* ---------- start-up and wiring ---------- */
+function pxInstallUI() {
+  const css = document.createElement("style"); css.id = "px21css";
+  css.textContent = `
+#px21ui{margin-top:10px;border-top:1px solid var(--ln);padding-top:6px;color:var(--tx);font-size:12px}
+#px21ui .pxtitle{font-weight:700;margin:2px 0 6px;color:#fff}
+#px21ui details.pxs{border:1px solid var(--ln);border-radius:6px;margin:5px 0;padding:2px 6px;background:#0002}
+#px21ui details.pxs.sub{margin:6px 0 4px;background:#0003}
+#px21ui details.pxs>summary{cursor:pointer;padding:4px 0;font-weight:600}
+#px21ui details.pxs.on>summary{color:#9cc0ff}
+#px21ui label.sl{display:grid;grid-template-columns:82px 1fr 34px;align-items:center;gap:4px;margin:2px 0}
+#px21ui label.sl output{text-align:right;color:var(--mut);font-size:11px}
+#px21ui label.sl input[type=range]{width:100%;min-width:0}
+#px21ui label.sl select{grid-column:2/4;min-width:0;width:100%}
+#px21ui label.ck{display:flex;align-items:center;gap:5px;margin:3px 0}
+#px21ui .pxrow{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0;align-items:center}
+#px21ui .pxhint{color:var(--mut);font-size:11px;margin:3px 0}
+#px21ui .wheels{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+#px21ui .wh{display:flex;flex-direction:column;align-items:center;gap:2px}
+#px21ui .wh label.sl{grid-template-columns:1fr 30px;width:100%}
+#px21ui .wh label.sl span{display:none}
+#px21ui .pxwheel{cursor:crosshair;touch-action:none;border-radius:50%}
+#px21ui .pxshape{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:3px;border-radius:5px}
+#px21ui .pxshape.sel{background:#2c5cc533}
+#px21ui .pxshape .nm{cursor:pointer;font-weight:600;flex:1 0 70px}
+#px21ui .pxgraph{display:block;margin:4px 0;max-width:100%;background:#0003;border-radius:6px}
+#px21ui button{padding:3px 7px}
+`;
+  document.head.append(css);
+  const base = window.fxUI;
+  window.fxUI = function () {
+    const r = base.apply(this, arguments);
+    try {
+      const host = document.getElementById("fxp");
+      if (host && cs) { const d = h("div", { id: "px21ui" }); host.append(d); build(); }
+      else if (UI.ov) setOverlay(null);
+    } catch (e) { console.warn("Studio tools:", e); }
+    return r;
+  };
+  window.addEventListener("resize", () => UI.ovDraw && UI.ovDraw());
+  window.pxUI = { build, UI };
+  try { fxUI(); } catch { /* ignore */ }
+}
+
+/* ------------------------------------------------------------------ *
+ * H. Motion tracker
+ * ------------------------------------------------------------------ */
+const trackState = { stop: false };
+const nap0 = (ms) => new Promise((r) => setTimeout(r, ms));
+function trackerSection(o) {
+  const t = o.track, c = cs, isVideo = c.el && c.el.tagName === "VIDEO";
+  const status = h("div", { class: "pxhint", id: "pxTrStatus" }, t.pts.length ? `${t.pts.length} points tracked.` : "No track yet.");
+  trackerRefresh = () => { const s = document.getElementById("pxTrStatus"); if (s) s.textContent = "Point set. Press Track."; };
+  const others = clips.filter((x) => x !== c && !x.audio);
+  const target = h("select", { id: "pxTrTarget" }, ...others.map((x, i) => h("option", { value: String(clips.indexOf(x)) }, `${x.name || "Clip"} (V${x.track + 1})`)));
+  const kids = [
+    h("div", { class: "pxhint" }, "1) Pick a point on the monitor. 2) Track forward and/or backward from the playhead. 3) Use the result."),
+    h("div", { class: "pxrow" }, btn("Pick point on monitor", () => { if (!isVideo) return toast("Tracking needs a video clip."); setOverlay("track", "track"); }, "Click the detail to follow"),
+      btn("Track ▶", () => runTrack(1, status), "From the playhead to the end of the clip"), btn("◀ Track", () => runTrack(-1, status), "From the playhead to the start of the clip"), btn("Stop", () => { trackState.stop = true; })),
+    slider("Box size %", t.size, 2, 30, 1, (v) => { mut((q) => { q.track.size = v; }); UI.ovDraw && UI.ovDraw(); }, 8),
+    slider("Search %", t.search, 4, 40, 1, (v) => { mut((q) => { q.track.search = v; }); UI.ovDraw && UI.ovDraw(); }, 14),
+    status,
+    h("div", { class: "pxrow" }, btn("Stabilize this clip", () => applyTrack("stabilize"), "Moves the clip against the tracked motion so the detail stays still"), btn("Clear track", () => { markOnce(); mut((q) => { q.track.pts = []; }); build(); })),
+    others.length ? h("div", { class: "pxrow" }, target, btn("Attach clip to track", () => applyTrack("attach", clips[+target.value]), "The chosen title, logo or clip follows the tracked point")) : h("div", { class: "pxhint" }, "Add a title or another clip to attach it to the track."),
+    h("div", { class: "pxhint" }, "Masks and windows follow the track when “Follow track” is ticked on a shape.")
+  ];
+  const d = section("track", "Motion tracker" + (t.pts.length ? " ✓" : ""), ...kids);
+  const prev = d.ontoggle; d.ontoggle = () => { prev(); if (d.open && isVideo) setOverlay("track", "track"); };
+  return d;
+}
+
+/** Template matching on a reduced grey picture: sum of absolute differences around the last position, with sub-pixel refinement. */
+async function runTrack(dir, status) {
+  const c = cs; if (!c || !c.el || c.el.tagName !== "VIDEO") return toast("Tracking needs a video clip.");
+  if (UI.trackBusy) return;
+  const el = c.el, o = pxEdit(c), tr = o.track;
+  if (!el.videoWidth) return toast("The video is not ready yet.");
+  pause(); UI.trackBusy = true; trackState.stop = false;
+  const keepT = T, fps = PS.fps || 30, sp = (c.fx.speed || 100) / 100;
+  const TW = Math.min(480, el.videoWidth), TH = Math.round(TW * el.videoHeight / el.videoWidth);
+  const cv = document.createElement("canvas"); cv.width = TW; cv.height = TH; const cx = cv.getContext("2d", { willReadFrequently: true });
+  const keepTol = SEEKTOL; SEEKTOL = Math.min(.04, .5 / fps);
+  const grab = async (mt) => {                                   // move the playhead (the editor drives the video element from it)
+    T = c.start + (mt - c.in) / sp; render(T); await settle(); cx.drawImage(el, 0, 0, TW, TH);
+    const d = cx.getImageData(0, 0, TW, TH).data, g = new Uint8Array(TW * TH);
+    for (let i = 0, j = 0; i < d.length; i += 4, j++) g[j] = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
+    return g;
+  };
+  const half = Math.max(4, Math.round(tr.size / 100 * TW / 2)), R = Math.max(4, Math.round(tr.search / 100 * TW)), side = half * 2 + 1;
+  const mt0 = Math.max(c.in, Math.min(c.in + c.dur * sp, c.in + Math.max(0, T - c.start) * sp)), mtEnd = dir > 0 ? c.in + c.dur * sp : c.in, step = sp / fps;
+  let px = tr.x * TW, py = tr.y * TH;
+  try {
+    let g = await grab(mt0);
+    const tpl = new Float32Array(side * side);
+    const cut = (G, x, y, out, blend) => {
+      for (let j = 0; j < side; j++) for (let i = 0; i < side; i++) {
+        const xx = Math.max(0, Math.min(TW - 1, Math.round(x) - half + i)), yy = Math.max(0, Math.min(TH - 1, Math.round(y) - half + j)), v = G[yy * TW + xx];
+        out[j * side + i] = blend ? out[j * side + i] * (1 - blend) + v * blend : v;
+      }
+    };
+    cut(g, px, py, tpl, 0);
+    const keep = tr.pts.filter((p) => (dir > 0 ? p[0] < mt0 - 1e-6 : p[0] > mt0 + 1e-6)), pts = [[mt0, px / TW, py / TH]];
+    let n = 0, lost = 0;
+    const sadAt = (G, x, y, best) => {
+      let s = 0;
+      for (let j = 0; j < side; j++) {
+        const yy = Math.max(0, Math.min(TH - 1, y - half + j)) * TW;
+        for (let i = 0; i < side; i++) { const xx = Math.max(0, Math.min(TW - 1, x - half + i)); s += Math.abs(G[yy + xx] - tpl[j * side + i]); }
+        if (s >= best) return s;
+      }
+      return s;
+    };
+    for (let mt = mt0 + dir * step; (dir > 0 ? mt <= mtEnd : mt >= mtEnd) && !trackState.stop; mt += dir * step) {
+      g = await grab(mt);
+      const bx = Math.round(px), by = Math.round(py);
+      let best = 1e12, qx = bx, qy = by;
+      for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+        const x = bx + dx, y = by + dy; if (x < 0 || y < 0 || x >= TW || y >= TH) continue;
+        const s = sadAt(g, x, y, best); if (s < best) { best = s; qx = x; qy = y; }
+      }
+      const c0 = sadAt(g, qx, qy, 1e12), sub = (a, b, cc) => { const den = a - 2 * b + cc; return Math.abs(den) < 1e-6 ? 0 : Math.max(-.5, Math.min(.5, .5 * (a - cc) / den)); };
+      px = qx + sub(sadAt(g, qx - 1, qy, 1e12), c0, sadAt(g, qx + 1, qy, 1e12)); py = qy + sub(sadAt(g, qx, qy - 1, 1e12), c0, sadAt(g, qx, qy + 1, 1e12));
+      const per = c0 / (side * side);
+      if (per < 22) { cut(g, px, py, tpl, .08); lost = 0; } else if (++lost > 12) { status.textContent = "Lost the target. Pick a clearer detail or a larger box."; break; }
+      pts.push([mt, px / TW, py / TH]);
+      if (++n % 4 === 0) { status.textContent = `Tracking… ${n} frames`; await nap0(0); }
+    }
+    const all = (dir > 0 ? keep.concat(pts) : pts.reverse().concat(keep)).sort((a, b) => a[0] - b[0]);
+    markOnce(); mut((q) => { q.track.pts = all; });
+    status.textContent = `${all.length} points tracked${trackState.stop ? " (stopped)" : ""}.`;
+  } catch (e) { status.textContent = "Tracking failed: " + (e && e.message || e); }
+  SEEKTOL = keepTol; T = keepT; UI.trackBusy = false; render(T); ui(); build();
+}
+
+/** Turn the tracked path into keyframes: stabilize this clip, or make another clip follow the point. */
+function applyTrack(kind, other) {
+  const c = cs, o = pxEdit(c), pts = o.track.pts;
+  if (pts.length < 2) return toast("Track something first.");
+  const m = pxMap(c); if (!m) return;
+  const kx = m.n * m.l / W * 100 * (m.a.mir ? -1 : 1), ky = m.s * m.l / H * 100, sp = (c.fx.speed || 100) / 100;
+  const mtNow = c.in + Math.max(0, T - c.start) * sp;
+  const ref = pts.reduce((b, p) => (Math.abs(p[0] - mtNow) < Math.abs(b[0] - mtNow) ? p : b), pts[0]);
+  const thin = Math.max(1, Math.ceil(pts.length / 400));
+  undoMark();
+  if (kind === "stabilize") {
+    c.kf = c.kf || {}; c.kf.px = []; c.kf.py = [];
+    pts.forEach((p, i) => { if (i % thin && i !== pts.length - 1) return; c.kf.px.push([p[0], +(c.fx.px - (p[1] - ref[1]) * kx).toFixed(3)]); c.kf.py.push([p[0], +(c.fx.py - (p[2] - ref[2]) * ky).toFixed(3)]); });
+    c.ease = "linear";
+    let mx = 0; pts.forEach((p) => { mx = Math.max(mx, Math.abs((p[1] - ref[1]) * kx), Math.abs((p[2] - ref[2]) * ky)); });
+    toast(`Stabilized. If edges show, raise Scale to about ${Math.ceil(100 + mx * 2.2)}%.`);
+  } else if (other) {
+    const gs = (other.fx.speed || 100) / 100, bx = other.fx.px, by = other.fx.py;
+    other.kf = other.kf || {}; other.kf.px = []; other.kf.py = [];
+    pts.forEach((p, i) => {
+      if (i % thin && i !== pts.length - 1) return;
+      const tl = c.start + (p[0] - c.in) / sp, gm = other.in + (tl - other.start) * gs;
+      if (gm < other.in - 1e-6 || gm > other.in + other.dur * gs + 1e-6) return;
+      other.kf.px.push([gm, +(bx + (p[1] - ref[1]) * kx).toFixed(3)]); other.kf.py.push([gm, +(by + (p[2] - ref[2]) * ky).toFixed(3)]);
+    });
+    if (!other.kf.px.length) { delete other.kf.px; delete other.kf.py; return toast("The other clip does not overlap the tracked part."); }
+    other.ease = "linear"; toast("Attached. Move the other clip's position to offset it from the tracked point.");
+  }
+  tl(); fxUI(); render(T);
+}
+
+/* ------------------------------------------------------------------ *
+ * I. Beat detection and cutting on the beat
+ * ------------------------------------------------------------------ */
+function pxFFT(re, im) {                       // in-place radix-2
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = -2 * Math.PI / len, wr = Math.cos(ang), wi = Math.sin(ang);
+    for (let i = 0; i < n; i += len) {
+      let cr = 1, ci = 0;
+      for (let k = 0; k < len / 2; k++) {
+        const a = i + k, b = a + len / 2, tr = re[b] * cr - im[b] * ci, ti = re[b] * ci + im[b] * cr;
+        re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+        const nr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = nr;
+      }
+    }
+  }
+}
+/** Onset strength -> tempo -> beat positions (dynamic programming, so a little tempo drift is fine). */
+async function pxAnalyzeBeats(buf, onProgress) {
+  const sr = buf.sampleRate, N = 1024, hop = 512, ch = buf.numberOfChannels, len = buf.length, frames = Math.max(0, Math.floor((len - N) / hop));
+  if (frames < 100) throw new Error("The audio is too short to find a beat.");
+  const mono = new Float32Array(len);
+  for (let c2 = 0; c2 < ch; c2++) { const d = buf.getChannelData(c2); for (let i = 0; i < len; i++) mono[i] += d[i] / ch; }
+  const win = new Float32Array(N); for (let i = 0; i < N; i++) win[i] = .5 - .5 * Math.cos(2 * Math.PI * i / N);
+  const re = new Float64Array(N), im = new Float64Array(N), bins = N / 2, prev = new Float32Array(bins), env = new Float32Array(frames);
+  const edges = [0, 4, 8, 16, 32, 64, 128, 256, bins];
+  for (let f = 0; f < frames; f++) {
+    const o = f * hop; for (let i = 0; i < N; i++) { re[i] = mono[o + i] * win[i]; im[i] = 0; }
+    pxFFT(re, im);
+    let flux = 0;
+    for (let b = 1; b < bins; b++) { const m = Math.log1p(Math.hypot(re[b], im[b]) * 30); const dm = m - prev[b]; if (dm > 0) flux += dm; prev[b] = m; }
+    env[f] = flux;
+    if (f % 400 === 0) { onProgress && onProgress(f / frames); await nap0(0); }
+  }
+  // normalise: remove the local average, keep positive part
+  const sm = new Float32Array(frames), w = Math.round(.4 * sr / hop);
+  let acc = 0; for (let i = 0; i < frames; i++) { acc += env[i]; if (i >= 2 * w) acc -= env[i - 2 * w]; sm[Math.max(0, i - w)] = acc / Math.min(i + 1, 2 * w); }
+  let sd = 0; for (let i = 0; i < frames; i++) { env[i] = Math.max(0, env[i] - sm[i]); sd += env[i] * env[i]; } sd = Math.sqrt(sd / frames) || 1;
+  for (let i = 0; i < frames; i++) env[i] /= sd;
+  // tempo by autocorrelation with a mild preference for 120 BPM
+  const fr = sr / hop, minLag = Math.round(fr * 60 / 190), maxLag = Math.round(fr * 60 / 60);
+  let bestLag = minLag, bestS = -1;
+  for (let lag = minLag; lag <= maxLag; lag++) {
+    let s = 0; for (let i = lag; i < frames; i++) s += env[i] * env[i - lag];
+    s /= frames - lag; const bpm = 60 * fr / lag; s *= Math.exp(-.5 * Math.pow(Math.log2(bpm / 120) / 0.9, 2));
+    if (s > bestS) { bestS = s; bestLag = lag; }
+  }
+  // dynamic-programming beat tracker
+  const sc = new Float32Array(frames), bk = new Int32Array(frames).fill(-1), alpha = 80;
+  for (let t = 0; t < frames; t++) {
+    let best = -1e9, bi = -1;
+    for (let tau = Math.max(0, t - Math.round(bestLag * 2)); tau <= t - Math.round(bestLag / 2); tau++) {
+      const s = sc[tau] - alpha * Math.pow(Math.log((t - tau) / bestLag), 2); if (s > best) { best = s; bi = tau; }
+    }
+    sc[t] = env[t] + (bi >= 0 ? best : 0); bk[t] = bi;
+  }
+  let end = frames - 1, bm = -1e9; for (let t = Math.max(0, frames - bestLag * 2); t < frames; t++) if (sc[t] > bm) { bm = sc[t]; end = t; }
+  const beats = []; for (let t = end; t >= 0; t = bk[t]) { beats.push(t * hop / sr + N / 2 / sr); if (bk[t] < 0) break; }
+  beats.reverse();
+  const ints = []; for (let i = 1; i < beats.length; i++) ints.push(beats[i] - beats[i - 1]);
+  ints.sort((a, b) => a - b); const med = ints[ints.length >> 1] || 60 / 120;
+  return { bpm: Math.round(60 / med * 10) / 10, beats };
+}
+
+const PXB = { beats: [], bpm: 0, src: null };
+function drawBeatMarks() {
+  const lanes0 = document.getElementById("lanes"); if (!lanes0) return;
+  lanes0.querySelectorAll(".pxbeat").forEach((e) => e.remove());
+  if (!PXB.beats.length) return;
+  const base = PXB.offset || 0;
+  PXB.beats.forEach((b, i) => {
+    const m = h("i", { class: "pxbeat" + (i % 4 === 0 ? " bar" : "") }); m.style.left = (b + base) * pps + "px"; lanes0.append(m);
+  });
+}
+function splitClipAt(c, at) {                  // same behaviour as the Split button, for any clip and time
+  if (at <= c.start + .1 || at >= c.start + c.dur - .1) return null;
+  const t = at - c.start, a = { ...c, fx: { ...c.fx }, kf: c.kf && JSON.parse(JSON.stringify(c.kf)), start: at, in: c.in + t * (c.fx.speed / 100), dur: c.dur - t, _pl: false, _pt: 0, _ls: 0 };
+  c.dur = t; c.fx.tout = "none"; a.fx.tin = "none"; clips.push(a);
+  return a;
+}
+function beatDialog() {
+  let dlg = document.getElementById("pxBeatDlg");
+  if (dlg) { dlg.remove(); }
+  const sources = clips.filter((c) => c.g || c.audio);
+  dlg = h("dialog", { id: "pxBeatDlg" });
+  const status = h("div", { class: "pxhint", id: "pxBeatStatus" }, "Pick the music, then analyse it.");
+  const src = h("select", {}, ...sources.map((c, i) => h("option", { value: String(clips.indexOf(c)) }, `${c.name || "Clip"} (${c.audio ? "audio" : "video"})`)));
+  if (cs && sources.includes(cs)) src.value = String(clips.indexOf(cs));
+  const every = choose("1", [["1", "Every beat"], ["2", "Every 2 beats"], ["4", "Every bar (4 beats)"], ["8", "Every 2 bars"]], () => {});
+  const minLen = h("input", { type: "range", min: .3, max: 4, step: .1, value: 0.8 }), minOut = h("output", {}, "0.8 s"); minLen.oninput = () => { minOut.textContent = (+minLen.value).toFixed(1) + " s"; };
+  const first = h("input", { type: "number", min: 0, max: 7, value: 0, style: "width:56px" });
+  const target = choose("sel", [["sel", "The selected clip"], ["v", "All video clips"]], () => {});
+  const doCut = () => {
+    if (!PXB.beats.length) return toast("Analyse the music first.");
+    const k = +every.value, ml = +minLen.value, base = PXB.offset || 0;
+    const list = PXB.beats.map((b) => b + base).filter((_, i) => (i - (+first.value || 0)) % k === 0 && i >= (+first.value || 0));
+    const targets = target.value === "sel" ? (cs && !cs.audio ? [cs] : []) : clips.filter((c) => !c.audio);
+    if (!targets.length) return toast("Select a video clip first.");
+    undoMark();
+    let made = 0;
+    for (const c0 of targets) {
+      let cur = c0, last = c0.start;
+      for (const t of list) {
+        if (!cur || t <= cur.start + ml * .5 || t - last < ml) continue;
+        const nx = splitClipAt(cur, t); if (!nx) continue; made++; last = t; cur = nx;
+      }
+    }
+    tl(); fxUI(); render(T); toast(made ? `Made ${made} cut${made === 1 ? "" : "s"} on the beat.` : "No beat fell inside that clip.");
+  };
+  const doSnap = () => {
+    if (!PXB.beats.length) return toast("Analyse the music first.");
+    const base = PXB.offset || 0, B = PXB.beats.map((b) => b + base); let moved = 0;
+    undoMark();
+    for (let tr = 0; tr < 3; tr++) {
+      const list = clips.filter((c) => c.track === tr && !c.audio).sort((a, b) => a.start - b.start);
+      for (let i = 1; i < list.length; i++) {
+        const p = list[i - 1], n = list[i], edge = p.start + p.dur;
+        if (Math.abs(n.start - edge) > .05) continue;
+        const tb = B.reduce((b, x) => (Math.abs(x - edge) < Math.abs(b - edge) ? x : b), B[0]), d = tb - edge, ps = p.fx.speed / 100, ns = n.fx.speed / 100;
+        if (Math.abs(d) < .005 || Math.abs(d) > 0.5 * (PXB.bpm ? 60 / PXB.bpm : .5)) continue;
+        if (p.dur + d < .3 || n.dur - d < .3 || n.in + d * ns < 0 || p.in + (p.dur + d) * ps > p.src + 1e-6) continue;
+        p.dur += d; n.start += d; n.in += d * ns; n.dur -= d; moved++;
+      }
+    }
+    tl(); fxUI(); render(T); toast(moved ? `Moved ${moved} cut${moved === 1 ? "" : "s"} onto the beat.` : "Nothing needed moving, or the clips have no spare footage.");
+  };
+  const analyse = btn("Analyse", async () => {
+    const c = clips[+src.value]; if (!c) return;
+    status.textContent = "Reading audio…"; analyse.disabled = true;
+    try {
+      const buf = await clipAudioBuffer(c);
+      const r = await pxAnalyzeBeats(buf, (p) => { status.textContent = `Listening… ${Math.round(p * 100)}%`; });
+      PXB.beats = r.beats.map((b) => b + 0); PXB.bpm = r.bpm; PXB.offset = c.start - 0;
+      PXB.src = c; status.textContent = `About ${r.bpm} BPM, ${r.beats.length} beats found. Markers are on the timeline.`;
+      drawBeatMarks();
+    } catch (e) { status.textContent = "Could not analyse: " + (e && e.message || e); }
+    analyse.disabled = false;
+  }, "Finds the tempo and beat positions", "p");
+  dlg.append(h("h3", {}, "Cut on the beat"), h("div", { class: "fg" },
+    h("label", {}, "Music"), src, h("label", {}, "Cut"), every, h("label", {}, "First beat"), first, h("label", {}, "Shortest shot"), h("div", { class: "row" }, minLen, minOut), h("label", {}, "Apply to"), target),
+    status,
+    h("div", { class: "row", style: "margin-top:10px" }, analyse, btn("Cut on the beat", doCut, "Splits the clip at every chosen beat"), btn("Snap existing cuts to beats", doSnap, "Moves cuts between clips to the nearest beat when there is spare footage"), btn("Clear markers", () => { PXB.beats = []; drawBeatMarks(); }), btn("Close", () => dlg.close())));
+  document.body.append(dlg); dlg.showModal();
+}
+
+/* ------------------------------------------------------------------ *
+ * J. Audio noise reduction (spectral gating). Runs in slices so the page stays responsive.
+ * ------------------------------------------------------------------ */
+/** buf: AudioBuffer to process (modified in place). o: {db, sens, smooth, from, to, learn:[a,b]|null} sample positions. */
+async function pxDenoiseAudio(buf, o, onProgress) {
+  const N = 2048, hop = 1024, half = N / 2 + 1, win = new Float32Array(N);
+  for (let i = 0; i < N; i++) win[i] = Math.sqrt(.5 - .5 * Math.cos(2 * Math.PI * i / N));       // sqrt-Hann both ways: overlap-add sums to 1
+  const floor = Math.pow(10, -o.db / 20), over = 1 + o.sens * .45, sm = Math.max(0, Math.round(o.smooth));
+  const re = new Float64Array(N), im = new Float64Array(N);
+  for (let ch = 0; ch < buf.numberOfChannels; ch++) {
+    const d = buf.getChannelData(ch), len = d.length;
+    // noise spectrum: from the learn region, or from the quietest tenth of the track
+    const noise = new Float64Array(half); let nFrames = 0;
+    const frameStarts = []; for (let s = 0; s + N <= len; s += hop) frameStarts.push(s);
+    let pick;
+    if (o.learn) pick = frameStarts.filter((s) => s >= o.learn[0] && s + N <= o.learn[1]);
+    else {
+      const en = frameStarts.map((s) => { let e = 0; for (let i = 0; i < N; i += 4) e += d[s + i] * d[s + i]; return e; });
+      const sorted = en.slice().sort((a, b) => a - b), thr = sorted[Math.floor(sorted.length * .1)] || 0;
+      pick = frameStarts.filter((_, i) => en[i] <= thr).slice(0, 400);
+    }
+    if (!pick.length) pick = frameStarts.slice(0, 20);
+    for (const s of pick) {
+      for (let i = 0; i < N; i++) { re[i] = d[s + i] * win[i]; im[i] = 0; }
+      pxFFT(re, im); for (let k = 0; k < half; k++) noise[k] += Math.hypot(re[k], im[k]); nFrames++;
+    }
+    for (let k = 0; k < half; k++) noise[k] = noise[k] / Math.max(1, nFrames) * over;
+    // process: frames start one hop before the signal so the first samples are reconstructed fully
+    const out = new Float32Array(len), g = new Float32Array(half), gPrev = new Float32Array(half).fill(1), gs = new Float32Array(half);
+    const a0 = Math.max(0, Math.min(len, o.from || 0)), a1 = Math.min(len, o.to || len);
+    for (let s = -hop, f = 0; s < len; s += hop, f++) {
+      const outside = s + N < a0 || s > a1;
+      for (let i = 0; i < N; i++) { const idx = s + i, x = idx >= 0 && idx < len ? d[idx] : 0; re[i] = x * win[i]; im[i] = 0; }
+      if (outside) { for (let i = 0; i < N; i++) { const idx = s + i; if (idx >= 0 && idx < len) out[idx] += re[i] * win[i]; } continue; }
+      pxFFT(re, im);
+      for (let k = 0; k < half; k++) { const m = Math.hypot(re[k], im[k]) + 1e-12; g[k] = Math.max(m - noise[k], floor * m) / m; }
+      for (let k = 0; k < half; k++) {                                                         // smooth over frequency
+        let a = 0, c = 0; for (let j = -sm; j <= sm; j++) { const q = k + j; if (q >= 0 && q < half) { a += g[q]; c++; } }
+        gs[k] = Math.max(g[k], a / c);                                                  // spreading only raises gains, so tones stay intact
+      }
+      for (let k = 0; k < half; k++) { const v = Math.max(gs[k], gPrev[k] * .82); gPrev[k] = v; gs[k] = v; }   // quick release avoids chirps
+      for (let k = 0; k < half; k++) { re[k] *= gs[k]; im[k] *= gs[k]; if (k > 0 && k < N / 2) { re[N - k] = re[k]; im[N - k] = -im[k]; } }
+      for (let i = 0; i < N; i++) im[i] = -im[i];
+      pxFFT(re, im);
+      for (let i = 0; i < N; i++) { const idx = s + i; if (idx >= 0 && idx < len) out[idx] += re[i] / N * win[i]; }
+      if (f % 150 === 0) { onProgress && onProgress((ch + Math.max(0, s) / len) / buf.numberOfChannels); await nap0(0); }
+    }
+    if (a0 > 0 || a1 < len) { for (let i = 0; i < a0; i++) out[i] = d[i]; for (let i = a1; i < len; i++) out[i] = d[i]; }
+    d.set(out);
+  }
+  return buf;
+}
+
+/* ---------- audio: effect entry, per-clip denoise, beat button ---------- */
+function audioSection() {
+  const c = cs, kids = [];
+  kids.push(btn("Cut on the beat…", beatDialog, "Find the tempo of the music and cut the clip on the beat"));
+  if (c && c.g && !c.audio) kids.push(btn("Reduce noise in this clip's sound", () => denoiseClipAudio(c), "Creates a cleaned copy of the sound and mutes the original"));
+  return section("audio", "Beat and sound", h("div", { class: "pxrow" }, ...kids), h("div", { class: "pxhint" }, "For audio clips and the Audio tab, use Noise reduction in the effects list."));
+}
+function btnDenoiseClip() {
+  return h("div", {}, h("div", { class: "pxtitle" }, "Studio tools"), h("div", { class: "pxrow" }, btn("Cut on the beat…", beatDialog), btn("Reduce noise in this audio", () => denoiseClipAudio(cs))));
+}
+async function denoiseClipAudio(c) {
+  if (!c) return;
+  if (Math.abs((c.fx.speed || 100) - 100) > .5) return toast("Set the clip speed to 100% first.");
+  toast("Reducing noise…");
+  try {
+    const src = await clipAudioBuffer(c), buf = AC.createBuffer(src.numberOfChannels, src.length, src.sampleRate);
+    for (let i = 0; i < src.numberOfChannels; i++) buf.getChannelData(i).set(src.getChannelData(i));
+    await pxDenoiseAudio(buf, { db: 15, sens: 4, smooth: 3, from: 0, to: buf.length, learn: null }, (p) => { try { $("vst").textContent = `Reducing noise… ${Math.round(p * 100)}%`; } catch { /* ignore */ } });
+    undoMark();
+    const item = { name: (c.name || "Clip").replace(/\.\w+$/, "") + " (clean).wav", url: URL.createObjectURL(wavBlob(buf)), type: "audio" };
+    items.push(item); bin(); addClip(item, buf.duration);
+    let tries = 0; const wait = setInterval(() => {
+      const n = clips.find((x) => x.it === item);
+      if (n || ++tries > 60) { clearInterval(wait); if (n) { n.start = c.start; c.fx.vol = 0; tl(); fxUI(); render(T); toast("Done. The original sound is muted; the clean copy is on the audio track."); } }
+    }, 100);
+  } catch (e) { toast("Could not reduce the noise: " + (e && e.message || e)); }
+}
+function pxInstallAudio() {
+  const menu = document.getElementById("afxm"), sel = document.getElementById("afxs");
+  if (!menu || !sel || typeof AFX === "undefined" || AFX["Noise reduction"]) return;
+  AFX["Noise reduction"] = {
+    lv: 1,
+    p: [["Reduction (dB)", 0, 40, 15], ["Sensitivity", 0, 10, 4], ["Smoothing", 0, 8, 3], ["Noise sample: 0 auto, 1 = selection", 0, 1, 0]],
+    w: async (buf, p, a, b) => {
+      const learn = p[3] >= 1 && b - a > 2048 ? [a, b] : null;
+      await pxDenoiseAudio(buf, { db: p[0], sens: p[1], smooth: p[2], from: learn ? 0 : a, to: learn ? buf.length : b, learn }, (v) => { const s = document.getElementById("ast"); if (s) s.textContent = `Reducing noise… ${Math.round(v * 100)}%`; });
+      return buf;
+    }
+  };
+  const t = h("button", { onclick: () => { buf ? (sel.value = "Noise reduction", afxUI(), $("adlg").showModal()) : toast("Open an audio file first."); } }, "Noise reduction…");
+  t.dataset.min = 1; menu.append(t); sel.append(h("option", {}, "Noise reduction"));
+}
+
+/* ------------------------------------------------------------------ *
+ * K. AI person cut-out (optional, loads a small model from the internet the first time)
+ * ------------------------------------------------------------------ */
+const AI = { seg: null, loading: null, busy: false, err: "" };
+async function aiLoad() {
+  if (AI.seg) return AI.seg;
+  if (AI.loading) return AI.loading;
+  AI.loading = (async () => {
+    const base = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+    const mod = await import(base + "/vision_bundle.mjs");
+    const files = await mod.FilesetResolver.forVisionTasks(base + "/wasm");
+    const make = (delegate) => mod.ImageSegmenter.createFromOptions(files, { baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite", delegate }, runningMode: "IMAGE", outputConfidenceMasks: true, outputCategoryMask: false });
+    try { AI.seg = await make("GPU"); } catch { AI.seg = await make("CPU"); }
+    return AI.seg;
+  })().catch((e) => { AI.loading = null; AI.err = String(e && e.message || e); throw e; });
+  return AI.loading;
+}
+PXAI.capture = function (src) {
+  const sig = PXS.exporting ? "x" + T.toFixed(4) : (cs ? cs.name : "") + "@" + T.toFixed(3);
+  if (PXAI.sig === sig && PXAI.canvas) return;
+  PXAI.sig = sig;
+  if (!PXAI.in) PXAI.in = document.createElement("canvas");
+  const w = 256, hh = Math.max(2, Math.round(256 * H / W));
+  if (PXAI.in.width !== w || PXAI.in.height !== hh) { PXAI.in.width = w; PXAI.in.height = hh; }
+  PXAI.in.getContext("2d").drawImage(src, 0, 0, w, hh); PXAI.need = true;
+};
+async function aiSegmentNow() {
+  const seg = await aiLoad(), res = seg.segment(PXAI.in), m = res.confidenceMasks && res.confidenceMasks[0];
+  if (!m) { res.close && res.close(); return; }
+  const w = m.width, hh = m.height, f = m.getAsFloat32Array(), cv = PXAI.canvas || (PXAI.canvas = document.createElement("canvas"));
+  if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
+  const ctx = cv.getContext("2d"), img = ctx.createImageData(w, hh);
+  for (let i = 0, j = 0; i < f.length; i++, j += 4) { const v = Math.max(0, Math.min(1, (f[i] - .3) / .4)) * 255; img.data[j] = img.data[j + 1] = img.data[j + 2] = v; img.data[j + 3] = 255; }
+  ctx.putImageData(img, 0, 0); PXAI.ver++; res.close && res.close();
+}
+/* Preview: segment about 12 times a second while an AI clip is on screen. */
+setInterval(async () => {
+  if (!PXAI.need || AI.busy || PXS.exporting) return;
+  PXAI.need = false; AI.busy = true;
+  const st = document.getElementById("pxBgStatus");
+  try { if (st && !AI.seg) st.textContent = "Loading the model (first time only)…"; await aiSegmentNow(); if (st) st.textContent = "AI matte running."; if (!playing) pxRedraw(); }
+  catch (e) { if (st) st.textContent = "AI cut-out unavailable: " + (AI.err || e.message || e) + ". Use Border colours or Clean plate."; PXAI.need = false; }
+  AI.busy = false;
+}, 80);
+/** Export: make sure the matte matches the frame about to be drawn. */
+window.pxPrepareFrame = async function (t) {
+  const on = clips.some((c) => t >= c.start && t < c.start + c.dur && (() => { const d = pxGet(c); return d && d.bg.on && d.bg.mode === "ai"; })());
+  if (!on) return;
+  PXAI.sig = ""; render(t);                                       // captures the frame
+  await aiSegmentNow(); PXAI.need = false;
+};
+
+/* ---------- start ---------- */
+function pxInstall() {
+  const css = document.createElement("style");
+  css.textContent = ".pxbeat{position:absolute;top:0;bottom:0;width:1px;background:#ffd24a55;pointer-events:none;z-index:2}.pxbeat.bar{background:#ffd24acc}#pxBeatDlg .fg{display:grid;grid-template-columns:100px 1fr;gap:6px 10px;align-items:center}#pxBeatDlg select,#pxBeatDlg .row{min-width:0}";
+  document.head.append(css);
+  const baseTl = window.tl;
+  window.tl = function () { const r = baseTl.apply(this, arguments); try { drawBeatMarks(); } catch { /* ignore */ } return r; };
+  const dd = document.getElementById("vtall") && document.getElementById("vtall").parentElement;
+  if (dd && !document.getElementById("vbeat")) { const b = h("button", { id: "vbeat", title: "Find the tempo of the music and cut on the beat", onclick: beatDialog }, "Cut on the beat…"); dd.append(b); }
+  pxInstallAudio();
+  pxInstallUI();
+}
+pxInstall();
+window.px21 = { runTrack, applyTrack, analyzeBeats: pxAnalyzeBeats, denoiseAudio: pxDenoiseAudio, beatDialog, beats: PXB, splitClipAt, encode: pxEncodeSequence, WebmMuxer: PxWebmMuxer, version: "2.1" };
+
+/* ---------- What's new ---------- */
+(function whatsNew() {
+  const html = `<div class="px-note px-good" id="pxWn21"><b>PRO X 2.1</b> adds colour nodes with wheels, masks and windows for video, a motion tracker, a background remover, cut on the beat, light leaks and more effects, noise reduction for video and audio, and a frame-accurate WebM exporter.</div>
+<div class="wn"><h4>2.1: Video</h4><ul>
+<li>Colour nodes: serial and parallel correctors with Lift, Gamma, Gain and Offset wheels, contrast, saturation, hue, temperature, tint, shadows and highlights, an HSL qualifier and a window for each node.</li>
+<li>Masks: rectangle, ellipse, polygon and gradient shapes with feather, grow, add, subtract and intersect, edited on the monitor. Masks and windows can follow a track.</li>
+<li>Motion tracker: follow a detail, then stabilize the clip or attach a title or clip to the point.</li>
+<li>Background remover: border colours, a clean plate, or an AI person cut-out (online).</li>
+<li>Cut on the beat: finds the tempo of the music, cuts clips on the beat and snaps existing cuts to it.</li>
+<li>Effects: light leaks, bloom, halation, lens flare, sharpen, duotone, tilt-shift, mirror and kaleidoscope, and noise reduction for video.</li>
+<li>Scopes (histogram, waveform, parade, vectorscope) were already in 2.0 and show the result of the new tools.</li></ul></div>
+<div class="wn"><h4>2.1: Export and stability</h4><ul>
+<li>WebM export renders frame by frame with WebCodecs and writes the file itself, so no frame is skipped. The old real-time recording path is only a last resort.</li>
+<li>ProRes, 10-bit and 4:4:4 now go through ffmpeg from a frame-accurate intermediate, with a memory check, instead of a real-time recording.</li>
+<li>The program canvas stays on the graphics card when WebGL 2 exists, which removes the per-frame read-backs that froze Chrome.</li>
+<li>Preview draws at the project frame rate instead of every screen refresh, which helps Firefox.</li></ul></div>
+<div class="wn"><h4>2.1: Audio</h4><ul><li>Noise reduction in the Audio effects list, and for the sound of a video clip.</li></ul></div>`;
+  const put = () => { const box = document.getElementById("wnbox"); if (!box || box.querySelector("#pxWn21")) return !!box && !!box.querySelector("#pxWn21"); const hd = box.querySelector("p"); (hd || box).insertAdjacentHTML(hd ? "afterend" : "afterbegin", html); return true; };
+  let n = 0; const iv = setInterval(() => { if (put() || ++n > 40) clearInterval(iv); }, 500);
+})();
+
 })();
 </script>
 </body>
