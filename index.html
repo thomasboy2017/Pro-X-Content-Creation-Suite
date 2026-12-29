@@ -14055,9 +14055,12 @@ function pxGameMain(CFG, SJ) {
     collect: [],
     enemy: [],
     hazard: [],
-    goal: []
+    goal: [],
+    checkpoint: [],
+    bounce: []
   };
   let P = null;
+  const ALL = [], starts = {};
   scene.children.slice().forEach(o => {
     const g = o.userData && o.userData.game;
     if (!g || !g.role || "none" === g.role) return;
@@ -14071,7 +14074,7 @@ function pxGameMain(CFG, SJ) {
       prev: o.position.clone(),
       delta: new V3
     };
-    "player" === g.role ? P = P || e : L[g.role] && L[g.role].push(e)
+    "player" === g.role ? (P = P || e, starts[g.level || 0] = e, e !== P && (o.visible = !1)) : L[g.role] && (L[g.role].push(e), ALL.push(e))
   });
   const el = (css, html) => {
       const d = doc.createElement("div");
@@ -14093,7 +14096,9 @@ function pxGameMain(CFG, SJ) {
     feet = feet0.clone(),
     vel = new V3,
     pbox = new T.Box3,
-    zLock = feet0.z;
+    zLock0 = feet0.z;
+  let zLock = zLock0, lvl = 1;
+  const NL = Math.max(1, ...ALL.map(e => e.g.level || 0), ...Object.keys(starts).map(Number)), home = feet0.clone();
   let grounded = !1,
     ridden = null,
     yaw = 0,
@@ -14127,23 +14132,81 @@ function pxGameMain(CFG, SJ) {
     cm = CFG.cam || "third",
     G = CFG.gravity || -22;
   let AC_ = null;
-  const snd = (f, d, ty, v, f2) => {
-      try {
-        AC_ || (AC_ = new(window.AudioContext || window.webkitAudioContext)), "suspended" === AC_.state && AC_.resume();
-        const o = AC_.createOscillator(),
-          g = AC_.createGain(),
-          t0 = AC_.currentTime;
-        o.type = ty || "square", o.frequency.setValueAtTime(f, t0), f2 && o.frequency.exponentialRampToValueAtTime(f2, t0 + d), g.gain.setValueAtTime(v || .1, t0), g.gain.exponentialRampToValueAtTime(1e-4, t0 + d), o.connect(g), g.connect(AC_.destination), o.start(t0), o.stop(t0 + d + .02)
-      } catch (e) {}
-    },
-    say = m => {
+  const PREF = { music: .6, sfx: .8, res: Math.min(window.devicePixelRatio || 1, 2), shadows: !0, fx: !0, sens: 1, invert: !1, mute: !1, keys: { left: "KeyA", right: "KeyD", up: "KeyW", down: "KeyS", jump: "Space", fire: "KeyF" } };
+  const PKEY = "pxgame:" + (CFG.title || "");
+  try {
+    const v = JSON.parse(localStorage.getItem(PKEY));
+    v && Object.assign(PREF, v, { keys: { ...PREF.keys, ...v.keys } })
+  } catch (e) {}
+  const save = () => { try { localStorage.setItem(PKEY, JSON.stringify(PREF)) } catch (e) {} };
+  let mg, sg, track;
+  const BUF = {};
+  function wake() {
+    try {
+      if (!AC_) {
+        AC_ = new(window.AudioContext || window.webkitAudioContext), mg = AC_.createGain(), sg = AC_.createGain(), mg.connect(AC_.destination), sg.connect(AC_.destination);
+        Object.entries(CFG.audio || {}).forEach(([k, url]) => {
+          const raw = atob(url.slice(url.indexOf(",") + 1));
+          AC_.decodeAudioData(Uint8Array.from(raw, c => c.charCodeAt(0)).buffer, b => BUF[k] = b, () => {})
+        })
+      }
+      "suspended" === AC_.state && AC_.resume()
+    } catch (e) {}
+  }
+  const tone = (out, f, d, ty, v, f2, at) => {
+    const o = AC_.createOscillator(), g = AC_.createGain(), t0 = AC_.currentTime + (at || 0);
+    o.type = ty, o.frequency.setValueAtTime(f, t0), f2 && o.frequency.exponentialRampToValueAtTime(f2, t0 + d), g.gain.setValueAtTime(v, t0), g.gain.exponentialRampToValueAtTime(1e-4, t0 + d), o.connect(g), g.connect(out), o.start(t0), o.stop(t0 + d + .02)
+  };
+  /* original effects: [from Hz, seconds, wave, volume, to Hz, delay] */
+  const SFX = {
+    jump: [[260, .16, "square", .08, 720]],
+    coin: [[988, .07, "square", .08], [1319, .18, "square", .08, 0, .07]],
+    hurt: [[220, .25, "sawtooth", .16, 55], [110, .3, "square", .1, 40]],
+    stomp: [[320, .09, "square", .14, 70], [620, .08, "triangle", .1, 0, .07]],
+    fall: [[520, .5, "sawtooth", .12, 45]],
+    shoot: [[900, .08, "sawtooth", .1, 90], [120, .1, "square", .1, 50]],
+    checkpoint: [[523, .1, "triangle", .18], [659, .1, "triangle", .18, 0, .09], [784, .25, "triangle", .18, 0, .18]],
+    bounce: [[150, .3, "sine", .25, 950]],
+    level: [[392, .1, "square", .08], [523, .1, "square", .08, 0, .1], [659, .1, "square", .08, 0, .2], [784, .3, "square", .08, 0, .3]],
+    win: [[523, .14, "square", .1], [659, .14, "square", .1, 0, .14], [784, .14, "square", .1, 0, .28], [1047, .5, "square", .1, 0, .42]],
+    lose: [[392, .22, "triangle", .2], [311, .22, "triangle", .2, 0, .22], [233, .6, "triangle", .2, 110, .44]]
+  };
+  const play = name => {
+    if (!1 === CFG.sound) return;
+    wake();
+    if (!AC_) return;
+    if (BUF[name]) {
+      const n = AC_.createBufferSource();
+      n.buffer = BUF[name], n.connect(sg), n.start()
+    } else SFX[name].forEach(a => tone(sg, ...a))
+  };
+  /* original theme, A minor: Am F C G, eight steps each (MIDI notes, 0 = rest) */
+  const LEAD = [69, 0, 72, 76, 0, 74, 72, 0, 69, 0, 72, 77, 0, 76, 72, 0, 67, 0, 72, 76, 79, 0, 76, 0, 74, 0, 71, 74, 79, 77, 74, 71],
+    BASS = [45, 41, 48, 43], hz = n => 440 * Math.pow(2, (n - 69) / 12);
+  let beat = 0;
+  const say = m => {
       note.textContent = m, note.style.opacity = 1, noteT = 2.2
     },
     setP = () => {
       pbox.min.set(feet.x - PR, feet.y, feet.z - PR), pbox.max.set(feet.x + PR, feet.y + PH, feet.z + PR)
     },
-    hit = (a, b) => a.min.x < b.max.x && a.max.x > b.min.x && a.min.y < b.max.y && a.max.y > b.min.y && a.min.z < b.max.z && a.max.z > b.min.z,
+    hit = (a, b) => a.min.x < b.max.x && a.max.x > b.min.x && a.min.y < b.max.y && a.max.y > b.min.y && a.min.z < b.max.z && a.max.z > b.min.z;
+  let block = [];
+  function loadLevel(n) {
+    lvl = n;
+    for (const k in L) L[k].length = 0;
+    ALL.forEach(e => {
+      const on = !e.g.level || e.g.level === n;
+      e.alive = on, e.o.visible = on, e.o.position.copy(e.start), e.o.rotation.y = e.rot, e.o.updateMatrixWorld(!0), e.box.setFromObject(e.o), on && L[e.g.role].push(e)
+    });
     block = L.solid.concat(L.platform);
+    const s = starts[n] || starts[0];
+    if (s && s !== P) {
+      const b = (new T.Box3).setFromObject(s.o);
+      feet0.set((b.min.x + b.max.x) / 2, b.min.y, (b.min.z + b.max.z) / 2)
+    } else feet0.copy(home);
+    zLock = feet0.z, got = 0, tleft = CFG.time || 0, ridden = null, respawn(), look.copy(feet)
+  }
 
   function moveAxis(ax, d) {
     if (!d) return !1;
@@ -14161,7 +14224,7 @@ function pxGameMain(CFG, SJ) {
   }
 
   function end(win, msg, sub) {
-    over = !0, won = win, card.style.display = "flex", card.innerHTML = "", win ? snd(660, .12, "square", .1) || setTimeout(() => snd(880, .12), 120) || setTimeout(() => snd(1320, .25), 240) : snd(300, .4, "sawtooth", .12, 80);
+    over = !0, won = win, card.style.display = "flex", card.innerHTML = "", play(win ? "win" : "lose");
     const d = doc.createElement("div");
     d.style.cssText = "padding:24px;max-width:420px";
     const h = doc.createElement("h1");
@@ -14178,10 +14241,7 @@ function pxGameMain(CFG, SJ) {
 
   function restart() {
     over = !1, won = !1, paused = !1, score = 0, got = 0, health = CFG.lives || 3, tleft = CFG.time || 0, invul = 0, t = 0, card.style.display = "none";
-    for (const k in L) L[k].forEach(e => {
-      e.alive = !0, e.o.visible = !0, e.o.position.copy(e.start), e.o.rotation.y = e.rot, e.o.updateMatrixWorld(!0), e.box.setFromObject(e.o)
-    });
-    P.o.visible = "first" !== cm, respawn(), cv.focus()
+    P.o.visible = "first" !== cm, loadLevel(1), cv.focus()
   }
 
   function hurt(d, from) {
@@ -14192,7 +14252,7 @@ function pxGameMain(CFG, SJ) {
         m = Math.hypot(dx, dz) || 1;
       vel.x = dx / m * 6, vel.z = dz / m * 6
     }
-    snd(180, .3, "sawtooth", .14, 60), health <= 0 ? end(!1, "Game over", "Score " + score) : say("Ouch!")
+    play("hurt"), health <= 0 ? end(!1, "Game over", "Score " + score) : say("Ouch!")
   }
 
   function tryWin() {
@@ -14200,6 +14260,7 @@ function pxGameMain(CFG, SJ) {
     const r = CFG.rule || "goal";
     if ("all" === r && got < L.collect.length) return void(noteT <= 0 && say("Collect everything first! (" + got + "/" + L.collect.length + ")"));
     if ("score" === r && score < (CFG.winScore || 100)) return void(noteT <= 0 && say("You need " + (CFG.winScore || 100) + " points (you have " + score + ")"));
+    if (lvl < NL) return play("level"), loadLevel(lvl + 1), void say("Level " + lvl);
     end(!0, "You win!", "Score " + score)
   }
 
@@ -14246,7 +14307,7 @@ function pxGameMain(CFG, SJ) {
     }
     const sp = null == P.g.speed ? 5 : P.g.speed,
       k = Math.min(1, dt * (grounded ? 14 : 5));
-    vel.x += (dx * sp - vel.x) * k, vel.z += (dz * sp - vel.z) * k, coyote = grounded ? .1 : coyote - dt, jbuf -= dt, jbuf > 0 && coyote > 0 && (vel.y = Math.sqrt(2 * -G * (null == P.g.jump ? 1.6 : P.g.jump)), coyote = 0, jbuf = 0, grounded = !1, snd(300, .15, "square", .07, 640)), vy0 = vel.y, vel.y = Math.max(-40, vel.y + G * dt), ridden && feet.add(ridden.delta);
+    vel.x += (dx * sp - vel.x) * k, vel.z += (dz * sp - vel.z) * k, coyote = grounded ? .1 : coyote - dt, jbuf -= dt, jbuf > 0 && coyote > 0 && (vel.y = Math.sqrt(2 * -G * (null == P.g.jump ? 1.6 : P.g.jump)), coyote = 0, jbuf = 0, grounded = !1, play("jump")), vy0 = vel.y, vel.y = Math.max(-40, vel.y + G * dt), ridden && feet.add(ridden.delta);
     const n = Math.max(1, Math.ceil(dt * 90));
     const vyA = (vy0 + vel.y) / 2;
     stepG = grounded, ridden = null, grounded = !1;
@@ -14262,14 +14323,16 @@ function pxGameMain(CFG, SJ) {
       d = Math.atan2(Math.sin(d), Math.cos(d)), P.o.rotation.y += d * Math.min(1, 12 * dt)
     }
     P.o.updateMatrixWorld(!0);
-    for (const e of L.collect) e.alive && hit(pbox, e.box) && (e.alive = !1, e.o.visible = !1, score += null == e.g.points ? 10 : e.g.points, got++, snd(880, .08, "square", .08), setTimeout(() => snd(1320, .12, "square", .08), 70));
+    for (const e of L.collect) e.alive && hit(pbox, e.box) && (e.alive = !1, e.o.visible = !1, score += null == e.g.points ? 10 : e.g.points, got++, play("coin"));
     for (const e of L.hazard) hit(pbox, e.box) && hurt(null == e.g.damage ? 1 : e.g.damage, e.o.position);
     for (const e of L.enemy) {
       if (!e.alive || !hit(pbox, e.box)) continue;
-      vel.y < -1 && feet.y > e.box.max.y - .35 ? (e.alive = !1, e.o.visible = !1, vel.y = 7, score += 50, snd(220, .1, "square", .1, 110)) : hurt(null == e.g.damage ? 1 : e.g.damage, e.o.position)
+      vel.y < -1 && feet.y > e.box.max.y - .35 ? (e.alive = !1, e.o.visible = !1, vel.y = 7, score += 50, play("stomp")) : hurt(null == e.g.damage ? 1 : e.g.damage, e.o.position)
     }
+    for (const e of L.checkpoint) e.alive && hit(pbox, e.box) && (e.alive = !1, feet0.set(e.o.position.x, e.box.min.y + .05, e.o.position.z), play("checkpoint"), say("Checkpoint"));
+    for (const e of L.bounce) vel.y <= 0 && hit(pbox, e.box) && (vel.y = null == e.g.power ? 14 : e.g.power, grounded = !1, play("bounce"));
     for (const e of L.goal) hit(pbox, e.box) && tryWin();
-    feet.y < (null == CFG.fall ? -12 : CFG.fall) && !over && (health--, health <= 0 ? end(!1, "Game over", "You fell. Score " + score) : (snd(150, .4, "sawtooth", .12, 50), say("You fell!"), respawn()))
+    feet.y < (null == CFG.fall ? -12 : CFG.fall) && !over && (health--, health <= 0 ? end(!1, "Game over", "You fell. Score " + score) : (play("fall"), say("You fell!"), respawn()))
   }
 
   function camUpdate(dt) {
@@ -14288,33 +14351,98 @@ function pxGameMain(CFG, SJ) {
 
   function hudUpdate() {
     const tt = CFG.time > 0 ? "   ⏱ " + Math.floor(Math.max(0, tleft) / 60) + ":" + String(Math.floor(Math.max(0, tleft) % 60)).padStart(2, "0") : "";
-    hud.textContent = (CFG.title || "") + "\n★ " + score + "   " + "♥".repeat(Math.max(0, health)) + (L.collect.length ? "   ● " + got + "/" + L.collect.length : "") + tt
+    hud.textContent = (CFG.title || "") + (NL > 1 ? "  ·  Level " + lvl + "/" + NL : "") + "\n★ " + score + "   " + "♥".repeat(Math.max(0, health)) + (L.collect.length ? "   ● " + got + "/" + L.collect.length : "") + tt
   }
   const touch = !1 !== CFG.touch && (window.matchMedia && matchMedia("(pointer:coarse)").matches || "ontouchstart" in window);
   hint.textContent = touch ? "" : "side" === cm ? "A / D or ← → move · Space jumps · Esc pauses" : "first" === cm ? "WASD / arrows move · mouse looks (click to capture) · Space jumps" : "WASD / arrows move · drag to look · Space jumps · Esc pauses";
-  const KM = {
-    KeyA: "left",
-    ArrowLeft: "left",
-    KeyD: "right",
-    ArrowRight: "right",
-    KeyW: "up",
-    ArrowUp: "up",
-    KeyS: "down",
-    ArrowDown: "down"
-  };
-  addEventListener("keydown", e => {
-    if (KM[e.code]) keys[KM[e.code]] = 1, e.preventDefault();
-    else if ("Space" === e.code) e.preventDefault(), e.repeat || (jbuf = .12);
-    else if ("Escape" === e.code) !over && (paused = !paused, paused ? (card.style.display = "flex", card.innerHTML = '<div style="padding:24px;font-size:28px">Paused<div style="font-size:15px;opacity:.8;margin-top:8px">Esc to resume</div></div>') : card.style.display = "none");
-    else if ("KeyR" === e.code && over) restart()
+  const mb = el("position:fixed;right:52px;top:10px;font-size:22px;cursor:pointer;z-index:6", "🔊"),
+    gear = el("position:fixed;right:14px;top:10px;font-size:22px;cursor:pointer;z-index:6", "⚙️");
+  mb.onclick = () => { PREF.mute = !PREF.mute, save() };
+  setInterval(() => {
+    mb.textContent = PREF.mute ? "🔇" : "🔊";
+    if (!AC_) return;
+    const quiet = PREF.mute || paused || over;
+    mg.gain.value = quiet ? 0 : PREF.music, sg.gain.value = PREF.mute ? 0 : PREF.sfx;
+    if (!1 === CFG.music) return;
+    if ((CFG.audio || {}).music) {
+      BUF.music && !track && (track = AC_.createBufferSource(), track.buffer = BUF.music, track.loop = !0, track.connect(mg), track.start());
+      return
+    }
+    if (quiet) return;
+    const i = beat++ % 32, root = BASS[i >> 3];
+    LEAD[i] && tone(mg, hz(LEAD[i]), .2, "square", .035), [0, 3, 4, 6].includes(i % 8) && tone(mg, hz(root + (6 === i % 8 ? 12 : 0)), .14, "triangle", .14), i % 4 || tone(mg, 140, .09, "sine", .18, 45), i % 2 && tone(mg, 6e3, .02, "square", .012)
+  }, 150);
+
+  function applyGfx() {
+    R.setPixelRatio(PREF.res), sun && (sun.castShadow = PREF.shadows), size_()
+  }
+
+  function menu() {
+    card.style.display = "flex", card.innerHTML = "";
+    const box = doc.createElement("div");
+    box.style.cssText = "background:#1b1f2a;border-radius:12px;padding:18px 22px;width:min(340px,86vw);max-height:80vh;overflow:auto;text-align:left;font-size:14px";
+    const row = (label, node) => {
+        const l = doc.createElement("label");
+        l.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:10px;margin:7px 0", l.append(label, node), box.append(l)
+      },
+      title = text => {
+        const h = doc.createElement("b");
+        h.textContent = text, h.style.cssText = "display:block;margin:12px 0 4px", box.append(h)
+      },
+      input = (k, type, min, max) => {
+        const i = doc.createElement("input");
+        i.type = type, "range" === type ? (i.min = min, i.max = max, i.step = .05, i.value = PREF[k]) : i.checked = PREF[k], i.oninput = () => {
+          PREF[k] = "range" === type ? +i.value : i.checked, save(), ("res" === k || "shadows" === k) && applyGfx()
+        };
+        return i
+      },
+      button = (text, fn) => {
+        const b = doc.createElement("button");
+        b.textContent = text, b.style.cssText = "font:600 14px system-ui;padding:6px 14px;border:0;border-radius:8px;background:#4f8cff;color:#fff;cursor:pointer", b.onclick = fn;
+        return b
+      };
+    title("Sound"), row("Music volume", input("music", "range", 0, 1)), row("Effects volume", input("sfx", "range", 0, 1));
+    title("Graphics"), row("Resolution", input("res", "range", .5, 2)), row("Shadows", input("shadows", "checkbox")), row("Screen effects", input("fx", "checkbox"));
+    title("Controls"), row("Look sensitivity", input("sens", "range", .2, 3)), row("Invert look up/down", input("invert", "checkbox"));
+    for (const [k, label] of [["up", "Forward"], ["down", "Back"], ["left", "Left"], ["right", "Right"], ["jump", "Jump"], ["fire", "Fire"]]) {
+      const b = button(PREF.keys[k].replace("Key", ""), () => {
+        b.textContent = "Press a key", b.onkeydown = e => {
+          e.preventDefault(), e.stopPropagation();
+          if (!/^(Escape|KeyR|KeyM)$/.test(e.code)) {
+            for (const j in PREF.keys) PREF.keys[j] === e.code && (PREF.keys[j] = PREF.keys[k]);
+            PREF.keys[k] = e.code, save()
+          }
+          menu()
+        }, b.focus()
+      });
+      row(label, b)
+    }
+    box.append(button("Resume", pause)), card.append(box)
+  }
+
+  function pause() {
+    if (over) return;
+    paused = !paused;
+    for (const k in keys) keys[k] = 0;
+    paused ? (doc.exitPointerLock && doc.exitPointerLock(), menu()) : (card.style.display = "none", cv.focus())
+  }
+  gear.onclick = () => { wake(), pause() };
+  const dirOf = c => ({ ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" })[c] || ["left", "right", "up", "down"].find(k => PREF.keys[k] === c);
+  addEventListener("pointerdown", wake), addEventListener("keydown", e => {
+    wake();
+    if ("Escape" === e.code) return void pause();
+    if (paused) return;
+    const d = dirOf(e.code);
+    d ? (keys[d] = 1, e.preventDefault()) : e.code === PREF.keys.jump ? (e.preventDefault(), e.repeat || (jbuf = .12)) : "KeyM" === e.code ? (PREF.mute = !PREF.mute, save()) : "KeyR" === e.code && over && restart()
   }), addEventListener("keyup", e => {
-    KM[e.code] && (keys[KM[e.code]] = 0)
+    const d = dirOf(e.code);
+    d && (keys[d] = 0)
   }), addEventListener("blur", () => {
     for (const k in keys) keys[k] = 0
   });
   let lp = null;
   const lookBy = (dx, dy) => {
-    "side" !== cm && "top" !== cm && (yaw -= .005 * dx, pit = Math.max("first" === cm ? -.9 : -.15, Math.min("first" === cm ? 1.9 : 1.2, pit + .005 * dy)))
+    "side" !== cm && "top" !== cm && (yaw -= .005 * PREF.sens * dx, pit = Math.max("first" === cm ? -.9 : -.15, Math.min("first" === cm ? 1.9 : 1.2, pit + .005 * PREF.sens * (PREF.invert ? -dy : dy))))
   };
   cv.addEventListener("pointerdown", e => {
     "mouse" === e.pointerType ? ("first" === cm && cv.requestPointerLock && cv.requestPointerLock(), lp = {
@@ -14361,19 +14489,19 @@ function pxGameMain(CFG, SJ) {
   function size_() {
     R.setSize(innerWidth, innerHeight, !1), cam.aspect = innerWidth / innerHeight, cam.updateProjectionMatrix()
   }
-  addEventListener("resize", size_), size_(), setP(), P.o.visible = "first" !== cm, camUpdate(1);
+  addEventListener("resize", size_), size_(), applyGfx(), loadLevel(1), P.o.visible = "first" !== cm, camUpdate(1);
   let last = performance.now(),
     hudT = 0;
 
   function loop(now) {
     requestAnimationFrame(loop);
     const dt = Math.max(0, Math.min(.05, (now - last) / 1e3));
-    last = now, !over && !paused && step(dt), camUpdate(dt), hudT -= dt, hudT <= 0 && (hudUpdate(), hudT = .1), fxDraw()
+    last = now, !over && !paused && step(dt), camUpdate(dt), hudT -= dt, hudT <= 0 && (hudUpdate(), hudT = .1), PREF.fx ? fxDraw() : R.render(scene, cam)
   }
 
   /* effects + FPS gun */
   let fxDraw = () => R.render(scene, cam);
-  if (CFG.lightmap) L_bake();
+  if (CFG.lightmap && NL < 2) L_bake();
   function L_bake() {
     scene.updateMatrixWorld(!0);
     const bs_ = [];
@@ -14391,7 +14519,7 @@ function pxGameMain(CFG, SJ) {
   }
   if (CFG.ssao || CFG.ssr || CFG.ssgi || CFG.bloom || CFG.vignette) {
     const sz = new T.Vector2, rt = new T.WebGLRenderTarget(2, 2), qs = new T.Scene, qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    rt.depthTexture = new T.DepthTexture, rt.texture.encoding = R.outputEncoding;
+    rt.depthTexture = new T.DepthTexture, rt.depthTexture.type = T.UnsignedIntType, cam.near = .15, cam.updateProjectionMatrix(), rt.texture.encoding = R.outputEncoding;
     const on = k => CFG[k] ? "1." : "0.";
     const mat = new T.ShaderMaterial({
       uniforms: { c: { value: rt.texture }, d: { value: rt.depthTexture }, P: { value: new T.Matrix4 }, I: { value: new T.Matrix4 }, up: { value: new V3 }, px: { value: new T.Vector2 } },
@@ -14401,16 +14529,16 @@ vec3 pos(vec2 u){vec4 p=I*vec4(vec3(u,texture2D(d,u).x)*2.-1.,1.);return p.xyz/p
 vec2 prj(vec3 p){vec4 q=P*vec4(p,1.);return q.xy/q.w*.5+.5;}
 void main(){vec3 col=texture2D(c,v).rgb;
 if(texture2D(d,v).x<.99999){vec3 p=pos(v),n=normalize(cross(dFdx(p),dFdy(p)));
-float a=fract(sin(dot(v,vec2(12.99,78.23)))*43758.5)*6.28,ao=0.;vec3 gi=vec3(0.);
-for(int i=0;i<16;i++){float r=(float(i)+.5)/16.;a+=2.4;vec2 u=v+vec2(cos(a),sin(a))*r*px*60.;
-vec3 q=pos(u)-p;float l=length(q),k=max(dot(n,q/(l+.001))-.1,0.)/(1.+l*l);ao+=k;gi+=texture2D(c,u).rgb*k;}
-col*=1.-${on("ssao")}*clamp(ao*.2,0.,.6);col+=${on("ssgi")}*col*gi*.3;
+float a=0.,ao=0.;vec3 gi=vec3(0.);
+for(int i=0;i<64;i++){float r=sqrt((float(i)+.5)/64.);a+=2.4;vec2 u=v+vec2(cos(a),sin(a))*r*px*24.;
+vec3 q=pos(u)-p;float l=length(q),k=max(dot(n,q/(l+.001))-.15,0.)/(1.+l*l)*step(l,2.);ao+=k;gi+=texture2D(c,u).rgb*k;}
+col*=1.-${on("ssao")}*clamp(ao*.05,0.,.5);col+=${on("ssgi")}*col*gi*.075;
 if(${on("ssr")}>0.&&dot(n,up)>.9){vec3 dir=reflect(normalize(p),n),q=p;
 for(int i=0;i<40;i++){q+=dir*(.15+float(i)*.02);vec2 u=prj(q);if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)break;
 float z=pos(u).z;if(z>q.z+.05&&z-q.z<1.){col=mix(col,texture2D(c,u).rgb,.3);break;}}}}
-vec3 b=vec3(0.);for(int i=0;i<24;i++){float r=sqrt((float(i)+.5)/24.),a=float(i)*2.4;
-b+=max(texture2D(c,v+vec2(cos(a),sin(a))*r*px*24.).rgb-.75,0.);}
-col+=${on("bloom")}*b*.12;col*=1.-${on("vignette")}*dot(v-.5,v-.5)*.9;gl_FragColor=vec4(col,1.);}`,
+vec3 b=vec3(0.);for(int i=0;i<64;i++){float r=sqrt((float(i)+.5)/64.),a=float(i)*2.4;
+b+=max(texture2D(c,v+vec2(cos(a),sin(a))*r*px*10.).rgb-.85,0.);}
+col+=${on("bloom")}*b*.045;col*=1.-${on("vignette")}*dot(v-.5,v-.5)*.9;gl_FragColor=vec4(col,1.);}`,
       extensions: { derivatives: !0 }
     });
     qs.add(new T.Mesh(new T.PlaneGeometry(2, 2), mat));
@@ -14433,14 +14561,14 @@ col+=${on("bloom")}*b*.12;col*=1.-${on("vignette")}*dot(v-.5,v-.5)*.9;gl_FragCol
     let next = 0;
     shoot = () => {
       if (over || paused || performance.now() < next) return;
-      next = performance.now() + 250, flash.visible = !0, setTimeout(() => flash.visible = !1, 60), snd(160, .07, "sawtooth", .1);
+      next = performance.now() + 250, flash.visible = !0, setTimeout(() => flash.visible = !1, 60), play("shoot");
       cam.updateMatrixWorld(!0), ray.setFromCamera({ x: 0, y: 0 }, cam);
       const hits = ray.intersectObjects(scene.children.filter(o => o.visible && o.userData.game && /^(enemy|solid|platform)$/.test(o.userData.game.role)), !0);
       if (!hits.length) return;
       const e = L.enemy.find(e => { let o = hits[0].object; for (; o; o = o.parent) if (o === e.o) return !0 });
       e && (e.alive = !1, e.o.visible = !1, score += 50)
     };
-    cv.addEventListener("mousedown", () => doc.pointerLockElement && shoot()), addEventListener("keydown", e => "KeyF" === e.code && shoot());
+    cv.addEventListener("mousedown", () => doc.pointerLockElement && shoot()), addEventListener("keydown", e => e.code === PREF.keys.fire && shoot());
     if (CFG.touch && matchMedia("(pointer:coarse)").matches) {
       const b = doc.createElement("button");
       b.textContent = "FIRE", b.style.cssText = "position:fixed;right:24px;bottom:150px;width:80px;height:80px;border-radius:50%;border:0;background:#e53935cc;color:#fff;font:700 18px system-ui;touch-action:none", b.addEventListener("pointerdown", e => { e.preventDefault(), shoot() }), doc.body.append(b)
@@ -14504,7 +14632,8 @@ const GCFG_DEF = {
   ssr: !1,
   ssgi: !1,
   vignette: !1,
-  gun: !0
+  gun: !0,
+  audio: {}
 };
 const GCFG = {
   ...GCFG_DEF
@@ -14517,9 +14646,14 @@ const G3ROLES = {
   enemy: "Enemy",
   hazard: "Hazard (hurts)",
   goal: "Goal",
-  platform: "Moving platform"
+  platform: "Moving platform",
+  checkpoint: "Checkpoint",
+  bounce: "Jump pad"
 };
 const G3DEF = {
+  bounce: {
+    power: 14
+  },
   player: {
     speed: 5,
     jump: 1.6
@@ -14544,6 +14678,12 @@ const G3DEF = {
   }
 };
 const G3PARAMS = {
+  solid: [],
+  goal: [],
+  checkpoint: [],
+  bounce: [
+    ["power", "Power", 6, 30, 1]
+  ],
   player: [
     ["speed", "Speed", 1, 15, .5],
     ["jump", "Jump height", .4, 4, .1]
@@ -14578,6 +14718,8 @@ function g3Esc(x) {
   })[c])
 }
 
+let g3Shown = 0;
+
 function g3Panel(o) {
   let p = document.getElementById("m3game");
   if (!p) {
@@ -14591,22 +14733,27 @@ function g3Panel(o) {
     },
     role = g.role || "none";
   let h = `<b style="font-size:11px;color:#fff">Game</b><label class="s" style="grid-template-columns:76px 1fr"><span>Role</span><select data-g="role">${Object.entries(G3ROLES).map(([k,v])=>`<option value="${k}"${k===role?" selected":""}>${v}</option>`).join("")}</select></label>`;
-  (G3PARAMS[role] || []).forEach(([k, lab, a, b, st]) => {
-    const v = null == g[k] ? G3DEF[role][k] : g[k];
+  ("none" === role ? [] : [["level", "Level (0=all)", 0, 10, 1], ...G3PARAMS[role] || []]).forEach(([k, lab, a, b, st]) => {
+    const v = null == g[k] ? (G3DEF[role] || {})[k] || 0 : g[k];
     h += Array.isArray(a) ? `<label class="s" style="grid-template-columns:76px 1fr"><span>${lab}</span><select data-g="${k}">${a.map((x,i)=>i%2?"":`<option value="${x}"${x===v?" selected":""}>${a[i+1]}</option>`).join("")}</select></label>` : `<label class="s" style="grid-template-columns:76px 1fr 40px"><span>${lab}</span><input type="range" data-g="${k}" min="${a}" max="${b}" step="${st}" value="${v}"><o>${v}</o></label>`
-  }), "none" === role && (h += '<div style="color:var(--mut);font-size:11px">Set a role to make this object part of your game. Use <b>Game > Play test</b> to try it.</div>'), p.innerHTML = h, p.style.display = ""
+  }), "none" === role && (h += '<div style="color:var(--mut);font-size:11px">Set a role to make this object part of your game. Use <b>Game > Play test</b> to try it.</div>'), p.innerHTML = h + `<label class="s" style="grid-template-columns:76px 1fr"><span>Show level</span><select id="g3view">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}"${n===g3Shown?" selected":""}>${n||"All"}</option>`).join("")}</select></label>`, p.style.display = ""
 }
 
 function g3Input(ev) {
   const t = ev.target,
     k = t.dataset && t.dataset.g;
+  if ("g3view" === t.id) return g3Shown = +t.value, void objs.forEach(o => {
+    const g = o.userData.game;
+    g && (o.visible = !g3Shown || !g.level || g.level === g3Shown)
+  });
   if (!k || !so) return;
   const u = so.userData;
   if ("role" === k) {
     const r = t.value;
     u.game = "none" === r ? void 0 : {
       role: r,
-      ...G3DEF[r] || {}
+      ...G3DEF[r] || {},
+      level: u.game && u.game.level || 0
     }, olist(), g3Panel(so);
     return
   }
@@ -14755,12 +14902,33 @@ function g3Settings() {
 function g3Kit(d) {
   let k = d.querySelector("#g3kit");
   k || (k = document.createElement("div"), k.id = "g3kit", d.append(k));
-  k.innerHTML = "<b>Add FPS asset</b><br>";
+  setTimeout(() => g3Audio(k));
+  k.innerHTML = [["sound", "Sound effects"], ["music", "Music"]].map(([c, n]) => `<label><input type="checkbox" data-c="${c}"${GCFG[c] !== !1 ? " checked" : ""}> ${n}</label> `).join("") + "<br><b>Add FPS asset</b><br>";
   const solid = { role: "solid" };
   [["Crate", "cube", [1, 1, 1], "#b0885a", solid], ["Barrel", "cylinder", [.6, 1, .6], "#b5452f", solid], ["Cover wall", "cube", [3, 1.6, .5], "#8d7b62", solid], ["Watchtower", "cylinder", [1.5, 4, 1.5], "#666b73", solid], ["Enemy", "sphere", [.7, .7, .7], "#e53935", { role: "enemy", ai: "chase", speed: 2.5, range: 9, damage: 1 }], ["Pickup", "sphere", [.35, .35, .35], "#00e5ff", { role: "collect", points: 10 }]].forEach(([n, t, sc, col, g]) => {
     const b = document.createElement("button");
     b.type = "button", b.textContent = n, b.onclick = () => { g3mk(t, [0, 1, 0], sc, col, { ...g }, n), toast(n + " added at the centre of the scene.") }, k.append(b)
   })
+}
+
+function g3Audio(box) {
+  const d = document.createElement("div");
+  d.innerHTML = "<b>Your own audio (optional, up to 8 MB each)</b>";
+  for (const k of ["music", "jump", "coin", "hurt", "stomp", "fall", "shoot", "checkpoint", "bounce", "level", "win", "lose"]) {
+    const row = document.createElement("div"), i = document.createElement("input"), x = document.createElement("button"), n = document.createElement("span");
+    const show = () => { const has = !!(GCFG.audio || {})[k]; n.textContent = k + (has ? " (custom)" : ""), x.hidden = !has };
+    row.style.cssText = "display:flex;gap:6px;align-items:center;margin:3px 0", n.style.width = "130px", i.type = "file", i.accept = "audio/*", x.type = "button", x.textContent = "Remove";
+    i.onchange = () => {
+      const f = i.files[0];
+      if (!f) return;
+      if (f.size > 8388608) return toast("That file is over 8 MB.");
+      const rd = new FileReader;
+      rd.onload = () => { GCFG.audio = { ...GCFG.audio, [k]: rd.result }, show() }, rd.readAsDataURL(f)
+    };
+    x.onclick = () => { const a = { ...GCFG.audio }; delete a[k], GCFG.audio = a, i.value = "", show() };
+    show(), row.append(n, i, x), d.append(row)
+  }
+  box.append(d)
 }
 
 function g3mk(type, pos, sc, color, game, name) {
