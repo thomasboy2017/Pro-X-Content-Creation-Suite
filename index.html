@@ -14057,7 +14057,9 @@ function pxGameMain(CFG, SJ) {
     hazard: [],
     goal: [],
     checkpoint: [],
-    bounce: []
+    bounce: [],
+    npc: [],
+    physics: []
   };
   let P = null;
   const ALL = [], starts = {};
@@ -14146,6 +14148,7 @@ function pxGameMain(CFG, SJ) {
       if (!AC_) {
         AC_ = new(window.AudioContext || window.webkitAudioContext), mg = AC_.createGain(), sg = AC_.createGain(), mg.connect(AC_.destination), sg.connect(AC_.destination);
         Object.entries(CFG.audio || {}).forEach(([k, url]) => {
+          if ("hdri" === k) return;
           const raw = atob(url.slice(url.indexOf(",") + 1));
           AC_.decodeAudioData(Uint8Array.from(raw, c => c.charCodeAt(0)).buffer, b => BUF[k] = b, () => {})
         })
@@ -14192,12 +14195,99 @@ function pxGameMain(CFG, SJ) {
     },
     hit = (a, b) => a.min.x < b.max.x && a.max.x > b.min.x && a.min.y < b.max.y && a.max.y > b.min.y && a.min.z < b.max.z && a.max.z > b.min.z;
   let block = [];
+  function figure(e) {
+    const look = null == e.g.look ? 1 : e.g.look, o = e.o;
+    if (!look || !o.isMesh) return;
+    o.geometry.computeBoundingBox();
+    const bb = o.geometry.boundingBox, f = new T.Group, bot = 2 === look,
+      mat = c => new T.MeshStandardMaterial({ color: c, metalness: bot ? .7 : 0, roughness: bot ? .35 : .8 }),
+      body = mat(o.material.color || 8947848), skin = mat(bot ? 12106944 : 15251342), dark = mat(2764088),
+      part = (w, h, d, x, y, z, m, to) => {
+        const p = new T.Mesh(new T.BoxGeometry(w, h, d), m);
+        return p.position.set(x, y, z), p.castShadow = !0, (to || f).add(p), p
+      },
+      limb = (x, y, w, len, m) => {
+        const g = new T.Group;
+        return g.position.set(x, y, 0), part(w, len, w, 0, -len / 2, 0, m, g), f.add(g), g
+      };
+    part(.55, .34, .35, 0, .06, 0, body), part(bot ? .42 : .34, .2, .36, 0, .36, 0, skin);
+    for (const x of [-.09, .09]) part(.06, .035, .02, x, .38, .19, bot ? new T.MeshBasicMaterial({ color: 16726832 }) : dark);
+    bot && part(.04, .08, .04, 0, .5, 0, dark);
+    e.limbs = [limb(-.16, -.11, .2, .39, dark), limb(.16, -.11, .2, .39, dark), limb(.37, .21, .15, .36, body), limb(-.37, .21, .15, .36, body)];
+    bb.getSize(f.scale), bb.getCenter(f.position), o.material = new T.MeshBasicMaterial({ visible: !1 }), o.castShadow = !1, o.add(f)
+  }
+  ALL.forEach(e => "npc" === e.g.role && figure(e));
+
+  /* moves a body one axis at a time, stopping or bouncing off solids and other bodies */
+  function moveBody(e, axis, d, others) {
+    if (!d) return;
+    const b = e.box;
+    b.min[axis] += d, b.max[axis] += d, e.o.position[axis] += d;
+    for (const s of others) {
+      if (s === e || !s.alive && "physics" === s.g.role || !hit(b, s.box)) continue;
+      const fix = d > 0 ? s.box.min[axis] - b.max[axis] - .001 : s.box.max[axis] - b.min[axis] + .001;
+      b.min[axis] += fix, b.max[axis] += fix, e.o.position[axis] += fix;
+      const bn = "physics" === e.g.role ? null == e.g.bounce ? .2 : e.g.bounce : 0;
+      "y" === axis && d < 0 && (e.ground = !0), e.v[axis] = Math.abs(e.v[axis]) > 2 ? -e.v[axis] * bn : 0, e.blocked = "y" !== axis || e.blocked
+    }
+  }
+
+  function simulate(dt) {
+    const solids = block.concat(L.physics), n = Math.max(1, Math.ceil(dt * 90)), h = dt / n;
+    for (const e of L.physics.concat(L.npc)) {
+      if (!e.alive) continue;
+      const g = e.g, o = e.o, isNpc = "npc" === g.role;
+      if (isNpc) {
+        const dx = feet.x - o.position.x, dz = feet.z - o.position.z, dist = Math.hypot(dx, dz), mode = g.behavior || 0,
+          sp = null == g.speed ? 2 : g.speed, rg = null == g.range ? 6 : g.range;
+        let mx = 0, mz = 0;
+        if (mode >= 2 && dist < rg && dist > (3 === mode ? .1 : 1.6)) mx = dx / dist, mz = dz / dist;
+        else if (1 === mode) {
+          (null == e.turn || t > e.turn || e.blocked) && (e.turn = t + 1.5 + 2 * Math.random(), e.dir = Math.random() * Math.PI * 2);
+          const hx = e.start.x - o.position.x, hz = e.start.z - o.position.z;
+          Math.hypot(hx, hz) > rg && (e.dir = Math.atan2(hx, hz)), mx = .6 * Math.sin(e.dir), mz = .6 * Math.cos(e.dir)
+        }
+        e.v.x = mx * sp, e.v.z = mz * sp, mx || mz ? o.rotation.y = Math.atan2(mx, mz) : dist < rg && (o.rotation.y = Math.atan2(dx, dz));
+        const sw = mx || mz ? .7 * Math.sin(9 * t) : 0;
+        e.limbs && e.limbs.forEach((l, i) => l.rotation.x = i % 2 ? -sw : sw);
+        g.say && dist < 2.5 ? e.said || (e.said = !0, say((o.userData.name || "NPC") + ": " + g.say), noteT = 4) : dist > 4 && (e.said = !1)
+      }
+      e.blocked = !1, o.updateMatrixWorld(!0), e.box.setFromObject(o);
+      for (let i = 0; i < n; i++) {
+        e.v.y = Math.max(-40, e.v.y + G * h), e.ground = !1;
+        for (const a of ["x", "y", "z"]) moveBody(e, a, e.v[a] * h, isNpc ? block : solids)
+      }
+      if (!isNpc) {
+        e.ground && (e.v.x *= 1 - 1.5 * h * n, e.v.z *= 1 - 1.5 * h * n);
+        "SphereGeometry" === (o.geometry || {}).type && (o.rotation.x += e.v.z * dt * 2, o.rotation.z -= e.v.x * dt * 2)
+      }
+      o.position.y < (null == CFG.fall ? -20 : CFG.fall) && (o.position.copy(e.start), e.v.set(0, 0, 0)), o.updateMatrixWorld(!0), e.box.setFromObject(o)
+    }
+    setP();
+    for (const e of L.physics) {
+      if (!hit(pbox, e.box)) continue;
+      if (vel.y <= 0 && feet.y > e.box.max.y - .35) {
+        feet.y = e.box.max.y, vel.y = 0, grounded = !0, setP();
+        continue
+      }
+      const ox = Math.min(pbox.max.x - e.box.min.x, e.box.max.x - pbox.min.x), oz = Math.min(pbox.max.z - e.box.min.z, e.box.max.z - pbox.min.z),
+        a = ox < oz ? "x" : "z", dir = e.box.min[a] + e.box.max[a] > 2 * feet[a] ? 1 : -1, over = Math.min(ox, oz), w = 1 / (1 + (e.g.mass || 1));
+      e.v[a] = dir * Math.max(dir * e.v[a], Math.abs(vel[a]) * w * 1.5), moveBody(e, a, dir * over * w, solids);
+      const left = dir > 0 ? pbox.max[a] - e.box.min[a] : e.box.max[a] - pbox.min[a];
+      left > 0 && (feet[a] -= dir * left, setP()), e.o.updateMatrixWorld(!0)
+    }
+    for (const e of L.npc) {
+      if (!e.alive || 3 !== e.g.behavior || !hit(pbox, e.box)) continue;
+      vel.y < -1 && feet.y > e.box.max.y - .35 ? (e.alive = !1, e.o.visible = !1, vel.y = 7, score += 50, play("stomp")) : hurt(e.g.damage || 1, e.o.position)
+    }
+  }
+
   function loadLevel(n) {
     lvl = n;
     for (const k in L) L[k].length = 0;
     ALL.forEach(e => {
       const on = !e.g.level || e.g.level === n;
-      e.alive = on, e.o.visible = on, e.o.position.copy(e.start), e.o.rotation.y = e.rot, e.o.updateMatrixWorld(!0), e.box.setFromObject(e.o), on && L[e.g.role].push(e)
+      e.alive = on, e.o.visible = on, e.v = e.v || new V3, e.v.set(0, 0, 0), e.q ? e.o.quaternion.copy(e.q) : e.q = e.o.quaternion.clone(), e.said = !1, e.o.position.copy(e.start), e.o.rotation.y = e.rot, e.o.updateMatrixWorld(!0), e.box.setFromObject(e.o), on && L[e.g.role].push(e)
     });
     block = L.solid.concat(L.platform);
     const s = starts[n] || starts[0];
@@ -14317,7 +14407,7 @@ function pxGameMain(CFG, SJ) {
       const c = moveAxis("y", vyA * h);
       c && (vel.y < 0 && (grounded = !0), vel.y = 0)
     }
-    if (setP(), P.o.position.set(feet.x + off.x, feet.y + off.y, feet.z + off.z), m > .1) {
+    if (simulate(dt), setP(), P.o.position.set(feet.x + off.x, feet.y + off.y, feet.z + off.z), m > .1) {
       const f = Math.atan2(dx, dz);
       let d = f - P.o.rotation.y;
       d = Math.atan2(Math.sin(d), Math.cos(d)), P.o.rotation.y += d * Math.min(1, 12 * dt)
@@ -14351,7 +14441,7 @@ function pxGameMain(CFG, SJ) {
 
   function hudUpdate() {
     const tt = CFG.time > 0 ? "   ⏱ " + Math.floor(Math.max(0, tleft) / 60) + ":" + String(Math.floor(Math.max(0, tleft) % 60)).padStart(2, "0") : "";
-    hud.textContent = (CFG.title || "") + (NL > 1 ? "  ·  Level " + lvl + "/" + NL : "") + "\n★ " + score + "   " + "♥".repeat(Math.max(0, health)) + (L.collect.length ? "   ● " + got + "/" + L.collect.length : "") + tt
+    ui && (ui.innerHTML = CFG.ui.replace(/\{score\}/g, score).replace(/\{health\}/g, health).replace(/\{level\}/g, lvl)), hud.textContent = (CFG.title || "") + (NL > 1 ? "  ·  Level " + lvl + "/" + NL : "") + "\n★ " + score + "   " + "♥".repeat(Math.max(0, health)) + (L.collect.length ? "   ● " + got + "/" + L.collect.length : "") + tt
   }
   const touch = !1 !== CFG.touch && (window.matchMedia && matchMedia("(pointer:coarse)").matches || "ontouchstart" in window);
   hint.textContent = touch ? "" : "side" === cm ? "A / D or ← → move · Space jumps · Esc pauses" : "first" === cm ? "WASD / arrows move · mouse looks (click to capture) · Space jumps" : "WASD / arrows move · drag to look · Space jumps · Esc pauses";
@@ -14373,6 +14463,8 @@ function pxGameMain(CFG, SJ) {
     LEAD[i] && tone(mg, hz(LEAD[i]), .2, "square", .035), [0, 3, 4, 6].includes(i % 8) && tone(mg, hz(root + (6 === i % 8 ? 12 : 0)), .14, "triangle", .14), i % 4 || tone(mg, 140, .09, "sine", .18, 45), i % 2 && tone(mg, 6e3, .02, "square", .012)
   }, 150);
 
+  let ui = null;
+  CFG.ui && (ui = el("position:fixed;inset:0;z-index:2;color:#fff;font:600 16px system-ui;pointer-events:none", ""));
   function applyGfx() {
     R.setPixelRatio(PREF.res), sun && (sun.castShadow = PREF.shadows), size_()
   }
@@ -14496,11 +14588,65 @@ function pxGameMain(CFG, SJ) {
   function loop(now) {
     requestAnimationFrame(loop);
     const dt = Math.max(0, Math.min(.05, (now - last) / 1e3));
-    last = now, !over && !paused && step(dt), camUpdate(dt), hudT -= dt, hudT <= 0 && (hudUpdate(), hudT = .1), PREF.fx ? fxDraw() : R.render(scene, cam)
+    last = now, !over && !paused && step(dt), camUpdate(dt), hudT -= dt, hudT <= 0 && (hudUpdate(), hudT = .1), clock.value = now / 1e3, PREF.fx ? fxDraw() : R.render(scene, cam)
   }
 
   /* effects + FPS gun */
   let fxDraw = () => R.render(scene, cam);
+  const clock = { value: 0 }, compiles = body => {
+    const gl = R.getContext(), h = gl.createShader(gl.FRAGMENT_SHADER);
+    gl.shaderSource(h, "precision mediump float;" + body + "void main(){}"), gl.compileShader(h);
+    const ok = gl.getShaderParameter(h, gl.COMPILE_STATUS);
+    return ok || (console.warn(gl.getShaderInfoLog(h)), setTimeout(() => say("Shader error: see the browser console"), 500)), ok
+  };
+  if (CFG.oshader && compiles(CFG.oshader + "void t(){surface(vec2(0.),vec3(0.),0.);}")) {
+    const m = new T.ShaderMaterial({
+      uniforms: { time: clock },
+      vertexShader: "varying vec2 vU;varying vec3 vN;void main(){vU=uv;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+      fragmentShader: "uniform float time;varying vec2 vU;varying vec3 vN;\n" + CFG.oshader + "\nvoid main(){gl_FragColor=vec4(surface(vU,normalize(vN),time),1.);}"
+    });
+    scene.traverse(o => {
+      /shader/i.test(o.userData.name || o.name) && o.traverse(c => c.isMesh && (c.material = m))
+    })
+  }
+  const sky = (CFG.audio || {}).hdri;
+  if (sky) {
+    const use = tex => {
+      tex.mapping = T.EquirectangularReflectionMapping, scene.background = tex;
+      const pm = new T.PMREMGenerator(R);
+      scene.environment = pm.fromEquirectangular(tex).texture, pm.dispose()
+    };
+    const raw = atob(sky.slice(sky.indexOf(",") + 1));
+    if (raw.startsWith("#?")) {
+      const b = Uint8Array.from(raw, c => c.charCodeAt(0)), m = /\n-Y (\d+) \+X (\d+)\n/.exec(raw.slice(0, 2000));
+      if (m) {
+        const h = +m[1], w = +m[2], out = new Float32Array(w * h * 4), line = new Uint8Array(4 * w);
+        let at = m.index + m[0].length;
+        for (let y = 0; y < h; y++) {
+          at += 4;
+          for (let ch = 0; ch < 4; ch++)
+            for (let x = 0; x < w;) {
+              let n = b[at++];
+              if (n > 128) { const v = b[at++]; for (n -= 128; n--;) line[ch * w + x++] = v }
+              else { if (!n) return; for (; n--;) line[ch * w + x++] = b[at++] }
+            }
+          for (let x = 0; x < w; x++) {
+            const f = line[3 * w + x] ? Math.pow(2, line[3 * w + x] - 136) : 0, i = 4 * (y * w + x);
+            out[i] = line[x] * f, out[i + 1] = line[w + x] * f, out[i + 2] = line[2 * w + x] * f, out[i + 3] = 1
+          }
+        }
+        const t = new T.DataTexture(out, w, h, T.RGBAFormat, T.FloatType);
+        t.magFilter = t.minFilter = T.LinearFilter, t.flipY = !0, t.needsUpdate = !0, use(t)
+      }
+    } else {
+      const img = new Image;
+      img.onload = () => {
+        const t = new T.Texture(img);
+        t.encoding = T.sRGBEncoding, t.needsUpdate = !0, use(t)
+      }, img.src = sky
+    }
+  }
+  const custom = CFG.shader && compiles(CFG.shader + "void t(){effect(vec3(0.),vec2(0.),0.);}") ? CFG.shader : "";
   if (CFG.lightmap && NL < 2) L_bake();
   function L_bake() {
     scene.updateMatrixWorld(!0);
@@ -14517,14 +14663,16 @@ function pxGameMain(CFG, SJ) {
       m.rotation.x = -Math.PI / 2, m.position.set((f.min.x + f.max.x) / 2, f.max.y + .01, (f.min.z + f.max.z) / 2), scene.add(m)
     })
   }
-  if (CFG.ssao || CFG.ssr || CFG.ssgi || CFG.bloom || CFG.vignette) {
+  if (CFG.ssao || CFG.ssr || CFG.ssgi || CFG.bloom || CFG.vignette || +CFG.shafts || +CFG.fog || custom) {
     const sz = new T.Vector2, rt = new T.WebGLRenderTarget(2, 2), qs = new T.Scene, qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     rt.depthTexture = new T.DepthTexture, rt.depthTexture.type = T.UnsignedIntType, cam.near = .15, cam.updateProjectionMatrix(), rt.texture.encoding = R.outputEncoding;
     const on = k => CFG[k] ? "1." : "0.";
     const mat = new T.ShaderMaterial({
-      uniforms: { c: { value: rt.texture }, d: { value: rt.depthTexture }, P: { value: new T.Matrix4 }, I: { value: new T.Matrix4 }, up: { value: new V3 }, px: { value: new T.Vector2 } },
+      uniforms: { c: { value: rt.texture }, d: { value: rt.depthTexture }, P: { value: new T.Matrix4 }, I: { value: new T.Matrix4 }, up: { value: new V3 }, px: { value: new T.Vector2 }, time: clock, W: { value: new T.Matrix4 }, eye: { value: new V3 }, sp: { value: new T.Vector2 }, glare: { value: 0 }, sdir: { value: new V3(0, 1, 0) } },
       vertexShader: "varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}",
       fragmentShader: `uniform sampler2D c,d;uniform mat4 P,I;uniform vec3 up;uniform vec2 px;varying vec2 v;
+uniform float time,glare;uniform mat4 W;uniform vec3 eye,sdir;uniform vec2 sp;
+${custom || "vec3 effect(vec3 col,vec2 uv,float t){return col;}"}
 vec3 pos(vec2 u){vec4 p=I*vec4(vec3(u,texture2D(d,u).x)*2.-1.,1.);return p.xyz/p.w;}
 vec2 prj(vec3 p){vec4 q=P*vec4(p,1.);return q.xy/q.w*.5+.5;}
 void main(){vec3 col=texture2D(c,v).rgb;
@@ -14538,7 +14686,12 @@ for(int i=0;i<40;i++){q+=dir*(.15+float(i)*.02);vec2 u=prj(q);if(u.x<0.||u.x>1.|
 float z=pos(u).z;if(z>q.z+.05&&z-q.z<1.){col=mix(col,texture2D(c,u).rgb,.3);break;}}}}
 vec3 b=vec3(0.);for(int i=0;i<64;i++){float r=sqrt((float(i)+.5)/64.),a=float(i)*2.4;
 b+=max(texture2D(c,v+vec2(cos(a),sin(a))*r*px*10.).rgb-.85,0.);}
-col+=${on("bloom")}*b*.045;col*=1.-${on("vignette")}*dot(v-.5,v-.5)*.9;gl_FragColor=vec4(col,1.);}`,
+col+=${on("bloom")}*b*.045*${(+CFG.bloomAmt).toFixed(2)};
+if(${(+CFG.fog || 0).toFixed(3)}>0.){vec3 w=(W*vec4(pos(v),1.)).xyz,ray=w-eye;float len=min(length(ray),80.);ray=normalize(ray);float sum=0.;
+for(int i=0;i<24;i++){vec3 q=eye+ray*len*(float(i)+.5)/24.;sum+=exp(-max(q.y,0.)*.25)*len/24.;}
+float f=1.-exp(-sum*${(+CFG.fog || 0).toFixed(3)}*.08);col=mix(col,vec3(.55,.62,.72)+vec3(1.,.75,.45)*pow(max(dot(ray,sdir),0.),6.)*.6,f);}
+if(glare>0.){float s=0.;for(int i=0;i<64;i++){vec2 u=mix(v,sp,float(i)/64.);s+=step(.99999,texture2D(d,clamp(u,0.,1.)).x)*(1.-float(i)/64.);}
+col+=vec3(1.,.85,.6)*s/32.*glare*max(1.-length(v-sp),0.)*.6;}col*=1.-${on("vignette")}*dot(v-.5,v-.5)*.9;gl_FragColor=vec4(effect(col,v,time),1.);}`,
       extensions: { derivatives: !0 }
     });
     qs.add(new T.Mesh(new T.PlaneGeometry(2, 2), mat));
@@ -14546,6 +14699,10 @@ col+=${on("bloom")}*b*.045;col*=1.-${on("vignette")}*dot(v-.5,v-.5)*.9;gl_FragCo
       R.getDrawingBufferSize(sz), (rt.width !== sz.x || rt.height !== sz.y) && rt.setSize(sz.x, sz.y);
       R.setRenderTarget(rt), R.render(scene, cam), R.setRenderTarget(null);
       const u = mat.uniforms;
+      clock.value = performance.now() / 1e3, cam.updateMatrixWorld(), u.W.value.copy(cam.matrixWorld), cam.getWorldPosition(u.eye.value);
+      sun && u.sdir.value.copy(sun.position).sub(sun.target.position).normalize();
+      const q = u.sdir.value.clone().multiplyScalar(500).add(u.eye.value), front = q.clone().applyMatrix4(cam.matrixWorldInverse).z < 0;
+      q.project(cam), u.sp.value.set(.5 * q.x + .5, .5 * q.y + .5), u.glare.value = front ? +CFG.shafts || 0 : 0;
       u.P.value.copy(cam.projectionMatrix), u.I.value.copy(cam.projectionMatrixInverse), u.up.value.set(0, 1, 0).transformDirection(cam.matrixWorldInverse), u.px.value.set(1 / sz.x, 1 / sz.y);
       R.render(qs, qc)
     }
@@ -14563,10 +14720,12 @@ col+=${on("bloom")}*b*.045;col*=1.-${on("vignette")}*dot(v-.5,v-.5)*.9;gl_FragCo
       if (over || paused || performance.now() < next) return;
       next = performance.now() + 250, flash.visible = !0, setTimeout(() => flash.visible = !1, 60), play("shoot");
       cam.updateMatrixWorld(!0), ray.setFromCamera({ x: 0, y: 0 }, cam);
-      const hits = ray.intersectObjects(scene.children.filter(o => o.visible && o.userData.game && /^(enemy|solid|platform)$/.test(o.userData.game.role)), !0);
+      const hits = ray.intersectObjects(scene.children.filter(o => o.visible && o.userData.game && /^(enemy|solid|platform|npc|physics)$/.test(o.userData.game.role)), !0);
       if (!hits.length) return;
       const e = L.enemy.find(e => { let o = hits[0].object; for (; o; o = o.parent) if (o === e.o) return !0 });
-      e && (e.alive = !1, e.o.visible = !1, score += 50)
+      e && (e.alive = !1, e.o.visible = !1, score += 50);
+      const other = L.npc.concat(L.physics).find(e => { let o = hits[0].object; for (; o; o = o.parent) if (o === e.o) return !0 });
+      other && ("physics" === other.g.role ? other.v.addScaledVector(ray.ray.direction, 8 / (other.g.mass || 1)) : 3 === other.g.behavior && (other.alive = !1, other.o.visible = !1, score += 50))
     };
     cv.addEventListener("mousedown", () => doc.pointerLockElement && shoot()), addEventListener("keydown", e => e.code === PREF.keys.fire && shoot());
     if (CFG.touch && matchMedia("(pointer:coarse)").matches) {
@@ -14633,7 +14792,13 @@ const GCFG_DEF = {
   ssgi: !1,
   vignette: !1,
   gun: !0,
-  audio: {}
+  audio: {},
+  bloomAmt: 1,
+  shafts: 0,
+  fog: 0,
+  ui: "",
+  shader: "",
+  oshader: ""
 };
 const GCFG = {
   ...GCFG_DEF
@@ -14648,9 +14813,22 @@ const G3ROLES = {
   goal: "Goal",
   platform: "Moving platform",
   checkpoint: "Checkpoint",
-  bounce: "Jump pad"
+  bounce: "Jump pad",
+  npc: "NPC",
+  physics: "Physics object"
 };
 const G3DEF = {
+  npc: {
+    look: 1,
+    behavior: 1,
+    speed: 2,
+    range: 6,
+    damage: 1
+  },
+  physics: {
+    mass: 1,
+    bounce: .2
+  },
   bounce: {
     power: 14
   },
@@ -14678,6 +14856,8 @@ const G3DEF = {
   }
 };
 const G3PARAMS = {
+  npc: [["look", "Look 0 own 1 human 2 robot", 0, 2, 1], ["behavior", "0 idle 1 wander 2 follow 3 attack", 0, 3, 1], ["speed", "Speed", 0, 8, .5], ["range", "Range", 1, 30, 1], ["damage", "Damage", 1, 5, 1]],
+  physics: [["mass", "Mass", .2, 10, .2], ["bounce", "Bounce", 0, .9, .1]],
   solid: [],
   goal: [],
   checkpoint: [],
@@ -14736,7 +14916,7 @@ function g3Panel(o) {
   ("none" === role ? [] : [["level", "Level (0=all)", 0, 10, 1], ...G3PARAMS[role] || []]).forEach(([k, lab, a, b, st]) => {
     const v = null == g[k] ? (G3DEF[role] || {})[k] || 0 : g[k];
     h += Array.isArray(a) ? `<label class="s" style="grid-template-columns:76px 1fr"><span>${lab}</span><select data-g="${k}">${a.map((x,i)=>i%2?"":`<option value="${x}"${x===v?" selected":""}>${a[i+1]}</option>`).join("")}</select></label>` : `<label class="s" style="grid-template-columns:76px 1fr 40px"><span>${lab}</span><input type="range" data-g="${k}" min="${a}" max="${b}" step="${st}" value="${v}"><o>${v}</o></label>`
-  }), "none" === role && (h += '<div style="color:var(--mut);font-size:11px">Set a role to make this object part of your game. Use <b>Game > Play test</b> to try it.</div>'), p.innerHTML = h + `<label class="s" style="grid-template-columns:76px 1fr"><span>Show level</span><select id="g3view">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}"${n===g3Shown?" selected":""}>${n||"All"}</option>`).join("")}</select></label>`, p.style.display = ""
+  }), "none" === role && (h += '<div style="color:var(--mut);font-size:11px">Set a role to make this object part of your game. Use <b>Game > Play test</b> to try it.</div>'), p.innerHTML = h + ("npc" === (o.userData.game || {}).role ? `<textarea id="g3say" rows="2" style="width:100%" placeholder="What this NPC says">${g3Esc(o.userData.game.say || "")}</textarea>` : "") + `<label class="s" style="grid-template-columns:76px 1fr"><span>Show level</span><select id="g3view">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}"${n===g3Shown?" selected":""}>${n||"All"}</option>`).join("")}</select></label>`, p.style.display = ""
 }
 
 function g3Input(ev) {
@@ -14746,6 +14926,7 @@ function g3Input(ev) {
     const g = o.userData.game;
     g && (o.visible = !g3Shown || !g.level || g.level === g3Shown)
   });
+  if ("g3say" === t.id) return void(so && so.userData.game && (so.userData.game.say = t.value));
   if (!k || !so) return;
   const u = so.userData;
   if ("role" === k) {
@@ -14902,10 +15083,17 @@ function g3Settings() {
 function g3Kit(d) {
   let k = d.querySelector("#g3kit");
   k || (k = document.createElement("div"), k.id = "g3kit", d.append(k));
-  setTimeout(() => g3Audio(k));
-  k.innerHTML = [["sound", "Sound effects"], ["music", "Music"]].map(([c, n]) => `<label><input type="checkbox" data-c="${c}"${GCFG[c] !== !1 ? " checked" : ""}> ${n}</label> `).join("") + "<br><b>Add FPS asset</b><br>";
+  setTimeout(() => {
+    const e = document.createElement("div"), area = (c, n, ph) => `<label style="display:block">${n}<textarea data-c="${c}" rows="3" style="width:100%" placeholder="${g3Esc(ph)}">${g3Esc(GCFG[c] || "")}</textarea></label>`;
+    e.innerHTML = [["bloomAmt", "Bloom strength (0-4, needs Bloom ticked)"], ["shafts", "Light shafts (0-2)"], ["fog", "Volumetric fog (0-1)"]].map(([c, n]) => `<label style="display:block">${n} <input type="number" data-c="${c}" min="0" max="4" step="0.1" value="${GCFG[c]}"></label>`).join("")
+      + area("ui", "Custom HUD (HTML; {score} {health} {level})", '<div style="position:fixed;bottom:40px;left:12px">Score {score}</div>')
+      + area("shader", "Screen shader (GLSL)", "vec3 effect(vec3 col, vec2 uv, float time){ return col.bgr; }")
+      + area("oshader", "Object shader, for objects with 'shader' in their name", "vec3 surface(vec2 uv, vec3 normal, float time){ return vec3(uv, abs(sin(time))); }");
+    k.append(e), g3Audio(k)
+  });
+  k.innerHTML = [["sound", "Sound effects"], ["music", "Music"]].map(([c, n]) => `<label><input type="checkbox" data-c="${c}"${GCFG[c] !== !1 ? " checked" : ""}> ${n}</label> `).join("") + "<br><b>Add asset</b><br>";
   const solid = { role: "solid" };
-  [["Crate", "cube", [1, 1, 1], "#b0885a", solid], ["Barrel", "cylinder", [.6, 1, .6], "#b5452f", solid], ["Cover wall", "cube", [3, 1.6, .5], "#8d7b62", solid], ["Watchtower", "cylinder", [1.5, 4, 1.5], "#666b73", solid], ["Enemy", "sphere", [.7, .7, .7], "#e53935", { role: "enemy", ai: "chase", speed: 2.5, range: 9, damage: 1 }], ["Pickup", "sphere", [.35, .35, .35], "#00e5ff", { role: "collect", points: 10 }]].forEach(([n, t, sc, col, g]) => {
+  [["Human", "cylinder", [.7, 1.8, .7], "#3b6fd6", { role: "npc", look: 1, behavior: 1 }], ["Robot", "cylinder", [.8, 1.8, .8], "#9aa4b1", { role: "npc", look: 2, behavior: 3 }], ["Physics crate", "cube", [1, 1, 1], "#c49a5a", { role: "physics", mass: 2 }], ["Ball", "sphere", [.8, .8, .8], "#e0453a", { role: "physics", mass: .6, bounce: .7 }], ["Crate", "cube", [1, 1, 1], "#b0885a", solid], ["Barrel", "cylinder", [.6, 1, .6], "#b5452f", solid], ["Cover wall", "cube", [3, 1.6, .5], "#8d7b62", solid], ["Watchtower", "cylinder", [1.5, 4, 1.5], "#666b73", solid], ["Enemy", "sphere", [.7, .7, .7], "#e53935", { role: "enemy", ai: "chase", speed: 2.5, range: 9, damage: 1 }], ["Pickup", "sphere", [.35, .35, .35], "#00e5ff", { role: "collect", points: 10 }]].forEach(([n, t, sc, col, g]) => {
     const b = document.createElement("button");
     b.type = "button", b.textContent = n, b.onclick = () => { g3mk(t, [0, 1, 0], sc, col, { ...g }, n), toast(n + " added at the centre of the scene.") }, k.append(b)
   })
@@ -14913,11 +15101,11 @@ function g3Kit(d) {
 
 function g3Audio(box) {
   const d = document.createElement("div");
-  d.innerHTML = "<b>Your own audio (optional, up to 8 MB each)</b>";
-  for (const k of ["music", "jump", "coin", "hurt", "stomp", "fall", "shoot", "checkpoint", "bounce", "level", "win", "lose"]) {
+  d.innerHTML = "<b>Your own audio and HDRI sky (.hdr, .jpg or .png), up to 8 MB each</b>";
+  for (const k of ["hdri", "music", "jump", "coin", "hurt", "stomp", "fall", "shoot", "checkpoint", "bounce", "level", "win", "lose"]) {
     const row = document.createElement("div"), i = document.createElement("input"), x = document.createElement("button"), n = document.createElement("span");
     const show = () => { const has = !!(GCFG.audio || {})[k]; n.textContent = k + (has ? " (custom)" : ""), x.hidden = !has };
-    row.style.cssText = "display:flex;gap:6px;align-items:center;margin:3px 0", n.style.width = "130px", i.type = "file", i.accept = "audio/*", x.type = "button", x.textContent = "Remove";
+    row.style.cssText = "display:flex;gap:6px;align-items:center;margin:3px 0", n.style.width = "130px", i.type = "file", i.accept = "hdri" === k ? ".hdr,image/png,image/jpeg" : "audio/*", i.style.display = "inline-block", x.type = "button", x.textContent = "Remove";
     i.onchange = () => {
       const f = i.files[0];
       if (!f) return;
@@ -20269,7 +20457,7 @@ async function buildProject(e, t) {
   const s = enc8.encode(JSON.stringify({
       app: "Studio Editor",
       version: 1,
-      appVersion: "2.1",
+      appVersion: "2.11",
       engine: "PRO X",
       name: t,
       saved: (new Date).toISOString(),
@@ -21082,7 +21270,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
   /* ------------------------------------------------------------------ *
    * 0. Version, state and small helpers
    * ------------------------------------------------------------------ */
-  const VERSION = "2.1.0";
+  const VERSION = "2.11.0";
   const BUILD = "2026-12-20";
   const APP_NAME = "Studio Editor PRO X";
   const qp = new URLSearchParams(location.search);
@@ -21270,7 +21458,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
         <span class="px-brand-mark">◆</span>
         <span class="px-brand-name">Studio Editor</span>
         <em class="px-brand-pro">PRO X</em>
-        <span class="px-ver">2.0</span>
+        <span class="px-ver">2.11</span>
       </div>`;
     }
     const spacer = [...top.children].find((el) => el.tagName === "SPAN" && /flex:\s*1/.test(el.getAttribute("style") || ""));
@@ -21322,7 +21510,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
       <h3 style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
         <span class="px-brand-mark" style="width:24px;height:24px">◆</span>
         Studio Editor <span style="color:#34d3b1;font-size:12px;letter-spacing:.12em">PRO X</span>
-        <span class="px-badge px-info">2.0</span>
+        <span class="px-badge px-info">2.11</span>
       </h3>
       <div class="px-about-version">VERSION ${VERSION} · BUILD ${BUILD}</div>
       <p style="margin-bottom:6px">Created by ${created}</p>
@@ -21420,7 +21608,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
       if (box && typeof WN !== "undefined") {
         box.innerHTML = `<h2>What's new</h2>
           <p>Everything added in this version. The latest release is at the top.</p>
-          <div class="px-note px-good"><b>PRO X 2.0 is here.</b> The editor is still a single file. This release adds game development and mesh editing in 3D, a Develop panel and design tools in Photo, instruments in Audio, and a large set of video tools.</div>` +
+          <div class="px-note px-good"><b>PRO X 2.11 is here.</b> See the top entry for what changed. The editor is still a single file.</div>` +
           WN.map(([title, items]) => `<div class="wn"><h4>${esc(title)}</h4><ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul></div>`).join("");
       }
     } catch (e) { console.warn("PRO X: could not update What's new", e); }
@@ -24471,7 +24659,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
     return `
     <div class="px-hub">
       <div class="px-hub-head">
-        <div class="px-hub-title"><span class="px-brand-mark">P</span> Creator Hub <span class="px-badge px-info">2.0</span></div>
+        <div class="px-hub-title"><span class="px-brand-mark">P</span> Creator Hub <span class="px-badge px-info">2.11</span></div>
         <div class="px-hub-sub" id="pxHubSub">Publishing, captions, thumbnails and audio</div>
         <div class="px-row">
           <button class="px-btn px-sm" id="pxHubHelpBtn">Help</button>
@@ -24881,7 +25069,7 @@ setLv(lv0), $("lvl").onchange = e => setLv(e.target.value), $("about").onclick =
             <h4>This build</h4>
             <div class="px-row">
               <button class="px-btn" id="pxHelpAbout">About Studio Editor PRO X</button>
-              <button class="px-btn px-ghost" id="pxHelpNew">What's new in 2.0</button>
+              <button class="px-btn px-ghost" id="pxHelpNew">What's new in 2.11</button>
             </div>
             <p class="px-hint" style="margin-top:8px">Version ${VERSION} · build ${BUILD}. Everything runs locally in this tab.</p>
           </section>
@@ -30290,7 +30478,18 @@ window.px21 = { runTrack, applyTrack, analyzeBeats: pxAnalyzeBeats, denoiseAudio
 
 /* ---------- What's new ---------- */
 (function whatsNew() {
-  const html = `<div class="px-note px-good" id="pxWn21"><b>PRO X 2.1</b> adds colour nodes with wheels, masks and windows for video, a motion tracker, a background remover, cut on the beat, light leaks and more effects, noise reduction for video and audio, and a frame-accurate WebM exporter.</div>
+  const html = `<div class="wn" id="pxWn211"><h4>Version 2.11: Game development</h4><ul>
+<li>Fixed lines, noise and ghost rings in the game view.</li>
+<li>Multiple levels, checkpoints and jump pads.</li>
+<li>Original music and sound effects, or upload your own.</li>
+<li>In-game settings menu for sound, graphics and controls, with key rebinding.</li>
+<li>Fixed the audio upload buttons.</li>
+<li>HDRI skies, custom HUD and custom shaders.</li>
+<li>Bloom strength, light shafts and volumetric fog.</li>
+<li>Human and robot NPCs that idle, wander, follow, attack and talk.</li>
+<li>Physics crates and balls you can push, stand on and shoot.</li>
+</ul></div>
+<div class="px-note px-good" id="pxWn21"><b>PRO X 2.1</b> adds colour nodes with wheels, masks and windows for video, a motion tracker, a background remover, cut on the beat, light leaks and more effects, noise reduction for video and audio, and a frame-accurate WebM exporter.</div>
 <div class="wn"><h4>2.1: Video</h4><ul>
 <li>Colour nodes: serial and parallel correctors with Lift, Gamma, Gain and Offset wheels, contrast, saturation, hue, temperature, tint, shadows and highlights, an HSL qualifier and a window for each node.</li>
 <li>Masks: rectangle, ellipse, polygon and gradient shapes with feather, grow, add, subtract and intersect, edited on the monitor. Masks and windows can follow a track.</li>
